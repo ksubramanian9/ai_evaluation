@@ -17,6 +17,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python tools/build_site.py
+      - run: python tools/build_deck.py --out site/deck
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

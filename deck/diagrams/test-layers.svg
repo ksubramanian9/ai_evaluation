@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Test layers for an LLM application: cheap deterministic checks at the base, statistical and adversarial at the top. -->
+  <polygon points="50,440 690,440 650,360 90,360" fill="{{measure.tint}}" stroke="{{measure.edge}}" stroke-width="2"/>
+  <text x="370" y="396" text-anchor="middle" font-size="19" font-weight="700" fill="{{measure.deep}}">Unit tests on your code</text>
+  <text x="370" y="420" text-anchor="middle" font-size="14" fill="{{ink}}">parsers, tools, prompt templates; model mocked or recorded</text>
+
+  <polygon points="95,350 645,350 605,270 135,270" fill="{{design.tint}}" stroke="{{design.edge}}" stroke-width="2"/>
+  <text x="370" y="306" text-anchor="middle" font-size="19" font-weight="700" fill="{{design.deep}}">Behavioural checks</text>
+  <text x="370" y="330" text-anchor="middle" font-size="14" fill="{{ink}}">schemas, properties, invariance tests</text>
+
+  <polygon points="140,260 600,260 560,180 180,180" fill="{{monitor.tint}}" stroke="{{monitor.edge}}" stroke-width="2"/>
+  <text x="370" y="216" text-anchor="middle" font-size="19" font-weight="700" fill="{{monitor.deep}}">Eval suite</text>
+  <text x="370" y="240" text-anchor="middle" font-size="14" fill="{{ink}}">golden set, judges, intervals vs baseline</text>
+
+  <polygon points="185,170 555,170 515,90 225,90" fill="{{gate.tint}}" stroke="{{gate.edge}}" stroke-width="2"/>
+  <text x="370" y="126" text-anchor="middle" font-size="19" font-weight="700" fill="{{gate.deep}}">Red team, security</text>
+  <text x="370" y="150" text-anchor="middle" font-size="14" fill="{{ink}}">attacks and injection probes</text>
+
+  <g font-size="16" fill="{{ink}}">
+    <line x1="700" y1="400" x2="730" y2="400" stroke="{{line}}" stroke-width="2"/>
+    <text x="742" y="396" font-weight="600">Every commit</text>
+    <text x="742" y="418" font-size="14" fill="{{muted}}">seconds, deterministic, never flaky</text>
+    <line x1="655" y1="310" x2="730" y2="310" stroke="{{line}}" stroke-width="2"/>
+    <text x="742" y="306" font-weight="600">Every PR that touches prompts</text>
+    <text x="742" y="328" font-size="14" fill="{{muted}}">minutes, mostly deterministic</text>
+    <line x1="610" y1="220" x2="730" y2="220" stroke="{{line}}" stroke-width="2"/>
+    <text x="742" y="216" font-weight="600">Prompt or model changes, nightly</text>
+    <text x="742" y="238" font-size="14" fill="{{muted}}">statistical: repeat runs, report intervals</text>
+    <line x1="565" y1="130" x2="730" y2="130" stroke="{{line}}" stroke-width="2"/>
+    <text x="742" y="126" font-weight="600">Before launch, then on a schedule</text>
+    <text x="742" y="148" font-size="14" fill="{{muted}}">slow, costly, finds what others miss</text>
+  </g>
+
+  <line x1="1170" y1="430" x2="1170" y2="70" stroke="{{muted}}" stroke-width="2.5"/>
+  <path d="M 1160 76 L 1170 56 L 1180 76 Z" fill="{{muted}}"/>
+  <text x="1150" y="250" font-size="14" font-weight="600" fill="{{muted}}" text-anchor="middle" transform="rotate(-90 1150 250)">more cost and noise, closer to real behaviour</text>
+</svg>

@@ -31,3 +31,17 @@ Glossary for this repo. Terms only; no implementation detail.
 **Capstone**: The end-to-end project (RAG app, then tool-using agent) that exercises the map.
 
 **Site**: The generated, read-only web presentation of all of the above.
+
+**Lifecycle**: The single loop that evaluation and testing share: design, measure, gate, monitor, feed back. Each step is a lifecycle stage.
+
+**Deck**: A teaching presentation of about 40 to 50 slides for engineers and PMs who are new to AI evaluation, organised by lifecycle stage. Its content is written for that audience, not copied from nodes, and it is delivered as both a PowerPoint file and HTML slides.
+
+**Deck section**: One of seven parts of the deck: an opening section (why evaluating AI is different), one section per lifecycle stage, and a closing section (running evaluation as a practice). Not the same as a branch; a deck section may draw on several branches.
+
+**Slide**: One screen of the deck. Every slide has exactly one layout, and may carry a diagram, speaker notes and sources.
+
+**Layout**: One of eight fixed slide shapes: title, section, bullets, diagram, diagram-bullets, two-column, quote, closing. A slide that fits none of them is redesigned, not given a new layout.
+
+**Diagram**: A vector figure drawn for the deck, coloured from the deck's theme.
+
+**Stage colour**: The colour of one deck section, used consistently on that section's slides and in diagrams. Each has a pastel tint for fills and a deep shade of the same hue for text, outlines and accents, since pastel alone is too faint to read.

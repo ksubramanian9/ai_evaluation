@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Three measured judge biases. Bar scale: 300 units = 100%. -->
+
+  <!-- Panel 1: position -->
+  <rect x="10" y="10" width="380" height="450" rx="16" fill="{{surface}}"/>
+  <text x="35" y="52" font-size="23" font-weight="700" fill="{{ink}}">Position</text>
+  <text x="35" y="80" font-size="15" fill="{{muted}}">Vicuna-13B vs ChatGPT, judged by</text>
+  <text x="35" y="100" font-size="15" fill="{{muted}}">ChatGPT: how often Vicuna wins</text>
+  <text x="35" y="160" font-size="16" font-weight="600" fill="{{ink}}">Vicuna's answer shown second</text>
+  <rect x="35" y="172" width="300" height="34" rx="6" fill="{{paper}}"/>
+  <rect x="35" y="172" width="247.5" height="34" rx="6" fill="{{monitor.tint}}" stroke="{{monitor.deep}}" stroke-width="2"/>
+  <text x="270" y="196" text-anchor="end" font-size="17" font-weight="700" fill="{{monitor.deep}}">66 of 80</text>
+  <text x="35" y="250" font-size="16" font-weight="600" fill="{{ink}}">Vicuna's answer shown first</text>
+  <rect x="35" y="262" width="300" height="34" rx="6" fill="{{paper}}"/>
+  <rect x="35" y="262" width="7.5" height="34" rx="3" fill="{{monitor.tint}}" stroke="{{monitor.deep}}" stroke-width="2"/>
+  <text x="55" y="286" font-size="17" font-weight="700" fill="{{monitor.deep}}">2.5%</text>
+  <text x="35" y="350" font-size="16" fill="{{ink}}">Same answers, different order,</text>
+  <text x="35" y="372" font-size="16" fill="{{ink}}">opposite verdict.</text>
+  <text x="35" y="430" font-size="14" font-weight="600" fill="{{measure.deep}}">Fix: judge both orders, aggregate</text>
+
+  <!-- Panel 2: consistency -->
+  <rect x="410" y="10" width="380" height="450" rx="16" fill="{{surface}}"/>
+  <text x="435" y="52" font-size="23" font-weight="700" fill="{{ink}}">Order consistency</text>
+  <text x="435" y="80" font-size="15" fill="{{muted}}">Same verdict after swapping</text>
+  <text x="435" y="100" font-size="15" fill="{{muted}}">the two answers (MT-bench)</text>
+  <text x="435" y="160" font-size="16" font-weight="600" fill="{{ink}}">GPT-4 as judge</text>
+  <rect x="435" y="172" width="300" height="34" rx="6" fill="{{paper}}"/>
+  <rect x="435" y="172" width="195" height="34" rx="6" fill="{{design.tint}}" stroke="{{design.deep}}" stroke-width="2"/>
+  <text x="618" y="196" text-anchor="end" font-size="17" font-weight="700" fill="{{design.deep}}">65.0%</text>
+  <text x="435" y="250" font-size="16" font-weight="600" fill="{{ink}}">Claude-v1 as judge</text>
+  <rect x="435" y="262" width="300" height="34" rx="6" fill="{{paper}}"/>
+  <rect x="435" y="262" width="71.4" height="34" rx="6" fill="{{design.tint}}" stroke="{{design.deep}}" stroke-width="2"/>
+  <text x="518" y="286" font-size="17" font-weight="700" fill="{{design.deep}}">23.8%</text>
+  <text x="435" y="350" font-size="16" fill="{{ink}}">Even the strongest judge flipped</text>
+  <text x="435" y="372" font-size="16" fill="{{ink}}">in a third of cases.</text>
+  <text x="435" y="430" font-size="14" font-weight="600" fill="{{measure.deep}}">Fix: count a win only if it holds both ways</text>
+
+  <!-- Panel 3: length -->
+  <rect x="810" y="10" width="380" height="450" rx="16" fill="{{surface}}"/>
+  <text x="835" y="52" font-size="23" font-weight="700" fill="{{ink}}">Length</text>
+  <text x="835" y="80" font-size="15" fill="{{muted}}">One model's AlpacaEval win rate when</text>
+  <text x="835" y="100" font-size="15" fill="{{muted}}">prompted to be concise vs verbose</text>
+  <text x="835" y="160" font-size="16" font-weight="600" fill="{{ink}}">Raw win rate</text>
+  <rect x="835" y="172" width="300" height="34" rx="6" fill="{{paper}}"/>
+  <rect x="903.7" y="172" width="124.2" height="34" rx="6" fill="{{gate.tint}}" stroke="{{gate.deep}}" stroke-width="2"/>
+  <text x="896" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="{{gate.deep}}">22.9%</text>
+  <text x="1036" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="{{gate.deep}}">64.3%</text>
+  <text x="835" y="270" font-size="16" font-weight="600" fill="{{ink}}">Length-controlled</text>
+  <rect x="835" y="282" width="300" height="34" rx="6" fill="{{paper}}"/>
+  <rect x="960.7" y="282" width="29.1" height="34" rx="6" fill="{{measure.tint}}" stroke="{{measure.deep}}" stroke-width="2"/>
+  <text x="944" y="336" text-anchor="middle" font-size="15" font-weight="700" fill="{{measure.deep}}">41.9%</text>
+  <text x="1012" y="336" text-anchor="middle" font-size="15" font-weight="700" fill="{{measure.deep}}">51.6%</text>
+  <text x="835" y="380" font-size="16" fill="{{ink}}">Longer answers win, whatever</text>
+  <text x="835" y="402" font-size="16" fill="{{ink}}">their quality.</text>
+  <text x="835" y="440" font-size="14" font-weight="600" fill="{{measure.deep}}">Fix: control for length in the score</text>
+</svg>

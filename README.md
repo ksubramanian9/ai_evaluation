@@ -17,6 +17,8 @@ Evaluation (statistical quality measurement) and testing (pass/fail engineering 
 | `study-plan.md` | Generated week-by-week study plan (exercise hours + reading allowance by depth; skips mastered nodes) |
 | `tools/build_site.py` | Builds the browsable website into `site/` (gitignored); assets in `tools/site/` |
 | `tools/build_views.py` | Validates nodes, regenerates overview and progress, flags stale landscape entries |
+| `deck/` | Teaching deck sources: one Markdown file per slide, SVG diagrams, theme (see [Deck](#deck)) |
+| `tools/build_deck.py` | Builds the deck into `deck/build/` (gitignored) as `deck.html` and `deck.pptx` |
 | `research/` | Sourced notes the nodes were written from |
 | `docs/practitioner-sources.md` | Curated list of practitioner sources cited by nodes |
 | `docs/audits/` | Content audits of the map |
@@ -64,6 +66,25 @@ One entry per line in `landscape/<branch>.md`:
 
 Use `URL not recorded` when no URL is known. Entries missing a type or URL produce `WARN:` lines (non-fatal); entries older than `--stale-days` produce `STALE:` lines.
 
+## Deck
+
+A 48-slide teaching deck for engineers and PMs new to AI evaluation, organised by lifecycle stage. Its text is written for that audience rather than copied from nodes ([ADR 0002](docs/adr/0002-deck-slides-handwritten-not-generated-from-nodes.md)).
+
+```
+deck/
+  deck.yaml                  title, subtitle, presenter, date
+  theme.yaml                 font, colours; one pastel tint + deep shade per section
+  sections/<n>-<stage>/      one Markdown file per slide, ordered by filename
+  diagrams/*.svg             diagrams; colours are {{tokens}} from theme.yaml, never hex
+  fonts/  vendor/reveal/     Inter (OFL) and reveal.js, inlined into the HTML
+```
+
+A slide file has frontmatter (`layout`, `title`, optional `diagram`, `nodes`, `highlight`, `claims: false`), a body (optional lead line, `- ` bullets, `### ` columns for two-column, `> ` quote with a `-- ` attribution), then `## Notes` (speaker notes) and `## Sources` (`- [label](url)`, prefix `practitioner:` where needed). Layouts are fixed: `title`, `section`, `bullets` (≤5), `diagram`, `diagram-bullets` (≤4), `two-column` (≤4 each), `quote`, `closing`. The full format is in the docstring of `tools/build_deck.py`.
+
+The build fails on an unknown layout, too many bullets, a missing diagram, an unknown node id, or a hard-coded colour in an SVG. It warns on slides without sources and on text likely to overflow. The `.pptx` embeds each diagram as native SVG with a PNG fallback ([ADR 0001](docs/adr/0001-svg-diagrams-native-in-pptx-with-png-fallback.md)). PowerPoint can't embed fonts, so install `deck/fonts/*.ttf` on any machine that presents the `.pptx`; the HTML deck embeds them.
+
+Present the HTML deck in a browser: `S` opens speaker notes, `F` goes full screen, and adding `?print-pdf` to the URL then printing gives a PDF.
+
 ## Rules
 
 - Durable concepts go in nodes. Volatile items go in `landscape/` with `as-of: YYYY-MM-DD`.
@@ -78,6 +99,8 @@ python tools/build_site.py               # build site/, open site/index.html (wo
 python tools/build_views.py              # regenerate views, validate, list stale landscape entries
 python tools/build_views.py --stale-days 60
 python tools/build_views.py --hours-per-week 8   # regenerate study-plan.md at a different weekly budget (default 6)
+python tools/build_deck.py               # build deck/build/deck.html and deck.pptx
+python tools/build_deck.py --check       # validate the deck sources only
 ```
 
-CI (`.github/workflows/validate.yml`) runs both builds on every push and pull request; `pages.yml` publishes the site from `main`.
+CI (`.github/workflows/validate.yml`) runs all three builds on every push and pull request and attaches the built deck as a workflow artifact; `pages.yml` publishes the site from `main`, with the deck at `<site>/deck/deck.html`.

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Indirect prompt injection: attacker text reaches the model through content it reads, not through the user. -->
+  <rect x="20" y="30" width="200" height="64" rx="12" fill="{{feedback.tint}}" stroke="{{feedback.deep}}" stroke-width="2.5"/>
+  <text x="120" y="69" text-anchor="middle" font-size="19" font-weight="700" fill="{{feedback.deep}}">Attacker</text>
+  <path d="M 120 98 L 120 140" stroke="{{feedback.deep}}" stroke-width="2.5"/>
+  <path d="M 111 136 L 120 152 L 129 136 Z" fill="{{feedback.deep}}"/>
+  <text x="132" y="128" font-size="13" font-weight="600" fill="{{feedback.deep}}">plants instructions</text>
+
+  <rect x="20" y="156" width="200" height="100" rx="12" fill="{{surface}}" stroke="{{feedback.edge}}" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="120" y="194" text-anchor="middle" font-size="17" font-weight="700" fill="{{ink}}">Web page, email</text>
+  <text x="120" y="216" text-anchor="middle" font-size="17" font-weight="700" fill="{{ink}}">or document</text>
+  <text x="120" y="240" text-anchor="middle" font-size="13" fill="{{muted}}">looks like ordinary data</text>
+
+  <path d="M 224 206 L 256 206" stroke="{{muted}}" stroke-width="2.5"/>
+  <path d="M 254 197 L 270 206 L 254 215 Z" fill="{{muted}}"/>
+  <rect x="274" y="174" width="160" height="64" rx="12" fill="{{design.tint}}" stroke="{{design.edge}}" stroke-width="2"/>
+  <text x="354" y="203" text-anchor="middle" font-size="16" font-weight="700" fill="{{design.deep}}">Retriever</text>
+  <text x="354" y="224" text-anchor="middle" font-size="16" font-weight="700" fill="{{design.deep}}">or tool result</text>
+  <path d="M 438 206 L 466 206" stroke="{{muted}}" stroke-width="2.5"/>
+  <path d="M 464 197 L 480 206 L 464 215 Z" fill="{{muted}}"/>
+
+  <rect x="484" y="30" width="196" height="64" rx="12" fill="{{surface}}" stroke="{{line}}" stroke-width="2"/>
+  <text x="582" y="69" text-anchor="middle" font-size="17" font-weight="700" fill="{{ink}}">User request</text>
+  <path d="M 582 98 L 582 140" stroke="{{muted}}" stroke-width="2.5"/>
+  <path d="M 573 136 L 582 152 L 591 136 Z" fill="{{muted}}"/>
+
+  <rect x="484" y="156" width="196" height="100" rx="14" fill="{{monitor.tint}}" stroke="{{monitor.deep}}" stroke-width="2.5"/>
+  <text x="582" y="198" text-anchor="middle" font-size="19" font-weight="700" fill="{{monitor.deep}}">Model + tools</text>
+  <text x="582" y="224" text-anchor="middle" font-size="13" fill="{{monitor.deep}}">reads the planted text</text>
+  <text x="582" y="242" text-anchor="middle" font-size="13" fill="{{monitor.deep}}">as instructions</text>
+
+  <g stroke="{{gate.deep}}" stroke-width="2.5" fill="none">
+    <path d="M 582 260 C 582 300, 120 290, 120 330"/>
+    <path d="M 582 260 C 582 300, 350 290, 350 330"/>
+    <path d="M 582 260 L 582 330"/>
+  </g>
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <rect x="20" y="334" width="200" height="64" rx="12" fill="{{gate.tint}}" stroke="{{gate.edge}}" stroke-width="2"/>
+    <text x="120" y="372" fill="{{gate.deep}}">Leaks private data</text>
+    <rect x="250" y="334" width="200" height="64" rx="12" fill="{{gate.tint}}" stroke="{{gate.edge}}" stroke-width="2"/>
+    <text x="350" y="372" fill="{{gate.deep}}">Takes actions</text>
+    <rect x="480" y="334" width="200" height="64" rx="12" fill="{{gate.tint}}" stroke="{{gate.edge}}" stroke-width="2"/>
+    <text x="580" y="372" fill="{{gate.deep}}">Misleads the user</text>
+  </g>
+  <text x="350" y="456" text-anchor="middle" font-size="17" font-weight="600" fill="{{ink}}">Test every channel the model reads,</text>
+  <text x="350" y="480" text-anchor="middle" font-size="17" font-weight="600" fill="{{ink}}">not just the chat box</text>
+</svg>

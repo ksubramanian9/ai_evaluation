@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- RAG pipeline stages on the left, what to measure at each on the right, end-to-end bracket. -->
+  <g font-size="18" font-weight="600" text-anchor="middle">
+    <rect x="20" y="20" width="220" height="56" rx="12" fill="{{surface}}" stroke="{{line}}" stroke-width="2"/>
+    <text x="130" y="55" fill="{{ink}}">Question</text>
+    <rect x="20" y="112" width="220" height="56" rx="12" fill="{{design.tint}}" stroke="{{design.deep}}" stroke-width="2"/>
+    <text x="130" y="147" fill="{{design.deep}}">Retriever</text>
+    <rect x="20" y="204" width="220" height="56" rx="12" fill="{{design.tint}}" stroke="{{design.edge}}" stroke-width="2"/>
+    <text x="130" y="239" fill="{{design.deep}}">Retrieved context</text>
+    <rect x="20" y="296" width="220" height="56" rx="12" fill="{{feedback.tint}}" stroke="{{feedback.deep}}" stroke-width="2"/>
+    <text x="130" y="331" fill="{{feedback.deep}}">Generator</text>
+    <rect x="20" y="388" width="220" height="56" rx="12" fill="{{measure.tint}}" stroke="{{measure.deep}}" stroke-width="2"/>
+    <text x="130" y="423" fill="{{measure.deep}}">Answer</text>
+  </g>
+  <g fill="{{muted}}">
+    <path d="M 121 80 L 139 80 L 130 104 Z"/><path d="M 121 172 L 139 172 L 130 196 Z"/>
+    <path d="M 121 264 L 139 264 L 130 288 Z"/><path d="M 121 356 L 139 356 L 130 380 Z"/>
+  </g>
+
+  <rect x="280" y="112" width="330" height="148" rx="14" fill="{{paper}}" stroke="{{design.edge}}" stroke-width="2"/>
+  <text x="300" y="146" font-size="17" font-weight="700" fill="{{design.deep}}">Retrieval</text>
+  <text x="300" y="176" font-size="16" fill="{{ink}}">Did the answer's evidence come back?</text>
+  <text x="300" y="206" font-size="15" fill="{{muted}}">recall@k, MRR, nDCG</text>
+  <text x="300" y="232" font-size="15" fill="{{muted}}">context relevance</text>
+
+  <rect x="280" y="296" width="330" height="148" rx="14" fill="{{paper}}" stroke="{{feedback.edge}}" stroke-width="2"/>
+  <text x="300" y="330" font-size="17" font-weight="700" fill="{{feedback.deep}}">Generation</text>
+  <text x="300" y="360" font-size="16" fill="{{ink}}">Did it use that evidence faithfully?</text>
+  <text x="300" y="390" font-size="15" fill="{{muted}}">faithfulness, noise sensitivity</text>
+  <text x="300" y="416" font-size="15" fill="{{muted}}">correct refusal when nothing is found</text>
+
+  <path d="M 624 20 L 642 20 L 642 444 L 624 444" fill="none" stroke="{{measure.deep}}" stroke-width="3"/>
+  <text x="664" y="232" font-size="16" font-weight="700" fill="{{measure.deep}}" text-anchor="middle" transform="rotate(90 664 232)">End to end: accuracy and hallucination, apart</text>
+</svg>

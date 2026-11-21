@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Capability evals start low and are climbed; once saturated they become regression tests. Bars illustrative. -->
+  <rect x="20" y="20" width="660" height="180" rx="16" fill="{{design.tint}}" stroke="{{design.edge}}" stroke-width="2"/>
+  <text x="45" y="60" font-size="22" font-weight="700" fill="{{design.deep}}">Capability evals</text>
+  <text x="45" y="88" font-size="16" fill="{{ink}}">"Can it do this yet?" Written before the feature works.</text>
+  <rect x="45" y="112" width="610" height="30" rx="8" fill="{{paper}}"/>
+  <rect x="45" y="112" width="213" height="30" rx="8" fill="{{design.edge}}"/>
+  <line x1="533" y1="104" x2="533" y2="150" stroke="{{design.deep}}" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="541" y="104" font-size="14" font-weight="600" fill="{{design.deep}}">the bar</text>
+  <text x="45" y="178" font-size="15" fill="{{muted}}">Starts low. Iterate on prompts, tools and retrieval until it clears the bar.</text>
+
+  <path d="M 350 208 L 350 252" stroke="{{muted}}" stroke-width="3"/>
+  <path d="M 340 248 L 350 264 L 360 248 Z" fill="{{muted}}"/>
+  <text x="372" y="242" font-size="16" font-weight="600" fill="{{ink}}">passes reliably: promote it</text>
+
+  <rect x="20" y="272" width="660" height="180" rx="16" fill="{{gate.tint}}" stroke="{{gate.edge}}" stroke-width="2"/>
+  <text x="45" y="312" font-size="22" font-weight="700" fill="{{gate.deep}}">Regression suite</text>
+  <text x="45" y="340" font-size="16" fill="{{ink}}">"Does it still do this?" Runs on every change.</text>
+  <rect x="45" y="364" width="610" height="30" rx="8" fill="{{paper}}"/>
+  <rect x="45" y="364" width="598" height="30" rx="8" fill="{{gate.edge}}"/>
+  <text x="45" y="430" font-size="15" fill="{{muted}}">Should stay near 100%. A real drop blocks the release.</text>
+
+  <text x="350" y="486" text-anchor="middle" font-size="16" font-weight="600" fill="{{design.deep}}">At both stages: read the transcripts</text>
+</svg>

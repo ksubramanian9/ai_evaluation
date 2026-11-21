@@ -1,0 +1,7 @@
+title: "Evaluating AI Systems"
+subtitle: "One lifecycle for evals and tests"
+presenter: ""
+date: ""
+# Where "Go deeper" links point in the HTML deck. The Pages build publishes the
+# deck at <site>/deck/, so node pages are one level up.
+site_base: "../"

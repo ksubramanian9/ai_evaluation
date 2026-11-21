@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- A synthesized five-level maturity staircase. Step i: x = 20 + 236i, top = 330 - 70i, bottom 450. -->
+  <rect x="20" y="330" width="220" height="120" rx="12" fill="{{practice.tint}}" stroke="{{practice.edge}}" stroke-width="2"/>
+  <text x="40" y="358" font-size="13" font-weight="700" fill="{{practice.deep}}">LEVEL 0</text>
+  <text x="40" y="386" font-size="20" font-weight="700" fill="{{practice.deep}}">Vibes</text>
+  <text x="40" y="412" font-size="14" fill="{{ink}}">manual spot checks;</text>
+  <text x="40" y="432" font-size="14" fill="{{ink}}">"looks good to me"</text>
+
+  <rect x="256" y="260" width="220" height="190" rx="12" fill="{{design.tint}}" stroke="{{design.edge}}" stroke-width="2"/>
+  <text x="276" y="288" font-size="13" font-weight="700" fill="{{design.deep}}">LEVEL 1</text>
+  <text x="276" y="316" font-size="20" font-weight="700" fill="{{design.deep}}">Golden set</text>
+  <text x="276" y="342" font-size="14" fill="{{ink}}">a versioned dataset</text>
+  <text x="276" y="362" font-size="14" fill="{{ink}}">and a script anyone</text>
+  <text x="276" y="382" font-size="14" fill="{{ink}}">can run</text>
+
+  <rect x="492" y="190" width="220" height="260" rx="12" fill="{{measure.tint}}" stroke="{{measure.edge}}" stroke-width="2"/>
+  <text x="512" y="218" font-size="13" font-weight="700" fill="{{measure.deep}}">LEVEL 2</text>
+  <text x="512" y="246" font-size="20" font-weight="700" fill="{{measure.deep}}">Gated</text>
+  <text x="512" y="272" font-size="14" fill="{{ink}}">evals in CI with</text>
+  <text x="512" y="292" font-size="14" fill="{{ink}}">baselines, intervals</text>
+  <text x="512" y="312" font-size="14" fill="{{ink}}">and validated judges</text>
+
+  <rect x="728" y="120" width="220" height="330" rx="12" fill="{{monitor.tint}}" stroke="{{monitor.edge}}" stroke-width="2"/>
+  <text x="748" y="148" font-size="13" font-weight="700" fill="{{monitor.deep}}">LEVEL 3</text>
+  <text x="748" y="176" font-size="20" font-weight="700" fill="{{monitor.deep}}">Closed loop</text>
+  <text x="748" y="202" font-size="14" fill="{{ink}}">traces, online judges;</text>
+  <text x="748" y="222" font-size="14" fill="{{ink}}">production failures</text>
+  <text x="748" y="242" font-size="14" fill="{{ink}}">feed the datasets</text>
+
+  <rect x="964" y="50" width="216" height="400" rx="12" fill="{{gate.tint}}" stroke="{{gate.edge}}" stroke-width="2"/>
+  <text x="984" y="78" font-size="13" font-weight="700" fill="{{gate.deep}}">LEVEL 4</text>
+  <text x="984" y="106" font-size="20" font-weight="700" fill="{{gate.deep}}">Governed</text>
+  <text x="984" y="132" font-size="14" fill="{{ink}}">named owners, signed</text>
+  <text x="984" y="152" font-size="14" fill="{{ink}}">reports; the evals</text>
+  <text x="984" y="172" font-size="14" fill="{{ink}}">themselves are audited</text>
+</svg>
