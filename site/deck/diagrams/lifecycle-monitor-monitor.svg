@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" width="560" height="560" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- The five-stage lifecycle. lc.<stage>.* tokens highlight one stage (section dividers) or colour all (agenda). -->
+  <circle cx="280" cy="280" r="190" fill="none" stroke="#D5DAE1" stroke-width="3"/>
+  <g fill="#5C6473">
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(391.7 126.3) rotate(36)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(460.7 338.7) rotate(108)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(280 470) rotate(180)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(99.3 338.7) rotate(252)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(168.3 126.3) rotate(324)"/>
+  </g>
+  <text x="280" y="272" text-anchor="middle" font-size="20" font-weight="600" fill="#1F2430">One loop</text>
+  <text x="280" y="298" text-anchor="middle" font-size="16" fill="#5C6473">evals and tests</text>
+
+  <circle cx="280" cy="90" r="64" fill="#F4F5F7" stroke="#D5DAE1" stroke-width="3"/>
+  <text x="280" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#5C6473">1</text>
+  <text x="280" y="102" text-anchor="middle" font-size="19" font-weight="600" fill="#5C6473">Design</text>
+
+  <circle cx="460.7" cy="221.3" r="64" fill="#F4F5F7" stroke="#D5DAE1" stroke-width="3"/>
+  <text x="460.7" y="209.3" text-anchor="middle" font-size="15" font-weight="600" fill="#5C6473">2</text>
+  <text x="460.7" y="233.3" text-anchor="middle" font-size="19" font-weight="600" fill="#5C6473">Measure</text>
+
+  <circle cx="391.7" cy="433.7" r="64" fill="#F4F5F7" stroke="#D5DAE1" stroke-width="3"/>
+  <text x="391.7" y="421.7" text-anchor="middle" font-size="15" font-weight="600" fill="#5C6473">3</text>
+  <text x="391.7" y="445.7" text-anchor="middle" font-size="19" font-weight="600" fill="#5C6473">Gate</text>
+
+  <circle cx="168.3" cy="433.7" r="64" fill="#F8EEC8" stroke="#735600" stroke-width="3"/>
+  <text x="168.3" y="421.7" text-anchor="middle" font-size="15" font-weight="600" fill="#735600">4</text>
+  <text x="168.3" y="445.7" text-anchor="middle" font-size="19" font-weight="600" fill="#735600">Monitor</text>
+
+  <circle cx="99.3" cy="221.3" r="64" fill="#F4F5F7" stroke="#D5DAE1" stroke-width="3"/>
+  <text x="99.3" y="209.3" text-anchor="middle" font-size="15" font-weight="600" fill="#5C6473">5</text>
+  <text x="99.3" y="233.3" text-anchor="middle" font-size="19" font-weight="600" fill="#5C6473">Feed back</text>
+</svg>

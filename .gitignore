@@ -1,3 +1,4 @@
-/site/
 /deck/build/
 __pycache__/
+*.pptx
+*.png

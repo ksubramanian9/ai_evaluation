@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Layered programmatic checks; each layer catches what the one above lets through. Illustrative, no data. -->
+  <text x="20" y="34" font-size="15" font-weight="600" fill="#5C6473">STRUCTURED OUTPUT, CHECKED IN LAYERS</text>
+
+  <rect x="20" y="60" width="660" height="80" rx="14" fill="#D5F0E4" stroke="#A9DEC6" stroke-width="2"/>
+  <text x="45" y="96" font-size="21" font-weight="700" fill="#1C6A4B">Parses</text>
+  <text x="45" y="122" font-size="16" fill="#1F2430">valid JSON, valid code, the regex matches</text>
+
+  <rect x="70" y="160" width="560" height="80" rx="14" fill="#D5F0E4" stroke="#1C6A4B" stroke-width="2"/>
+  <text x="95" y="196" font-size="21" font-weight="700" fill="#1C6A4B">Matches the schema</text>
+  <text x="95" y="222" font-size="16" fill="#1F2430">right fields, right types</text>
+
+  <rect x="120" y="260" width="460" height="80" rx="14" fill="#FCE3D1" stroke="#F4C3A0" stroke-width="2"/>
+  <text x="145" y="296" font-size="21" font-weight="700" fill="#984613">Passes business rules</text>
+  <text x="145" y="322" font-size="16" fill="#1F2430">refund ≤ order total, date in range</text>
+
+  <rect x="170" y="360" width="360" height="80" rx="14" fill="#FCE3D1" stroke="#984613" stroke-width="2"/>
+  <text x="195" y="396" font-size="21" font-weight="700" fill="#984613">Runs and passes tests</text>
+  <text x="195" y="422" font-size="16" fill="#1F2430">in a sandbox, with a timeout</text>
+
+  <text x="350" y="478" text-anchor="middle" font-size="16" font-weight="600" fill="#984613">Schema-valid is not the same as correct</text>
+</svg>

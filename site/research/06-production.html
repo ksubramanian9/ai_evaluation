@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research: Production · AI Evaluation Map</title>
+<meta name="description" content="A curriculum and decision guide for evaluating and testing AI systems.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="icon-btn menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">◈</span> AI Evaluation Map</a>
+  <button class="search-btn" aria-label="Search" data-open-search><span>Search the map</span><kbd>/</kbd></button>
+  <button class="icon-btn theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Map navigation"><a class="side-top" href="../nodes.html">All nodes</a><a class="side-top" href="../path.html">Learning path</a><a class="side-top" href="../study-plan.html">Study plan</a><a class="side-top" href="../graph.html">Prerequisite graph</a><div class="side-h">Branches</div><details class="side-branch"><summary><span class="bnum b01">01</span><a href="../branches/01-foundations.html">Foundations</a></summary><ul><li><a href="../nodes/calibration-and-uncertainty.html"><span class="dot st-not-started" title="not-started"></span>Calibration and uncertainty</a></li><li><a href="../nodes/classical-ml-validation.html"><span class="dot st-not-started" title="not-started"></span>Classical ML validation</a></li><li><a href="../nodes/data-splits-and-leakage.html"><span class="dot st-not-started" title="not-started"></span>Data splits and leakage</a></li><li><a href="../nodes/error-analysis.html"><span class="dot st-not-started" title="not-started"></span>Error analysis</a></li><li><a href="../nodes/evaluation-mindset.html"><span class="dot st-not-started" title="not-started"></span>Evaluation mindset for probabilistic systems</a></li><li><a href="../nodes/llm-basics-for-evaluators.html"><span class="dot st-not-started" title="not-started"></span>LLM basics for evaluators</a></li><li><a href="../nodes/ml-metrics.html"><span class="dot st-not-started" title="not-started"></span>Core ML metrics</a></li><li><a href="../nodes/nondeterminism-and-variance.html"><span class="dot st-not-started" title="not-started"></span>Non-determinism and variance</a></li><li><a href="../nodes/software-testing-fundamentals.html"><span class="dot st-not-started" title="not-started"></span>Software testing fundamentals</a></li><li><a href="../nodes/statistical-inference.html"><span class="dot st-not-started" title="not-started"></span>Statistical inference for evaluation</a></li><li><a href="../nodes/test-oracle-problem.html"><span class="dot st-not-started" title="not-started"></span>The test oracle problem</a></li></ul></details><details class="side-branch"><summary><span class="bnum b02">02</span><a href="../branches/02-eval-design.html">Eval design</a></summary><ul><li><a href="../nodes/annotation-guidelines.html"><span class="dot st-not-started" title="not-started"></span>Annotation guidelines</a></li><li><a href="../nodes/baselines-and-thresholds.html"><span class="dot st-not-started" title="not-started"></span>Baselines and thresholds</a></li><li><a href="../nodes/contamination-and-leakage.html"><span class="dot st-not-started" title="not-started"></span>Contamination and leakage in evals</a></li><li><a href="../nodes/coverage-and-slicing.html"><span class="dot st-not-started" title="not-started"></span>Coverage and slicing</a></li><li><a href="../nodes/eval-dataset-versioning.html"><span class="dot st-not-started" title="not-started"></span>Eval dataset versioning and maintenance</a></li><li><a href="../nodes/eval-driven-development.html"><span class="dot st-not-started" title="not-started"></span>Eval-driven development</a></li><li><a href="../nodes/golden-datasets.html"><span class="dot st-not-started" title="not-started"></span>Golden datasets</a></li><li><a href="../nodes/metric-selection.html"><span class="dot st-not-started" title="not-started"></span>Metric selection</a></li><li><a href="../nodes/quality-dimensions-taxonomy.html"><span class="dot st-not-started" title="not-started"></span>Quality dimensions taxonomy</a></li><li><a href="../nodes/rubric-design.html"><span class="dot st-not-started" title="not-started"></span>Rubric design</a></li><li><a href="../nodes/synthetic-data-generation.html"><span class="dot st-not-started" title="not-started"></span>Synthetic test data generation</a></li><li><a href="../nodes/task-definition-and-success-criteria.html"><span class="dot st-not-started" title="not-started"></span>Task definition and success criteria</a></li><li><a href="../nodes/validity-and-reliability.html"><span class="dot st-not-started" title="not-started"></span>Validity and reliability</a></li></ul></details><details class="side-branch"><summary><span class="bnum b03">03</span><a href="../branches/03-measurement-methods.html">Measurement methods</a></summary><ul><li><a href="../nodes/benchmark-limitations.html"><span class="dot st-not-started" title="not-started"></span>Benchmark limitations and saturation</a></li><li><a href="../nodes/confidence-intervals-for-evals.html"><span class="dot st-not-started" title="not-started"></span>Confidence intervals for eval results</a></li><li><a href="../nodes/embedding-similarity-metrics.html"><span class="dot st-not-started" title="not-started"></span>Embedding-based similarity</a></li><li><a href="../nodes/eval-harness-design.html"><span class="dot st-not-started" title="not-started"></span>Eval harness design</a></li><li><a href="../nodes/human-evaluation.html"><span class="dot st-not-started" title="not-started"></span>Human evaluation</a></li><li><a href="../nodes/inter-rater-agreement.html"><span class="dot st-not-started" title="not-started"></span>Inter-rater agreement</a></li><li><a href="../nodes/judge-bias-and-calibration.html"><span class="dot st-not-started" title="not-started"></span>Judge bias and calibration</a></li><li><a href="../nodes/llm-as-judge.html"><span class="dot st-not-started" title="not-started"></span>LLM-as-judge</a></li><li><a href="../nodes/pairwise-comparison-and-ranking.html"><span class="dot st-not-started" title="not-started"></span>Pairwise comparison and ranking</a></li><li><a href="../nodes/programmatic-checks.html"><span class="dot st-not-started" title="not-started"></span>Programmatic checks</a></li><li><a href="../nodes/public-benchmarks.html"><span class="dot st-not-started" title="not-started"></span>Public benchmarks</a></li><li><a href="../nodes/reference-based-metrics.html"><span class="dot st-not-started" title="not-started"></span>Reference-based text metrics</a></li><li><a href="../nodes/sandboxing-untrusted-code.html"><span class="dot st-not-started" title="not-started"></span>Sandboxing untrusted code</a></li></ul></details><details class="side-branch"><summary><span class="bnum b04">04</span><a href="../branches/04-system-specific-evals.html">System-specific evals</a></summary><ul><li><a href="../nodes/agent-task-success-evals.html"><span class="dot st-not-started" title="not-started"></span>Agent task success</a></li><li><a href="../nodes/agent-trajectory-evals.html"><span class="dot st-not-started" title="not-started"></span>Agent trajectory evaluation</a></li><li><a href="../nodes/code-generation-evals.html"><span class="dot st-not-started" title="not-started"></span>Code generation evals</a></li><li><a href="../nodes/conversational-evals.html"><span class="dot st-not-started" title="not-started"></span>Conversational / chatbot evaluation</a></li><li><a href="../nodes/long-context-evals.html"><span class="dot st-not-started" title="not-started"></span>Long-context evals</a></li><li><a href="../nodes/multi-agent-evals.html"><span class="dot st-not-started" title="not-started"></span>Multi-agent system evals</a></li><li><a href="../nodes/multilingual-evals.html"><span class="dot st-not-started" title="not-started"></span>Multilingual evals</a></li><li><a href="../nodes/multimodal-evals.html"><span class="dot st-not-started" title="not-started"></span>Multimodal evals (extension)</a></li><li><a href="../nodes/rag-end-to-end-evals.html"><span class="dot st-not-started" title="not-started"></span>RAG end-to-end evaluation</a></li><li><a href="../nodes/rag-generation-evals.html"><span class="dot st-not-started" title="not-started"></span>RAG generation evaluation</a></li><li><a href="../nodes/rag-retrieval-evals.html"><span class="dot st-not-started" title="not-started"></span>RAG retrieval evaluation</a></li><li><a href="../nodes/reasoning-model-evals.html"><span class="dot st-not-started" title="not-started"></span>Reasoning and test-time-compute model evals</a></li><li><a href="../nodes/summarization-and-extraction-evals.html"><span class="dot st-not-started" title="not-started"></span>Summarization and extraction evals</a></li><li><a href="../nodes/tool-use-evals.html"><span class="dot st-not-started" title="not-started"></span>Tool use and function-calling evals</a></li><li><a href="../nodes/user-simulation-evals.html"><span class="dot st-not-started" title="not-started"></span>User simulation for multi-turn and agent evals</a></li></ul></details><details class="side-branch"><summary><span class="bnum b05">05</span><a href="../branches/05-testing-in-engineering.html">Testing in engineering</a></summary><ul><li><a href="../nodes/ci-eval-gates.html"><span class="dot st-not-started" title="not-started"></span>CI/CD eval gates</a></li><li><a href="../nodes/determinism-control-and-mocking.html"><span class="dot st-not-started" title="not-started"></span>Determinism control and mocking</a></li><li><a href="../nodes/fairness-and-bias-testing.html"><span class="dot st-not-started" title="not-started"></span>Fairness and bias testing</a></li><li><a href="../nodes/flaky-test-management.html"><span class="dot st-not-started" title="not-started"></span>Flaky test management</a></li><li><a href="../nodes/llm-unit-tests.html"><span class="dot st-not-started" title="not-started"></span>Unit tests for LLM components</a></li><li><a href="../nodes/metamorphic-and-property-testing.html"><span class="dot st-not-started" title="not-started"></span>Metamorphic and property-based testing</a></li><li><a href="../nodes/performance-latency-cost-testing.html"><span class="dot st-not-started" title="not-started"></span>Performance, latency, and cost testing</a></li><li><a href="../nodes/prompt-injection-security-testing.html"><span class="dot st-not-started" title="not-started"></span>Prompt injection and security testing</a></li><li><a href="../nodes/prompt-versioning-and-change-management.html"><span class="dot st-not-started" title="not-started"></span>Prompt versioning and change management</a></li><li><a href="../nodes/red-teaming.html"><span class="dot st-not-started" title="not-started"></span>Red teaming</a></li><li><a href="../nodes/regression-testing.html"><span class="dot st-not-started" title="not-started"></span>Regression testing</a></li><li><a href="../nodes/robustness-testing.html"><span class="dot st-not-started" title="not-started"></span>Robustness testing</a></li><li><a href="../nodes/safety-and-harm-evals.html"><span class="dot st-not-started" title="not-started"></span>Safety and harm evaluation</a></li></ul></details><details class="side-branch" open><summary><span class="bnum b06">06</span><a href="../branches/06-production.html">Production</a></summary><ul><li><a href="../nodes/drift-detection.html"><span class="dot st-not-started" title="not-started"></span>Drift detection</a></li><li><a href="../nodes/feedback-loop-to-datasets.html"><span class="dot st-not-started" title="not-started"></span>Feedback loop into datasets</a></li><li><a href="../nodes/incident-response-and-postmortems.html"><span class="dot st-not-started" title="not-started"></span>Incident response and postmortems</a></li><li><a href="../nodes/model-upgrade-and-migration.html"><span class="dot st-not-started" title="not-started"></span>Model upgrade and migration</a></li><li><a href="../nodes/observability-and-tracing.html"><span class="dot st-not-started" title="not-started"></span>Observability and tracing</a></li><li><a href="../nodes/online-experiments.html"><span class="dot st-not-started" title="not-started"></span>A/B tests and online experiments</a></li><li><a href="../nodes/online-metrics-and-user-feedback.html"><span class="dot st-not-started" title="not-started"></span>Online metrics and user feedback</a></li><li><a href="../nodes/privacy-and-pii-in-eval-data.html"><span class="dot st-not-started" title="not-started"></span>Privacy and PII in eval data</a></li><li><a href="../nodes/production-evals-with-judges.html"><span class="dot st-not-started" title="not-started"></span>Production evals with judges</a></li><li><a href="../nodes/runtime-guardrails.html"><span class="dot st-not-started" title="not-started"></span>Runtime guardrails and monitoring</a></li><li><a href="../nodes/shadow-and-canary-releases.html"><span class="dot st-not-started" title="not-started"></span>Shadow and canary releases</a></li><li><a href="../nodes/traffic-sampling-and-logging.html"><span class="dot st-not-started" title="not-started"></span>Traffic sampling and logging</a></li></ul></details><details class="side-branch"><summary><span class="bnum b07">07</span><a href="../branches/07-operating-practice.html">Operating practice</a></summary><ul><li><a href="../nodes/build-vs-buy.html"><span class="dot st-not-started" title="not-started"></span>Build vs. buy</a></li><li><a href="../nodes/eval-cost-management.html"><span class="dot st-not-started" title="not-started"></span>Eval cost management</a></li><li><a href="../nodes/eval-maturity-model.html"><span class="dot st-not-started" title="not-started"></span>Eval maturity model</a></li><li><a href="../nodes/eval-reporting-and-communication.html"><span class="dot st-not-started" title="not-started"></span>Eval reporting and communication</a></li><li><a href="../nodes/eval-tooling-landscape.html"><span class="dot st-not-started" title="not-started"></span>Eval tooling landscape</a></li><li><a href="../nodes/model-and-system-documentation.html"><span class="dot st-not-started" title="not-started"></span>Model and system documentation</a></li><li><a href="../nodes/regulatory-compliance.html"><span class="dot st-not-started" title="not-started"></span>Regulatory compliance</a></li><li><a href="../nodes/responsible-ai-ethics.html"><span class="dot st-not-started" title="not-started"></span>Responsible AI and ethics</a></li><li><a href="../nodes/risk-and-governance-frameworks.html"><span class="dot st-not-started" title="not-started"></span>Risk and governance frameworks</a></li><li><a href="../nodes/standards.html"><span class="dot st-not-started" title="not-started"></span>Standards</a></li><li><a href="../nodes/team-roles-and-process.html"><span class="dot st-not-started" title="not-started"></span>Team roles and process</a></li></ul></details><div class="side-h">More</div><a class="side-top" href="../landscape.html">Landscape</a><a class="side-top" href="../capstone.html">Capstone</a><a class="side-top" href="../about.html">About</a></nav>
+  <main id="main" class="main">
+  <div class="crumbs"><a href="../index.html">Home</a> / Research</div><h1>Research: Production</h1><p class="lede">Sourced notes the Production nodes were written from. Claims marked UNVERIFIED were not confirmed against a fetched primary page.</p><article class="prose"><h1 id="research-06-production-as-of-2026-11-20">Research: 06-production (as of 2026-11-20)</h1>
+<p>Conventions: every claim carries a URL. "UNVERIFIED" = could not confirm from the source itself. "(practitioner)" = non-primary. "[vol]" = volatile, candidate for landscape/.
+Several exercises/mastery items are my own design (not sourced claims); they are marked "(design)".</p>
+<hr />
+<h2 id="observability-and-tracing">observability-and-tracing</h2>
+<p><strong>Why it matters</strong>
+- OpenTelemetry has GenAI semantic conventions that standardise spans for model calls, retrieval, tool execution and agents. Well-known <code>gen_ai.operation.name</code> values include <code>chat</code>, <code>embeddings</code>, <code>retrieval</code>, <code>execute_tool</code>, <code>invoke_agent</code>, <code>plan</code>, <code>search_memory</code> (<a href="https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/gen-ai-spans.md" target="_blank" rel="noopener">OTel GenAI spans</a>). A shared schema lets eval tooling and backends consume traces from any instrumented stack. [vol]
+- The conventions moved out of the core semconv site into a separate repo (<a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener">OTel moved notice</a>); spans and most attributes are marked Development (unstable) (<a href="https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/gen-ai-spans.md" target="_blank" rel="noopener">spans spec</a>). [vol, as-of 2026-11-20]
+- Traces are the raw material for later nodes (sampling, judges, dataset mining, incident debugging). Sculley et al. note ML systems carry ongoing maintenance cost from data dependencies and external-world change (<a href="https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener">Hidden Technical Debt, NIPS 2015</a>); traces are how you see them.</p>
+<p><strong>Failure modes</strong>
+- Capturing content by default leaks PII: the spec marks message/system-instruction/tool-definition attributes as Opt-In and warns they are "likely to contain sensitive information including user/PII data"; content capture defaults to <code>NO_CONTENT</code>, controlled by <code>OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT</code> (<code>NO_CONTENT|SPAN_ONLY|EVENT_ONLY|SPAN_AND_EVENT</code>) (<a href="https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/gen-ai-spans.md" target="_blank" rel="noopener">spans spec</a>). The opposite failure: leaving it off means traces cannot be evaluated or turned into test cases.
+- Attribute churn: unstable conventions can change between versions; pin instrumentation versions (inference from Development status; the status itself is cited above).
+- Traces missing the retrieval and tool steps, so RAG/agent failures cannot be localised (design).
+- Sampling decisions that drop error traces (see traffic-sampling-and-logging).</p>
+<p><strong>Practice exercise</strong> (design)
+- Build a small RAG or tool-calling script. Instrument it with the OTel SDK (or an OTel-GenAI instrumentation library), emitting <code>chat</code>, <code>retrieval</code> and <code>execute_tool</code> spans, and export to a local backend (Jaeger or an OTel Collector file exporter).
+- Run 20 queries, then write a script that reads the exported spans and finds the slowest and the most token-expensive request, plus the span where a deliberately injected bad retrieval occurred.
+- Toggle the content-capture env var and compare what the trace contains.</p>
+<p><strong>Mastery check</strong>
+1. Which GenAI attributes are Opt-In and why? What is the default capture mode?
+2. Given a trace of a wrong RAG answer, which spans do you inspect to decide retrieval vs generation failure?
+3. How do you keep traces useful for eval while meeting privacy constraints? (Cross-ref traffic-sampling-and-logging.)</p>
+<p><strong>Primary sources</strong>
+- <a href="https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/gen-ai-spans.md" target="_blank" rel="noopener">OTel GenAI spans spec (repo)</a>
+- <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener">OTel GenAI moved notice</a>
+- <a href="https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener">Sculley et al. 2015</a></p>
+<hr />
+<h2 id="traffic-sampling-and-logging">traffic-sampling-and-logging</h2>
+<p><strong>Why it matters</strong>
+- Head sampling decides early (e.g. consistent probability by trace ID); simple and cheap but cannot keep "every error trace". Tail sampling decides on the whole trace (errors, latency, attributes) but is stateful and harder to operate; the docs say it is "almost always necessary" for larger systems and suggest combining both for very high volume (<a href="https://opentelemetry.io/docs/concepts/sampling/" target="_blank" rel="noopener">OTel sampling</a>).
+- Eval cost: online LLM judging costs about $0.01-0.10 per assessment (Langfuse estimate) so you must sample (<a href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge" target="_blank" rel="noopener">Langfuse docs</a>, practitioner/vendor, [vol]).
+- Privacy: GDPR Art. 5 requires data "limited to what is necessary" (minimisation) and kept identifiable "no longer than is necessary" (storage limitation) (<a href="https://gdpr-info.eu/art-5-gdpr/" target="_blank" rel="noopener">GDPR Art. 5 text</a>, unofficial reproduction of the regulation; official text at EUR-Lex not fetched).</p>
+<p><strong>Failure modes</strong>
+- Uniform random sampling under-represents rare failures; error/low-feedback/long-conversation traces need stratified or tail-style rules (<a href="https://opentelemetry.io/docs/concepts/sampling/" target="_blank" rel="noopener">OTel sampling</a>).
+- Log content retention beyond need violates storage limitation (above).
+- Automated PII scrubbing is incomplete: Presidio itself states "there is no guarantee that Presidio will find all sensitive information" (<a href="https://presidio.dataprivacystack.org/" target="_blank" rel="noopener">Presidio docs</a>).
+- Sampling bias into datasets: sampling only thumbs-down or only flagged traces biases evals (design; see online-metrics).</p>
+<p><strong>Practice exercise</strong> (design)
+- Take 5k synthetic or public chat logs (e.g. a public chat dataset). Implement (a) 2% uniform sample, (b) stratified sample keeping all errors/long/low-confidence plus 1% of the rest with inverse-probability weights.
+- Estimate a known metric (e.g. refusal rate) from each; compare bias/variance over 200 repeats.
+- Add a Presidio pass and manually inspect 50 samples for misses.</p>
+<p><strong>Mastery check</strong>
+1. When can head sampling not satisfy "keep all failures"? What does tail sampling cost?
+2. How do you get an unbiased metric estimate from a non-uniform sample?
+3. State a retention policy for prompts and justify it against minimisation/storage limitation.</p>
+<p><strong>Primary sources</strong>
+- <a href="https://opentelemetry.io/docs/concepts/sampling/" target="_blank" rel="noopener">OTel sampling concepts</a>
+- <a href="https://gdpr-info.eu/art-5-gdpr/" target="_blank" rel="noopener">GDPR Art. 5</a>
+- <a href="https://presidio.dataprivacystack.org/" target="_blank" rel="noopener">Presidio</a>
+- (practitioner/vendor) <a href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge" target="_blank" rel="noopener">Langfuse online evaluators</a></p>
+<hr />
+<h2 id="online-metrics-and-user-feedback">online-metrics-and-user-feedback</h2>
+<p><strong>Why it matters</strong>
+- Implicit feedback like clicks is biased by position: raw clicks train suboptimal rankers, and propensity-weighted counterfactual estimation corrects this (<a href="https://arxiv.org/abs/1608.04468" target="_blank" rel="noopener">Joachims, Swaminathan, Schnabel</a>). Earlier work by Joachims et al. reported that clicks are biased by presentation and that relative preferences are more reliable than absolute click values (<a href="https://www.cs.cornell.edu/people/tj/publications/joachims_etal_05a.pdf" target="_blank" rel="noopener">Joachims et al. 2005 PDF</a>) - UNVERIFIED in detail: PDF text was not machine-readable in my fetch; the claim is from the paper's known thesis, confirm before citing.
+- Offline metrics may not match online outcomes; Kohavi et al. present controlled experiments as the way to establish causal impact on user-observable behaviour (<a href="https://link.springer.com/article/10.1007/s10618-008-0114-1" target="_blank" rel="noopener">Kohavi et al. 2009</a>, abstract via search).</p>
+<p><strong>Failure modes</strong>
+- Position/presentation bias (above). For chat UIs, analogous selection bias applies: thumbs come from a self-selected few (UNVERIFIED for LLM chat; no primary source found).
+- Metric gaming and proxy mismatch (cross-ref metric-selection).
+- Feedback conflated with quality: users may click or thumb based on tone/length, which mirrors judge verbosity bias (<a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Zheng et al. 2023</a>).
+- Hidden feedback loops: system outputs shape the data later used to train/evaluate it (<a href="https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener">Sculley et al.</a>, abstract lists "hidden feedback loops").</p>
+<p><strong>Practice exercise</strong> (design)
+- Use a public click or preference dataset (e.g. a public search click log or pairwise preference data). Compute naive CTR per position, then an inverse-propensity-weighted estimate with propensities estimated from a randomised slice (or simulate clicks with a known position-bias model and recover true relevance).
+- For an LLM app: define 3 implicit signals (regenerate rate, edit distance, abandonment), compute them on a logged sample, and correlate each with a small human-labelled quality set.</p>
+<p><strong>Mastery check</strong>
+1. Why can't you read CTR as relevance? How does propensity weighting fix it, and what does it assume?
+2. Name two biases in thumbs-up/down feedback and one design change reducing each.
+3. Which implicit signal would you trust for a coding assistant and why? Defend with a correlation to labelled data.</p>
+<p><strong>Primary sources</strong>
+- <a href="https://arxiv.org/abs/1608.04468" target="_blank" rel="noopener">Joachims et al., unbiased LTR (arXiv 1608.04468)</a>
+- <a href="https://link.springer.com/article/10.1007/s10618-008-0114-1" target="_blank" rel="noopener">Kohavi et al. 2009</a>
+- <a href="https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener">Sculley et al. 2015</a></p>
+<hr />
+<h2 id="production-evals-with-judges">production-evals-with-judges</h2>
+<p><strong>Why it matters</strong>
+- Strong LLM judges reach over 80% agreement with humans, the same as human-human agreement, on MT-Bench and Chatbot Arena, which makes scalable scoring of live traffic possible (<a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Zheng et al. 2023</a>).
+- Platforms run judges on a sampled subset of live traces via rules with filters and sampling rates (<a href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge" target="_blank" rel="noopener">Langfuse</a>, vendor, [vol]).
+- Anthropic's eval guidance recommends a different model for grading than the generator and lists LLM-based binary and Likert grading (<a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">Anthropic: develop tests</a>, [vol]).</p>
+<p><strong>Failure modes</strong>
+- Position, verbosity and self-enhancement biases, plus limited reasoning (<a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Zheng et al.</a>).
+- Judge not validated: LLM evaluators inherit LLM flaws; criteria drift as users see outputs, and some criteria only emerge from observed outputs (<a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">Shankar et al. 2024</a>).
+- Cost blowup from judging all traffic (Langfuse cost estimate above); evaluators see only the matched observation, not children, so a judge can lack needed context (<a href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge" target="_blank" rel="noopener">Langfuse</a>).
+- Judge model changes silently shift scores (design; judge is itself subject to provider deprecation, see model-upgrade).</p>
+<p><strong>Practice exercise</strong> (design)
+- Take ~200 logged Q&amp;A pairs (public dataset). Human-label 60. Write a binary judge prompt, measure agreement (Cohen's kappa) with the labels, then run it on the rest at a 10% sample rate; report score with a bootstrap CI.
+- Test swap-order and a verbose rewrite to measure position/verbosity bias.</p>
+<p><strong>Mastery check</strong>
+1. What do you report to claim a production judge is trustworthy (agreement, kappa, CI, bias probes)?
+2. How would you detect that the judge, not the app, caused a score change?
+3. Choose a sampling rate for 1M requests/day with a $200/day budget at $0.05/judgement; what does that imply for detectable effect size?</p>
+<p><strong>Primary sources</strong>
+- <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Zheng et al. MT-Bench</a>
+- <a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">Shankar et al. EvalGen</a>
+- <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">Anthropic develop tests</a>
+- (practitioner/vendor) <a href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge" target="_blank" rel="noopener">Langfuse</a></p>
+<hr />
+<h2 id="online-experiments">online-experiments</h2>
+<p><strong>Why it matters</strong>
+- Controlled experiments are the standard design for establishing causal effect on user-observable behaviour; the Kohavi guide covers surprising results, ingredients, and technical/organisational limits (<a href="https://link.springer.com/article/10.1007/s10618-008-0114-1" target="_blank" rel="noopener">Kohavi et al. 2009</a>).
+- Peeking breaks standard p-values; always-valid p-values/CIs stay valid under continuous monitoring and were deployed on a commercial platform (<a href="https://arxiv.org/abs/1512.04922" target="_blank" rel="noopener">Johari et al.</a>).
+- CUPED uses pre-experiment data to reduce metric variance and raise sensitivity; its benefit depends on the pre/post correlation (<a href="https://exp-platform.com/cuped/" target="_blank" rel="noopener">CUPED page</a>; correlation caveat via <a href="https://arxiv.org/html/2410.09027v1" target="_blank" rel="noopener">search summary of Lin &amp; Crespo 2024</a>, not read directly).
+- Review of statistical challenges in online experimentation (<a href="https://arxiv.org/abs/2212.11366" target="_blank" rel="noopener">arXiv 2212.11366</a>).</p>
+<p><strong>Failure modes</strong>
+- Peeking/early stopping (Johari above).
+- Sample ratio mismatch: observed split differs from intended; Microsoft research calls it one of the most useful data-quality indicators, and the book's index lists SRM p.219 and novelty effect pp.33, 49, 174 (<a href="https://assets.cambridge.org/97811087/24265/index/9781108724265_index.pdf" target="_blank" rel="noopener">search results incl. book index</a>); definitions of novelty effect from the book text UNVERIFIED.
+- LLM-specific: nondeterministic outputs add per-request variance; user-level randomisation and variance reduction needed (design/inference; no primary source found on LLM-specific A/B).
+- Interference/shared state across variants (also cited for canaries in <a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">SRE workbook</a>).</p>
+<p><strong>Practice exercise</strong> (design)
+- Simulate an A/B test with a binary success metric (base 40%, +2pt effect) with 1) fixed-horizon test, 2) daily peeking at p&lt;0.05, measure false-positive rate over 2,000 A/A runs. Then apply CUPED with a correlated pre-period metric and measure variance reduction and a chi-square SRM check with a deliberately buggy 52/48 split.</p>
+<p><strong>Mastery check</strong>
+1. Why is daily peeking at p&lt;0.05 invalid, and what are two fixes?
+2. SRM p-value is 0.0001 - what do you do with the result?
+3. How would you detect a novelty effect for a new assistant UI?</p>
+<p><strong>Primary sources</strong>
+- <a href="https://link.springer.com/article/10.1007/s10618-008-0114-1" target="_blank" rel="noopener">Kohavi et al. 2009</a>
+- <a href="https://arxiv.org/abs/1512.04922" target="_blank" rel="noopener">Johari et al. always-valid</a>
+- <a href="https://exp-platform.com/cuped/" target="_blank" rel="noopener">Deng et al. CUPED (WSDM 2013)</a>
+- <a href="https://arxiv.org/abs/2212.11366" target="_blank" rel="noopener">Statistical challenges review</a>
+- Book: Kohavi, Tang, Xu, Trustworthy Online Controlled Experiments, CUP 2020 (<a href="https://assets.cambridge.org/97811087/24265/index/9781108724265_index.pdf" target="_blank" rel="noopener">index/excerpt</a>)</p>
+<hr />
+<h2 id="shadow-and-canary-releases">shadow-and-canary-releases</h2>
+<p><strong>Why it matters</strong>
+- Canarying is "a partial and time-limited deployment of a change in a service and its evaluation"; canary vs control is effectively A/B testing; exposure of a defect is proportional to canary traffic (<a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">SRE Workbook: canarying</a>).
+- Shadow testing mirrors a copy of live requests to the new variant while only the production variant's response is returned; responses are discarded or logged for offline comparison (<a href="https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html" target="_blank" rel="noopener">AWS SageMaker shadow tests</a>, [vol] vendor docs). It validates operational metrics before promotion.</p>
+<p><strong>Failure modes</strong> (from the SRE Workbook)
+- Imperfect isolation between canary and control; miscalibrated thresholds; metric interval longer than canary duration; synthetic load missing state; before/after comparison confounded by time; run one canary at a time; use absolute SLOs as well as relative comparison (<a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">workbook</a>).
+- LLM-specific: shadow outputs are not seen by users so quality needs a judge or reference (design); stateful agents with side effects cannot be shadowed safely without stubbing tools (design/inference, UNVERIFIED by source).
+- Shadow support has constraints (e.g. some endpoint types incompatible) (<a href="https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html" target="_blank" rel="noopener">AWS</a>).</p>
+<p><strong>Practice exercise</strong> (design)
+- Build a router that sends 5% of requests to a candidate prompt/model (canary) and mirrors 100% of a replayed log to it (shadow). Compare latency, cost, format-validity rate, and judge score; write an automatic rollback rule (e.g. abort if error rate &gt; baseline + threshold) and test it with an injected regression.</p>
+<p><strong>Mastery check</strong>
+1. Shadow vs canary: what does each reveal and not reveal?
+2. Pick 3 canary metrics for a RAG chatbot and thresholds; justify.
+3. Why could hourly metrics invalidate a 30-minute canary?</p>
+<p><strong>Primary sources</strong>
+- <a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Google SRE Workbook: Canarying releases</a>
+- <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html" target="_blank" rel="noopener">AWS SageMaker shadow tests</a></p>
+<hr />
+<h2 id="drift-detection">drift-detection</h2>
+<p><strong>Why it matters</strong>
+- Hosted-model behaviour changes: GPT-4 prime/composite accuracy fell from 84% (March 2023) to 51% (June 2023), and the authors recommend continuous monitoring (<a href="https://arxiv.org/abs/2307.09009" target="_blank" rel="noopener">Chen, Zaharia, Zou</a>).
+- For input drift, a two-sample test on pre-trained-classifier-reduced representations performed best across the shifts tested in "Failing Loudly" (<a href="https://arxiv.org/abs/1810.11953" target="_blank" rel="noopener">Rabanser et al.</a>). Domain-discriminating methods help characterise shifts and judge harm.
+- Concept drift is where the input-target relation changes over time; Gama et al. survey adaptation strategies and evaluation (<a href="https://eprints.bournemouth.ac.uk/22491/" target="_blank" rel="noopener">ACM CSUR 2014 via search</a>; taxonomy of drift types - sudden/gradual/recurring - not verified, page blocked).</p>
+<p><strong>Failure modes</strong>
+- Detecting statistical shift that is harmless (alert fatigue); Rabanser et al. frame assessing harm as separate from detection (<a href="https://arxiv.org/abs/1810.11953" target="_blank" rel="noopener">abstract</a>).
+- Per-column tests with default thresholds: Evidently docs differ across versions on defaults (Wasserstein/K-S/PSI, threshold 0.1, drift_share 50%) - check your version (<a href="https://docs.evidentlyai.com/user-guide/customization/options-for-statistical-tests" target="_blank" rel="noopener">Evidently docs</a> (link 404 as of 2026-11-21), practitioner/OSS, [vol]).
+- Provider-side silent model changes need output/quality drift checks, not only input checks (Chen et al.).
+- Applying tabular-drift tests to text without embeddings: UNVERIFIED (no primary source found on embedding-drift validity).</p>
+<p><strong>Practice exercise</strong> (design)
+- Take a text classification dataset with a natural time split (e.g. news by year). Embed, then run (a) per-dimension KS with Bonferroni, (b) classifier two-sample test (domain classifier AUC), (c) MMD. Inject synthetic drift of increasing magnitude and plot detection power vs false-positive rate. Replay a fixed prompt set against a model weekly and track an output metric (design).</p>
+<p><strong>Mastery check</strong>
+1. Covariate vs label vs concept shift; which can you detect without labels?
+2. Why does the dimensionality-reduction step matter for two-sample tests?
+3. Design the monitoring for a hosted LLM whose provider may change behaviour silently.</p>
+<p><strong>Primary sources</strong>
+- <a href="https://arxiv.org/abs/1810.11953" target="_blank" rel="noopener">Rabanser et al. Failing Loudly</a>
+- <a href="https://arxiv.org/abs/2307.09009" target="_blank" rel="noopener">Chen et al. How is ChatGPT's behavior changing</a>
+- <a href="https://eprints.bournemouth.ac.uk/22491/" target="_blank" rel="noopener">Gama et al. survey</a>
+- (practitioner/OSS) <a href="https://docs.evidentlyai.com/user-guide/customization/options-for-statistical-tests" target="_blank" rel="noopener">Evidently drift options</a> (link 404 as of 2026-11-21)</p>
+<hr />
+<h2 id="runtime-guardrails">runtime-guardrails</h2>
+<p><strong>Why it matters</strong>
+- Llama Guard: an LLM-based classifier for both prompts and responses with a customisable risk taxonomy; reported matching or exceeding moderation baselines on OpenAI Mod and ToxicChat (<a href="https://arxiv.org/abs/2312.06674" target="_blank" rel="noopener">arXiv 2312.06674</a>). [vol]
+- NeMo Guardrails: programmable, user-defined, LLM-independent rails (EMNLP 2023 demo) (<a href="https://arxiv.org/abs/2310.10501" target="_blank" rel="noopener">arXiv 2310.10501</a>).
+- Constitutional Classifiers: 3,000+ hours of red teaming found no universal jailbreak for an early version; cost was +0.38% absolute refusals on production traffic and 23.7% inference overhead (<a href="https://arxiv.org/abs/2501.18837" target="_blank" rel="noopener">arXiv 2501.18837</a>). Shows guardrails must be evaluated on both attack-success and over-refusal/overhead.
+- Liability context: a Canadian tribunal held Air Canada liable for its chatbot's misinformation (Moffatt v. Air Canada, 2024 BCCRT 149) (<a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do" target="_blank" rel="noopener">decision</a>, found via search; summary at <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">ABA</a>, not fetched directly).</p>
+<p><strong>Failure modes</strong>
+- Over-refusal (false positives) and latency/compute cost (Constitutional Classifiers numbers above).
+- Taxonomy mismatch: a guard trained on one policy used with another; Llama Guard supports adapting taxonomy via prompting (<a href="https://arxiv.org/abs/2312.06674" target="_blank" rel="noopener">2312.06674</a>).
+- Benchmark-only evaluation: red teamers vs automated held-out jailbreaks both used in the classifier paper (<a href="https://arxiv.org/abs/2501.18837" target="_blank" rel="noopener">2501.18837</a>).
+- Guard evaluated in isolation but not in the full pipeline (streaming, tools): UNVERIFIED.</p>
+<p><strong>Practice exercise</strong> (design)
+- Run an open guard model (e.g. Llama Guard) or a moderation API over a small labelled mix: 100 harmful and 300 benign-but-edgy prompts from public safety benchmarks. Report recall, false-positive rate, per-category confusion and latency; sweep the decision threshold and plot a precision-recall curve; pick the threshold for a stated cost ratio.</p>
+<p><strong>Mastery check</strong>
+1. What two error rates must a guardrail report, and why is the benign set as important as the attack set?
+2. How would you monitor a live guardrail for drift (block rate over time, sampled review)?
+3. Input vs output rails: what does each catch that the other cannot?</p>
+<p><strong>Primary sources</strong>
+- <a href="https://arxiv.org/abs/2312.06674" target="_blank" rel="noopener">Llama Guard</a>
+- <a href="https://arxiv.org/abs/2310.10501" target="_blank" rel="noopener">NeMo Guardrails</a>
+- <a href="https://arxiv.org/abs/2501.18837" target="_blank" rel="noopener">Constitutional Classifiers</a>
+- <a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do" target="_blank" rel="noopener">Moffatt v. Air Canada decision</a></p>
+<hr />
+<h2 id="feedback-loop-to-datasets">feedback-loop-to-datasets</h2>
+<p><strong>Why it matters</strong>
+- Interviews with 18 ML engineers identify Velocity, Validation and Versioning as the variables governing production success and describe continual monitoring of production performance drops as part of the loop (<a href="https://arxiv.org/abs/2209.09125" target="_blank" rel="noopener">Shankar et al. 2022</a>).
+- Evaluation criteria evolve as you look at outputs ("criteria drift"), so datasets must be refreshed from observed failures (<a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">Shankar et al. 2024</a>).
+- Anthropic's guidance: mirror the real task distribution and include edge cases; more automatically graded questions beat fewer hand-graded (<a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">Anthropic develop tests</a>, [vol]). That page's explicit guidance on production data was not seen (only first 100k chars read).</p>
+<p><strong>Failure modes</strong>
+- Hidden feedback loops and entanglement (<a href="https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener">Sculley et al.</a>).
+- Test-set contamination by training on or tuning against mined failures (design; cross-ref golden-datasets).
+- Unrepresentative mining (only thumbs-down) skews dataset; privacy of logged data (see traffic-sampling-and-logging).
+- Labels from an unvalidated judge become the ground truth (Shankar 2024).</p>
+<p><strong>Practice exercise</strong> (design)
+- From logged traces with a failure flag, mine 50 failures, cluster by error type, write a minimal test case per cluster (input, expected property, scorer), anonymise, add to a versioned dataset with provenance fields, split into dev (for tuning) and a frozen holdout, and confirm the fix flips the case and does not regress the older set.</p>
+<p><strong>Mastery check</strong>
+1. How do you keep a mined-failure set from inflating scores after you fix those failures?
+2. What metadata should each promoted case carry (source trace id, date, label author, privacy status)?
+3. How does criteria drift change when you re-label?</p>
+<p><strong>Primary sources</strong>
+- <a href="https://arxiv.org/abs/2209.09125" target="_blank" rel="noopener">Shankar et al. 2022 Operationalizing ML</a>
+- <a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">Shankar et al. 2024 Who validates the validators</a>
+- <a href="https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener">Sculley et al.</a></p>
+<hr />
+<h2 id="incident-response-and-postmortems">incident-response-and-postmortems</h2>
+<p><strong>Why it matters</strong>
+- Google SRE: blameless postmortems assume everyone had good intentions and fix systems; triggers should be defined in advance (user-visible degradation over a threshold, data loss, on-call intervention such as rollback, long resolution, monitoring failure); good postmortems record impact, mitigation, root causes, follow-ups (<a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">SRE book: postmortem culture</a>).
+- Incident roles: incident command, operations (only group changing the system), communication, planning; declare early; keep a live incident document (<a href="https://sre.google/sre-book/managing-incidents/" target="_blank" rel="noopener">SRE book: managing incidents</a>).
+- The AI Incident Database collects real-world failures to build "collective memory" so mistakes aren't repeated (1,000+ reports at publication) (<a href="https://arxiv.org/abs/2011.08512" target="_blank" rel="noopener">McGregor, arXiv 2011.08512</a>).</p>
+<p><strong>Failure modes</strong>
+- Blame, which hides problems; unreviewed postmortems as formality; stigmatising frequent authors (<a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">SRE postmortem culture</a>).
+- Freelancing, poor communication, narrow technical focus (<a href="https://sre.google/sre-book/managing-incidents/" target="_blank" rel="noopener">SRE incidents</a>).
+- AI-specific: no deterministic repro because of non-determinism and provider-side change (Chen et al.: <a href="https://arxiv.org/abs/2307.09009" target="_blank" rel="noopener">arXiv 2307.09009</a>); no stored traces to replay (see observability); action items that do not become regression tests (design).
+- Org liability for chatbot output (Moffatt, see runtime-guardrails).</p>
+<p><strong>Practice exercise</strong> (design)
+- Pick a public AI incident from the AI Incident Database. Write a blameless postmortem (timeline, impact, contributing factors, detection gap, mitigation) and derive 3 concrete action items, at least one a new eval case and one a monitor/guardrail. Run a tabletop drill with a self-written scenario (e.g. provider silently changes model behaviour).</p>
+<p><strong>Mastery check</strong>
+1. What makes a postmortem "blameless" in practice, and what are the triggers for one?
+2. For an LLM failure that cannot be reproduced, what evidence must you have captured?
+3. Show how each action item closes a detect/prevent/mitigate gap.</p>
+<p><strong>Primary sources</strong>
+- <a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">SRE book: postmortem culture</a>
+- <a href="https://sre.google/sre-book/managing-incidents/" target="_blank" rel="noopener">SRE book: managing incidents</a>
+- <a href="https://arxiv.org/abs/2011.08512" target="_blank" rel="noopener">McGregor, AI Incident Database</a></p>
+<hr />
+<h2 id="model-upgrade-and-migration">model-upgrade-and-migration</h2>
+<p><strong>Why it matters</strong>
+- Anthropic: models move Active -&gt; Legacy -&gt; Deprecated -&gt; Retired; at least 60 days' notice before retirement of public models; retired requests fail; test replacements well before retirement (<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">Anthropic deprecations</a>). Example: <code>claude-sonnet-4-5-20250929</code> deprecated 2026-09-30, retires 2026-11-30, replacement <code>claude-sonnet-5-5</code> (same page). [vol, as-of 2026-11-20]
+- OpenAI: notice of at least 6 months for GA models (about 2 weeks for previews); advises running representative requests against the replacement and comparing outputs, latency, cost (<a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">OpenAI deprecations</a>). Example: <code>gpt-5</code> family shutdown 2026-12-11 (same page). [vol]
+- API parameters can be removed too: Anthropic removed <code>temperature</code>, <code>top_p</code>, <code>top_k</code> in API version <code>2026-10-21</code> (returns 400) (<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">Anthropic deprecations</a>). [vol]
+- Behaviour shifts across versions can be large (Chen et al.: <a href="https://arxiv.org/abs/2307.09009" target="_blank" rel="noopener">arXiv 2307.09009</a>).
+- Partner platforms (Bedrock, Google-managed) follow their own schedules (<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">Anthropic deprecations</a>).</p>
+<p><strong>Failure modes</strong>
+- Unpinned aliases silently change (UNVERIFIED for specific providers; the Claude Code alias note on the deprecations page implies aliases resolve to current models).
+- Not auditing which keys/services still use a deprecated model: Anthropic suggests a Console Usage export by key and model (<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">page</a>).
+- Prompts tuned to the old model regress; parameter/API changes break calls; judge model also deprecated (design).
+- Migration evaluated only on aggregate score; slice regressions hidden (design).</p>
+<p><strong>Practice exercise</strong> (design)
+- Take a prompt app with ~100 golden cases. Run old vs new model (or two versions) with 3 repeats each; compare per-slice pass rates with paired bootstrap CIs, plus latency and cost; examine the discordant cases; produce a go/no-go memo and a rollback plan using shadow then canary.</p>
+<p><strong>Mastery check</strong>
+1. How do you decide a new model is "not worse" statistically given nondeterminism?
+2. List non-quality things to test (parameters, token limits, latency, cost, formatting).
+3. What is your process when the replacement is worse on one slice but better overall?</p>
+<p><strong>Primary sources</strong>
+- <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">Anthropic model deprecations</a>
+- <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">OpenAI deprecations</a>
+- <a href="https://arxiv.org/abs/2307.09009" target="_blank" rel="noopener">Chen et al.</a></p>
+<hr />
+<h2 id="gaps-and-uncertainties">Gaps and uncertainties</h2>
+<ul>
+<li>Prerequisites: <code>drift-detection</code> requires <code>classical-ml-validation</code> (not really about drift; a stats/ML monitoring foundation like two-sample tests is closer); <code>online-experiments</code> prerequisite <code>statistical-inference</code> fine but should also link <code>variance</code> / sequential testing if exist; <code>feedback-loop-to-datasets</code> needs <code>golden-datasets</code> (ok); <code>shadow-and-canary-releases</code> requires <code>ci-eval-gates</code> but canarying is more about runtime SLO comparison than CI gates; <code>incident-response-and-postmortems</code> depends only on observability but also on <code>runtime-guardrails</code> and <code>drift-detection</code> as detection sources. <code>model-upgrade-and-migration</code> should also reference <code>regression-testing</code> plus <code>production-evals-with-judges</code>.</li>
+<li>Boundary overlaps: online-metrics vs online-experiments (metric definitions vs causal analysis); drift-detection vs model-upgrade (provider-side drift); runtime-guardrails vs safety-and-harm-evals.</li>
+<li>Weak sourcing: LLM-specific A/B testing, LLM chat thumbs bias, embedding-drift validity, shadowing agents with side effects, and guard-in-pipeline evaluation had no primary source found. Joachims 2005 and Gama drift taxonomy not read directly.</li>
+<li>Candidates for <code>map/06-production/_candidates.md</code>: cost and latency monitoring (token budgets, SLOs); LLM-specific SLIs/SLOs and error budgets; privacy/PII redaction and data retention; sequential testing/bandits for prompt selection; replay/regression testing from traces; prompt/version management and feature flags; red-teaming in production/abuse monitoring; human review queues and annotation ops; RAG/agent-specific monitoring (retrieval quality, tool-error rates); regulatory post-market monitoring (UNVERIFIED, not researched).</li>
+</ul>
+<h2 id="landscape-items-as-of-2026-11-20">Landscape items (as-of 2026-11-20)</h2>
+<ul>
+<li>OTel GenAI semantic conventions: moved to <code>open-telemetry/semantic-conventions-genai</code>, Development status; content capture env var <code>OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT</code> - <a href="https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/gen-ai-spans.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/gen-ai-spans.md</a></li>
+<li>Anthropic deprecation table: Sonnet 4.5 retires 2026-11-30; Haiku 4.5 not sooner than 2026-10-15; <code>temperature/top_p/top_k</code> removed in API version 2026-10-21 - <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">https://platform.claude.com/docs/en/about-claude/model-deprecations</a></li>
+<li>OpenAI deprecations: <code>gpt-5</code> family shutdown 2026-12-11; whisper-1 2027-02-26 - <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">https://developers.openai.com/api/docs/deprecations</a></li>
+<li>Langfuse online LLM-as-judge (sampling rules, ~$0.01-0.10 per eval) - <a href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge" target="_blank" rel="noopener">https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge</a></li>
+<li>Evidently drift defaults vary by version - <a href="https://docs.evidentlyai.com/user-guide/customization/options-for-statistical-tests" target="_blank" rel="noopener">https://docs.evidentlyai.com/user-guide/customization/options-for-statistical-tests</a> (link 404 as of 2026-11-21)</li>
+<li>Presidio (PII detection; moved to presidio.dataprivacystack.org) - <a href="https://presidio.dataprivacystack.org/" target="_blank" rel="noopener">https://presidio.dataprivacystack.org/</a></li>
+<li>Llama Guard, NeMo Guardrails, Constitutional Classifiers (guardrail models/toolkits) - links in runtime-guardrails</li>
+<li>AWS SageMaker shadow tests - <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html" target="_blank" rel="noopener">https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html</a></li>
+</ul></article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-h">On this page</div><ul><li><a href="#observability-and-tracing">observability-and-tracing</a></li><li><a href="#traffic-sampling-and-logging">traffic-sampling-and-logging</a></li><li><a href="#online-metrics-and-user-feedback">online-metrics-and-user-feedback</a></li><li><a href="#production-evals-with-judges">production-evals-with-judges</a></li><li><a href="#online-experiments">online-experiments</a></li><li><a href="#shadow-and-canary-releases">shadow-and-canary-releases</a></li><li><a href="#drift-detection">drift-detection</a></li><li><a href="#runtime-guardrails">runtime-guardrails</a></li><li><a href="#feedback-loop-to-datasets">feedback-loop-to-datasets</a></li><li><a href="#incident-response-and-postmortems">incident-response-and-postmortems</a></li><li><a href="#model-upgrade-and-migration">model-upgrade-and-migration</a></li><li><a href="#gaps-and-uncertainties">Gaps and uncertainties</a></li><li><a href="#landscape-items-as-of-2026-11-20">Landscape items (as-of 2026-11-20)</a></li></ul></aside>
+</div>
+<div class="scrim" hidden></div>
+<div class="palette" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="palette-box">
+    <input type="search" placeholder="Search nodes, topics, sources…" aria-label="Search query" autocomplete="off">
+    <div class="results" role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

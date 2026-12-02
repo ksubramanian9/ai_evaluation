@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- CI eval gate: PR -> path filter -> eval suite -> compare to baseline -> pass / review / block. -->
+  <g>
+    <rect x="20" y="110" width="190" height="130" rx="14" fill="#F4F5F7" stroke="#D5DAE1" stroke-width="2"/>
+    <text x="115" y="160" text-anchor="middle" font-size="19" font-weight="700" fill="#1F2430">Pull request</text>
+    <text x="115" y="188" text-anchor="middle" font-size="14" fill="#5C6473">changes a prompt, model,</text>
+    <text x="115" y="208" text-anchor="middle" font-size="14" fill="#5C6473">retriever or tool</text>
+
+    <rect x="250" y="110" width="190" height="130" rx="14" fill="#D9E8F8" stroke="#B4D0EF" stroke-width="2"/>
+    <text x="345" y="160" text-anchor="middle" font-size="19" font-weight="700" fill="#1D5794">Path filter</text>
+    <text x="345" y="188" text-anchor="middle" font-size="14" fill="#1F2430">skip the suite when</text>
+    <text x="345" y="208" text-anchor="middle" font-size="14" fill="#1F2430">nothing relevant changed</text>
+
+    <rect x="480" y="110" width="190" height="130" rx="14" fill="#D5F0E4" stroke="#A9DEC6" stroke-width="2"/>
+    <text x="575" y="160" text-anchor="middle" font-size="19" font-weight="700" fill="#1C6A4B">Run eval suite</text>
+    <text x="575" y="188" text-anchor="middle" font-size="14" fill="#1F2430">golden set, cached,</text>
+    <text x="575" y="208" text-anchor="middle" font-size="14" fill="#1F2430">repeated runs</text>
+
+    <rect x="710" y="110" width="200" height="130" rx="14" fill="#FCE3D1" stroke="#984613" stroke-width="2.5"/>
+    <text x="810" y="160" text-anchor="middle" font-size="19" font-weight="700" fill="#984613">Compare</text>
+    <text x="810" y="188" text-anchor="middle" font-size="14" fill="#1F2430">difference from baseline</text>
+    <text x="810" y="208" text-anchor="middle" font-size="14" fill="#1F2430">with its 95% interval</text>
+  </g>
+  <g fill="#5C6473">
+    <path d="M 214 166 L 238 175 L 214 184 Z"/><path d="M 444 166 L 468 175 L 444 184 Z"/><path d="M 674 166 L 698 175 L 674 184 Z"/>
+  </g>
+
+  <g stroke="#5C6473" stroke-width="2.5" fill="none">
+    <path d="M 910 175 C 940 175, 940 60, 968 60"/>
+    <path d="M 910 175 L 968 175"/>
+    <path d="M 910 175 C 940 175, 940 290, 968 290"/>
+  </g>
+  <rect x="970" y="22" width="210" height="76" rx="14" fill="#D5F0E4" stroke="#1C6A4B" stroke-width="2"/>
+  <text x="990" y="54" font-size="18" font-weight="700" fill="#1C6A4B">Pass</text>
+  <text x="990" y="78" font-size="14" fill="#1F2430">no drop beyond noise</text>
+  <rect x="970" y="137" width="210" height="76" rx="14" fill="#F8EEC8" stroke="#735600" stroke-width="2"/>
+  <text x="990" y="169" font-size="18" font-weight="700" fill="#735600">Review</text>
+  <text x="990" y="193" font-size="14" fill="#1F2430">interval spans the threshold</text>
+  <rect x="970" y="252" width="210" height="76" rx="14" fill="#F7DCE4" stroke="#972D53" stroke-width="2"/>
+  <text x="990" y="284" font-size="18" font-weight="700" fill="#972D53">Block</text>
+  <text x="990" y="308" font-size="14" fill="#1F2430">clear drop past threshold</text>
+
+  <g font-size="15">
+    <rect x="20" y="370" width="370" height="76" rx="12" fill="#F4F5F7"/>
+    <text x="40" y="402" font-weight="600" fill="#1F2430">Gate on the difference,</text>
+    <text x="40" y="424" fill="#5C6473">not on a raw score</text>
+    <rect x="415" y="370" width="370" height="76" rx="12" fill="#F4F5F7"/>
+    <text x="435" y="402" font-weight="600" fill="#1F2430">Cache key covers every input:</text>
+    <text x="435" y="424" fill="#5C6473">prompt, model, data and grader</text>
+    <rect x="810" y="370" width="370" height="76" rx="12" fill="#F4F5F7"/>
+    <text x="830" y="402" font-weight="600" fill="#1F2430">Keep test data and responses</text>
+    <text x="830" y="424" fill="#5C6473">out of CI logs and artifacts</text>
+  </g>
+</svg>

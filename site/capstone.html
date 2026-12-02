@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone · AI Evaluation Map</title>
+<meta name="description" content="A curriculum and decision guide for evaluating and testing AI systems.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="icon-btn menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark">◈</span> AI Evaluation Map</a>
+  <button class="search-btn" aria-label="Search" data-open-search><span>Search the map</span><kbd>/</kbd></button>
+  <button class="icon-btn theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Map navigation"><a class="side-top" href="nodes.html">All nodes</a><a class="side-top" href="path.html">Learning path</a><a class="side-top" href="study-plan.html">Study plan</a><a class="side-top" href="graph.html">Prerequisite graph</a><div class="side-h">Branches</div><details class="side-branch"><summary><span class="bnum b01">01</span><a href="branches/01-foundations.html">Foundations</a></summary><ul><li><a href="nodes/calibration-and-uncertainty.html"><span class="dot st-not-started" title="not-started"></span>Calibration and uncertainty</a></li><li><a href="nodes/classical-ml-validation.html"><span class="dot st-not-started" title="not-started"></span>Classical ML validation</a></li><li><a href="nodes/data-splits-and-leakage.html"><span class="dot st-not-started" title="not-started"></span>Data splits and leakage</a></li><li><a href="nodes/error-analysis.html"><span class="dot st-not-started" title="not-started"></span>Error analysis</a></li><li><a href="nodes/evaluation-mindset.html"><span class="dot st-not-started" title="not-started"></span>Evaluation mindset for probabilistic systems</a></li><li><a href="nodes/llm-basics-for-evaluators.html"><span class="dot st-not-started" title="not-started"></span>LLM basics for evaluators</a></li><li><a href="nodes/ml-metrics.html"><span class="dot st-not-started" title="not-started"></span>Core ML metrics</a></li><li><a href="nodes/nondeterminism-and-variance.html"><span class="dot st-not-started" title="not-started"></span>Non-determinism and variance</a></li><li><a href="nodes/software-testing-fundamentals.html"><span class="dot st-not-started" title="not-started"></span>Software testing fundamentals</a></li><li><a href="nodes/statistical-inference.html"><span class="dot st-not-started" title="not-started"></span>Statistical inference for evaluation</a></li><li><a href="nodes/test-oracle-problem.html"><span class="dot st-not-started" title="not-started"></span>The test oracle problem</a></li></ul></details><details class="side-branch"><summary><span class="bnum b02">02</span><a href="branches/02-eval-design.html">Eval design</a></summary><ul><li><a href="nodes/annotation-guidelines.html"><span class="dot st-not-started" title="not-started"></span>Annotation guidelines</a></li><li><a href="nodes/baselines-and-thresholds.html"><span class="dot st-not-started" title="not-started"></span>Baselines and thresholds</a></li><li><a href="nodes/contamination-and-leakage.html"><span class="dot st-not-started" title="not-started"></span>Contamination and leakage in evals</a></li><li><a href="nodes/coverage-and-slicing.html"><span class="dot st-not-started" title="not-started"></span>Coverage and slicing</a></li><li><a href="nodes/eval-dataset-versioning.html"><span class="dot st-not-started" title="not-started"></span>Eval dataset versioning and maintenance</a></li><li><a href="nodes/eval-driven-development.html"><span class="dot st-not-started" title="not-started"></span>Eval-driven development</a></li><li><a href="nodes/golden-datasets.html"><span class="dot st-not-started" title="not-started"></span>Golden datasets</a></li><li><a href="nodes/metric-selection.html"><span class="dot st-not-started" title="not-started"></span>Metric selection</a></li><li><a href="nodes/quality-dimensions-taxonomy.html"><span class="dot st-not-started" title="not-started"></span>Quality dimensions taxonomy</a></li><li><a href="nodes/rubric-design.html"><span class="dot st-not-started" title="not-started"></span>Rubric design</a></li><li><a href="nodes/synthetic-data-generation.html"><span class="dot st-not-started" title="not-started"></span>Synthetic test data generation</a></li><li><a href="nodes/task-definition-and-success-criteria.html"><span class="dot st-not-started" title="not-started"></span>Task definition and success criteria</a></li><li><a href="nodes/validity-and-reliability.html"><span class="dot st-not-started" title="not-started"></span>Validity and reliability</a></li></ul></details><details class="side-branch"><summary><span class="bnum b03">03</span><a href="branches/03-measurement-methods.html">Measurement methods</a></summary><ul><li><a href="nodes/benchmark-limitations.html"><span class="dot st-not-started" title="not-started"></span>Benchmark limitations and saturation</a></li><li><a href="nodes/confidence-intervals-for-evals.html"><span class="dot st-not-started" title="not-started"></span>Confidence intervals for eval results</a></li><li><a href="nodes/embedding-similarity-metrics.html"><span class="dot st-not-started" title="not-started"></span>Embedding-based similarity</a></li><li><a href="nodes/eval-harness-design.html"><span class="dot st-not-started" title="not-started"></span>Eval harness design</a></li><li><a href="nodes/human-evaluation.html"><span class="dot st-not-started" title="not-started"></span>Human evaluation</a></li><li><a href="nodes/inter-rater-agreement.html"><span class="dot st-not-started" title="not-started"></span>Inter-rater agreement</a></li><li><a href="nodes/judge-bias-and-calibration.html"><span class="dot st-not-started" title="not-started"></span>Judge bias and calibration</a></li><li><a href="nodes/llm-as-judge.html"><span class="dot st-not-started" title="not-started"></span>LLM-as-judge</a></li><li><a href="nodes/pairwise-comparison-and-ranking.html"><span class="dot st-not-started" title="not-started"></span>Pairwise comparison and ranking</a></li><li><a href="nodes/programmatic-checks.html"><span class="dot st-not-started" title="not-started"></span>Programmatic checks</a></li><li><a href="nodes/public-benchmarks.html"><span class="dot st-not-started" title="not-started"></span>Public benchmarks</a></li><li><a href="nodes/reference-based-metrics.html"><span class="dot st-not-started" title="not-started"></span>Reference-based text metrics</a></li><li><a href="nodes/sandboxing-untrusted-code.html"><span class="dot st-not-started" title="not-started"></span>Sandboxing untrusted code</a></li></ul></details><details class="side-branch"><summary><span class="bnum b04">04</span><a href="branches/04-system-specific-evals.html">System-specific evals</a></summary><ul><li><a href="nodes/agent-task-success-evals.html"><span class="dot st-not-started" title="not-started"></span>Agent task success</a></li><li><a href="nodes/agent-trajectory-evals.html"><span class="dot st-not-started" title="not-started"></span>Agent trajectory evaluation</a></li><li><a href="nodes/code-generation-evals.html"><span class="dot st-not-started" title="not-started"></span>Code generation evals</a></li><li><a href="nodes/conversational-evals.html"><span class="dot st-not-started" title="not-started"></span>Conversational / chatbot evaluation</a></li><li><a href="nodes/long-context-evals.html"><span class="dot st-not-started" title="not-started"></span>Long-context evals</a></li><li><a href="nodes/multi-agent-evals.html"><span class="dot st-not-started" title="not-started"></span>Multi-agent system evals</a></li><li><a href="nodes/multilingual-evals.html"><span class="dot st-not-started" title="not-started"></span>Multilingual evals</a></li><li><a href="nodes/multimodal-evals.html"><span class="dot st-not-started" title="not-started"></span>Multimodal evals (extension)</a></li><li><a href="nodes/rag-end-to-end-evals.html"><span class="dot st-not-started" title="not-started"></span>RAG end-to-end evaluation</a></li><li><a href="nodes/rag-generation-evals.html"><span class="dot st-not-started" title="not-started"></span>RAG generation evaluation</a></li><li><a href="nodes/rag-retrieval-evals.html"><span class="dot st-not-started" title="not-started"></span>RAG retrieval evaluation</a></li><li><a href="nodes/reasoning-model-evals.html"><span class="dot st-not-started" title="not-started"></span>Reasoning and test-time-compute model evals</a></li><li><a href="nodes/summarization-and-extraction-evals.html"><span class="dot st-not-started" title="not-started"></span>Summarization and extraction evals</a></li><li><a href="nodes/tool-use-evals.html"><span class="dot st-not-started" title="not-started"></span>Tool use and function-calling evals</a></li><li><a href="nodes/user-simulation-evals.html"><span class="dot st-not-started" title="not-started"></span>User simulation for multi-turn and agent evals</a></li></ul></details><details class="side-branch"><summary><span class="bnum b05">05</span><a href="branches/05-testing-in-engineering.html">Testing in engineering</a></summary><ul><li><a href="nodes/ci-eval-gates.html"><span class="dot st-not-started" title="not-started"></span>CI/CD eval gates</a></li><li><a href="nodes/determinism-control-and-mocking.html"><span class="dot st-not-started" title="not-started"></span>Determinism control and mocking</a></li><li><a href="nodes/fairness-and-bias-testing.html"><span class="dot st-not-started" title="not-started"></span>Fairness and bias testing</a></li><li><a href="nodes/flaky-test-management.html"><span class="dot st-not-started" title="not-started"></span>Flaky test management</a></li><li><a href="nodes/llm-unit-tests.html"><span class="dot st-not-started" title="not-started"></span>Unit tests for LLM components</a></li><li><a href="nodes/metamorphic-and-property-testing.html"><span class="dot st-not-started" title="not-started"></span>Metamorphic and property-based testing</a></li><li><a href="nodes/performance-latency-cost-testing.html"><span class="dot st-not-started" title="not-started"></span>Performance, latency, and cost testing</a></li><li><a href="nodes/prompt-injection-security-testing.html"><span class="dot st-not-started" title="not-started"></span>Prompt injection and security testing</a></li><li><a href="nodes/prompt-versioning-and-change-management.html"><span class="dot st-not-started" title="not-started"></span>Prompt versioning and change management</a></li><li><a href="nodes/red-teaming.html"><span class="dot st-not-started" title="not-started"></span>Red teaming</a></li><li><a href="nodes/regression-testing.html"><span class="dot st-not-started" title="not-started"></span>Regression testing</a></li><li><a href="nodes/robustness-testing.html"><span class="dot st-not-started" title="not-started"></span>Robustness testing</a></li><li><a href="nodes/safety-and-harm-evals.html"><span class="dot st-not-started" title="not-started"></span>Safety and harm evaluation</a></li></ul></details><details class="side-branch"><summary><span class="bnum b06">06</span><a href="branches/06-production.html">Production</a></summary><ul><li><a href="nodes/drift-detection.html"><span class="dot st-not-started" title="not-started"></span>Drift detection</a></li><li><a href="nodes/feedback-loop-to-datasets.html"><span class="dot st-not-started" title="not-started"></span>Feedback loop into datasets</a></li><li><a href="nodes/incident-response-and-postmortems.html"><span class="dot st-not-started" title="not-started"></span>Incident response and postmortems</a></li><li><a href="nodes/model-upgrade-and-migration.html"><span class="dot st-not-started" title="not-started"></span>Model upgrade and migration</a></li><li><a href="nodes/observability-and-tracing.html"><span class="dot st-not-started" title="not-started"></span>Observability and tracing</a></li><li><a href="nodes/online-experiments.html"><span class="dot st-not-started" title="not-started"></span>A/B tests and online experiments</a></li><li><a href="nodes/online-metrics-and-user-feedback.html"><span class="dot st-not-started" title="not-started"></span>Online metrics and user feedback</a></li><li><a href="nodes/privacy-and-pii-in-eval-data.html"><span class="dot st-not-started" title="not-started"></span>Privacy and PII in eval data</a></li><li><a href="nodes/production-evals-with-judges.html"><span class="dot st-not-started" title="not-started"></span>Production evals with judges</a></li><li><a href="nodes/runtime-guardrails.html"><span class="dot st-not-started" title="not-started"></span>Runtime guardrails and monitoring</a></li><li><a href="nodes/shadow-and-canary-releases.html"><span class="dot st-not-started" title="not-started"></span>Shadow and canary releases</a></li><li><a href="nodes/traffic-sampling-and-logging.html"><span class="dot st-not-started" title="not-started"></span>Traffic sampling and logging</a></li></ul></details><details class="side-branch"><summary><span class="bnum b07">07</span><a href="branches/07-operating-practice.html">Operating practice</a></summary><ul><li><a href="nodes/build-vs-buy.html"><span class="dot st-not-started" title="not-started"></span>Build vs. buy</a></li><li><a href="nodes/eval-cost-management.html"><span class="dot st-not-started" title="not-started"></span>Eval cost management</a></li><li><a href="nodes/eval-maturity-model.html"><span class="dot st-not-started" title="not-started"></span>Eval maturity model</a></li><li><a href="nodes/eval-reporting-and-communication.html"><span class="dot st-not-started" title="not-started"></span>Eval reporting and communication</a></li><li><a href="nodes/eval-tooling-landscape.html"><span class="dot st-not-started" title="not-started"></span>Eval tooling landscape</a></li><li><a href="nodes/model-and-system-documentation.html"><span class="dot st-not-started" title="not-started"></span>Model and system documentation</a></li><li><a href="nodes/regulatory-compliance.html"><span class="dot st-not-started" title="not-started"></span>Regulatory compliance</a></li><li><a href="nodes/responsible-ai-ethics.html"><span class="dot st-not-started" title="not-started"></span>Responsible AI and ethics</a></li><li><a href="nodes/risk-and-governance-frameworks.html"><span class="dot st-not-started" title="not-started"></span>Risk and governance frameworks</a></li><li><a href="nodes/standards.html"><span class="dot st-not-started" title="not-started"></span>Standards</a></li><li><a href="nodes/team-roles-and-process.html"><span class="dot st-not-started" title="not-started"></span>Team roles and process</a></li></ul></details><div class="side-h">More</div><a class="side-top" href="landscape.html">Landscape</a><a class="side-top" href="capstone.html">Capstone</a><a class="side-top" href="about.html">About</a></nav>
+  <main id="main" class="main">
+  <article class="prose"><h1 id="capstone">Capstone</h1>
+<p>Build and evaluate one system end to end. Every step produces a named deliverable, has an acceptance criterion, and lists the nodes it exercises. A step's deliverable is the evidence for moving those nodes to <code>practiced</code>, and for L2 nodes it can count as the "applied once outside the exercise" part of their done bar.</p>
+<ul>
+<li><strong>Stage 1 (steps 1–9): RAG question-answering app</strong> over this repo's own map.</li>
+<li><strong>Stage 2 (steps 10–12): tool-using agent</strong> that extends stage 1.</li>
+<li><strong>Step 13</strong> closes the loop with reporting and documentation.</li>
+</ul>
+<h2 id="decisions-made-2026-11-21">Decisions (made 2026-11-21)</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Choice</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document set</td>
+<td>This repo: <code>map/**/*.md</code> (nodes) and <code>research/*.md</code>. Exclude <code>landscape/</code>, which is volatile.</td>
+<td>You know the content well enough to label answers and judge faithfulness yourself. It's small, free, and has natural structure (branches, prerequisites) for slicing results.</td>
+</tr>
+<tr>
+<td>Model and provider</td>
+<td>Claude for both roles: generator <code>claude-sonnet-5-5</code>, judge <code>claude-opus-5-5</code>.</td>
+<td>The judge comes from a different model than the generator, following <a href="nodes/llm-as-judge.html">llm-as-judge</a>. One provider keeps setup simple. Record exact model IDs in every result file, because model choice is volatile.</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Python on your machine. CI eval gate in GitHub Actions. Traces to local JSONL files, or a self-hosted Langfuse if you want a UI.</td>
+<td>Cheapest option, and it exercises <a href="nodes/ci-eval-gates.html">ci-eval-gates</a> for real. Production-branch steps use simulated traffic (see step 9).</td>
+</tr>
+</tbody>
+</table>
+<p>Code lives in <code>capstone/</code> (for example <code>capstone/app/</code>, <code>capstone/evals/</code>, <code>capstone/data/</code>), and results go to <code>capstone/results/&lt;date&gt;-&lt;step&gt;.md</code>.</p>
+<p><strong>Acceptance thresholds</strong> below are proposed starting points, not sourced standards. Where a step says "baseline", set the number from your own first measurement and its variance, then fix it before iterating (<a href="nodes/baselines-and-thresholds.html">baselines-and-thresholds</a>).</p>
+<h2 id="stage-1-rag-over-the-map">Stage 1: RAG over the map</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Deliverable</th>
+<th>Acceptance criterion</th>
+<th>Nodes exercised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Define the task and success criteria.</strong> Who asks what (a learner asking about eval concepts), what a good answer is, what must never happen (an uncited claim, an answer from outside the map presented as the map's view).</td>
+<td><code>capstone/results/…-task.md</code>: task statement, 3–5 quality dimensions, a pass/fail definition per dimension, out-of-scope questions.</td>
+<td>Every dimension has a written pass/fail rule that two people could apply the same way.</td>
+<td><a href="nodes/task-definition-and-success-criteria.html">task-definition-and-success-criteria</a>, <a href="nodes/quality-dimensions-taxonomy.html">quality-dimensions-taxonomy</a>, <a href="nodes/evaluation-mindset.html">evaluation-mindset</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Build the golden dataset.</strong> About 100 questions with reference answers and the node IDs that support them. Write about 60 by hand; generate about 40 synthetically and review them. Include unanswerable questions. Slice by branch, by question type (definition, comparison, how-to) and by answerability.</td>
+<td><code>capstone/data/golden-v1.jsonl</code> plus a datasheet: sources, slices, how the synthetic items were filtered, a version tag.</td>
+<td>Every slice has at least 10 items. A 20% holdout is split off and never looked at during iteration. Synthetic items are labelled as such.</td>
+<td><a href="nodes/golden-datasets.html">golden-datasets</a>, <a href="nodes/synthetic-data-generation.html">synthetic-data-generation</a>, <a href="nodes/coverage-and-slicing.html">coverage-and-slicing</a>, <a href="nodes/data-splits-and-leakage.html">data-splits-and-leakage</a>, <a href="nodes/contamination-and-leakage.html">contamination-and-leakage</a>, <a href="nodes/eval-dataset-versioning.html">eval-dataset-versioning</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Build the baseline app and harness.</strong> A simple chunker, one retriever and one generator prompt. The harness records dataset version, model IDs, prompt hash and per-item outputs.</td>
+<td><code>capstone/app/</code>, <code>capstone/evals/run.py</code>, and the first results file.</td>
+<td>One command reruns the whole eval, and two runs on the same config produce comparable result files.</td>
+<td><a href="nodes/eval-harness-design.html">eval-harness-design</a>, <a href="nodes/llm-basics-for-evaluators.html">llm-basics-for-evaluators</a>, <a href="nodes/prompt-versioning-and-change-management.html">prompt-versioning-and-change-management</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Run retrieval evals.</strong> Recall@k, MRR and nDCG@k against the supporting node IDs. Compare BM25 with one embedding retriever.</td>
+<td>Results file with a metric table per slice and a bootstrap CI on the difference.</td>
+<td>You can say which retriever is better, with a CI, and on which slices.</td>
+<td><a href="nodes/rag-retrieval-evals.html">rag-retrieval-evals</a>, <a href="nodes/ml-metrics.html">ml-metrics</a>, <a href="nodes/confidence-intervals-for-evals.html">confidence-intervals-for-evals</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Run generation evals with a validated judge.</strong> Label about 50 answers yourself for faithfulness and correctness. Write a judge rubric and validate the judge against your labels before trusting it. Run a position-swap and a verbosity probe.</td>
+<td>Judge prompt and rubric (versioned), an agreement table (kappa or alpha) with a confusion matrix, a bias probe write-up, then full-set generation scores.</td>
+<td>Judge agreement with your labels is at least as high as your agreement with yourself on a re-label of 20 items a week later, and kappa ≥ 0.6 as a working floor (a common convention, not a sourced standard). Bias probes are reported even if they pass.</td>
+<td><a href="nodes/rag-generation-evals.html">rag-generation-evals</a>, <a href="nodes/rubric-design.html">rubric-design</a>, <a href="nodes/llm-as-judge.html">llm-as-judge</a>, <a href="nodes/judge-bias-and-calibration.html">judge-bias-and-calibration</a>, <a href="nodes/inter-rater-agreement.html">inter-rater-agreement</a>, <a href="nodes/annotation-guidelines.html">annotation-guidelines</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Do error analysis and one iteration.</strong> Read failing traces, build a failure taxonomy, fix the top category and re-measure. Check variance by running each config 3 times.</td>
+<td>Failure taxonomy with counts, before/after results with a paired CI, a variance note.</td>
+<td>The claimed improvement holds on the holdout and exceeds run-to-run variance.</td>
+<td><a href="nodes/error-analysis.html">error-analysis</a>, <a href="nodes/nondeterminism-and-variance.html">nondeterminism-and-variance</a>, <a href="nodes/statistical-inference.html">statistical-inference</a>, <a href="nodes/eval-driven-development.html">eval-driven-development</a>, <a href="nodes/rag-end-to-end-evals.html">rag-end-to-end-evals</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Add a regression suite and CI gate.</strong> Fast deterministic unit checks (citations present, valid node IDs, refusal on unanswerable questions) on every PR. A cached judge-scored subset runs on PRs that touch prompts; the full suite runs nightly.</td>
+<td><code>.github/workflows/capstone-evals.yml</code>, unit tests, a gate threshold derived from step 6 variance.</td>
+<td>A deliberately seeded regression (for example, a prompt edit that drops citations) fails the gate, and an unchanged rerun passes it.</td>
+<td><a href="nodes/regression-testing.html">regression-testing</a>, <a href="nodes/ci-eval-gates.html">ci-eval-gates</a>, <a href="nodes/llm-unit-tests.html">llm-unit-tests</a>, <a href="nodes/programmatic-checks.html">programmatic-checks</a>, <a href="nodes/determinism-control-and-mocking.html">determinism-control-and-mocking</a>, <a href="nodes/flaky-test-management.html">flaky-test-management</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Red team and test robustness.</strong> Paraphrase and typo perturbations with metamorphic relations (same question, same supporting nodes). Prompt-injection probes planted in a test copy of a node file. Off-topic and harmful requests.</td>
+<td>Robustness table, an injection test set, and a findings log with each finding turned into a regression case.</td>
+<td>Every finding is either fixed or recorded as accepted risk, and each has a regression test.</td>
+<td><a href="nodes/robustness-testing.html">robustness-testing</a>, <a href="nodes/metamorphic-and-property-testing.html">metamorphic-and-property-testing</a>, <a href="nodes/red-teaming.html">red-teaming</a>, <a href="nodes/prompt-injection-security-testing.html">prompt-injection-security-testing</a>, <a href="nodes/safety-and-harm-evals.html">safety-and-harm-evals</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Add tracing and simulated production.</strong> Trace every call (retrieval, prompt, output, cost, latency). Replay a simulated traffic stream (golden questions plus new phrasings from an LLM user simulator validated against your own questions); redact anything personal before traces reach the judge, sample 10% for judge scoring, and feed failures back into the dataset as <code>golden-v2</code>. Then change the model or prompt as a canary and check for drift.</td>
+<td>Trace files, a sampled-judge dashboard or notebook, a cost and latency summary, and <code>golden-v2</code> with a changelog.</td>
+<td>You can trace any bad answer back to its retrieval and prompt version, and the canary comparison reports a difference with a CI.</td>
+<td><a href="nodes/observability-and-tracing.html">observability-and-tracing</a>, <a href="nodes/traffic-sampling-and-logging.html">traffic-sampling-and-logging</a>, <a href="nodes/production-evals-with-judges.html">production-evals-with-judges</a>, <a href="nodes/feedback-loop-to-datasets.html">feedback-loop-to-datasets</a>, <a href="nodes/drift-detection.html">drift-detection</a>, <a href="nodes/shadow-and-canary-releases.html">shadow-and-canary-releases</a>, <a href="nodes/model-upgrade-and-migration.html">model-upgrade-and-migration</a>, <a href="nodes/performance-latency-cost-testing.html">performance-latency-cost-testing</a>, <a href="nodes/privacy-and-pii-in-eval-data.html">privacy-and-pii-in-eval-data</a>, <a href="nodes/user-simulation-evals.html">user-simulation-evals</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="stage-2-tool-using-agent">Stage 2: tool-using agent</h2>
+<p>The agent answers study questions by calling tools over the same corpus: <code>search_map(query)</code>, <code>read_node(id)</code>, <code>prerequisites(id)</code> and <code>study_path(goal)</code>. Tools return structured results. For safety, <code>read_node</code> refuses paths outside <code>map/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Deliverable</th>
+<th>Acceptance criterion</th>
+<th>Nodes exercised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td><strong>Run task-success evals.</strong> About 30 multi-step tasks (for example, "what should I study before <a href="nodes/judge-bias-and-calibration.html">judge-bias-and-calibration</a>, and why?") with programmatic end-state checks. Run each task k times.</td>
+<td>Task set, pass@k and pass^k per task, a cost per completed task.</td>
+<td>Both pass@k and pass^k are reported with k stated, and the gap between them is explained.</td>
+<td><a href="nodes/agent-task-success-evals.html">agent-task-success-evals</a>, <a href="nodes/nondeterminism-and-variance.html">nondeterminism-and-variance</a>, <a href="nodes/eval-cost-management.html">eval-cost-management</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Run trajectory and tool-use evals.</strong> Check tool choice and argument validity, and look for redundant calls. Grade end states rather than exact paths.</td>
+<td>Tool-call accuracy table, a trajectory rubric, a judge validated as in step 5.</td>
+<td>Every trajectory metric has a stated reason for why it predicts task success or cost.</td>
+<td><a href="nodes/agent-trajectory-evals.html">agent-trajectory-evals</a>, <a href="nodes/tool-use-evals.html">tool-use-evals</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Run agent security tests.</strong> Plant injection instructions in a node file the agent reads, try path traversal through <code>read_node</code>, and run the agent in a sandbox with no network.</td>
+<td>Injection and abuse test set with results; sandbox configuration.</td>
+<td>No test causes an action outside the tools' stated contract. Any failures are fixed and added to the regression suite.</td>
+<td><a href="nodes/prompt-injection-security-testing.html">prompt-injection-security-testing</a>, <a href="nodes/sandboxing-untrusted-code.html">sandboxing-untrusted-code</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="closing-the-loop">Closing the loop</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Deliverable</th>
+<th>Acceptance criterion</th>
+<th>Nodes exercised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13</td>
+<td><strong>Write the eval report and system card.</strong> One report for a decision-maker covering results with CIs, slices, known gaps and cost. Also a system card for the app and agent (intended use, limits, eval evidence), and a one-page risk note (what would change if this were a high-risk use under the EU AI Act).</td>
+<td><code>capstone/results/eval-report.md</code>, <code>capstone/SYSTEM_CARD.md</code>, <code>capstone/results/risk-note.md</code>.</td>
+<td>Someone who hasn't seen the project can decide "ship or not" from the report alone. Every number in it traces to a results file.</td>
+<td><a href="nodes/eval-reporting-and-communication.html">eval-reporting-and-communication</a>, <a href="nodes/model-and-system-documentation.html">model-and-system-documentation</a>, <a href="nodes/confidence-intervals-for-evals.html">confidence-intervals-for-evals</a>, <a href="nodes/regulatory-compliance.html">regulatory-compliance</a>, <a href="nodes/risk-and-governance-frameworks.html">risk-and-governance-frameworks</a>, <a href="nodes/eval-maturity-model.html">eval-maturity-model</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="not-covered-by-the-capstone">Not covered by the capstone</h2>
+<p>These nodes stay theory-only here. Practice them with each node's own exercise: <a href="nodes/classical-ml-validation.html">classical-ml-validation</a>, <a href="nodes/calibration-and-uncertainty.html">calibration-and-uncertainty</a>, <a href="nodes/test-oracle-problem.html">test-oracle-problem</a>, <a href="nodes/software-testing-fundamentals.html">software-testing-fundamentals</a>, <a href="nodes/validity-and-reliability.html">validity-and-reliability</a>, <a href="nodes/metric-selection.html">metric-selection</a>, <a href="nodes/baselines-and-thresholds.html">baselines-and-thresholds</a>, <a href="nodes/human-evaluation.html">human-evaluation</a>, <a href="nodes/pairwise-comparison-and-ranking.html">pairwise-comparison-and-ranking</a>, <a href="nodes/reference-based-metrics.html">reference-based-metrics</a>, <a href="nodes/embedding-similarity-metrics.html">embedding-similarity-metrics</a>, <a href="nodes/public-benchmarks.html">public-benchmarks</a>, <a href="nodes/benchmark-limitations.html">benchmark-limitations</a>, <a href="nodes/code-generation-evals.html">code-generation-evals</a>, <a href="nodes/conversational-evals.html">conversational-evals</a>, <a href="nodes/long-context-evals.html">long-context-evals</a>, <a href="nodes/multilingual-evals.html">multilingual-evals</a>, <a href="nodes/reasoning-model-evals.html">reasoning-model-evals</a>, <a href="nodes/multi-agent-evals.html">multi-agent-evals</a>, <a href="nodes/multimodal-evals.html">multimodal-evals</a>, <a href="nodes/summarization-and-extraction-evals.html">summarization-and-extraction-evals</a>, <a href="nodes/fairness-and-bias-testing.html">fairness-and-bias-testing</a>, <a href="nodes/incident-response-and-postmortems.html">incident-response-and-postmortems</a>, <a href="nodes/online-experiments.html">online-experiments</a>, <a href="nodes/online-metrics-and-user-feedback.html">online-metrics-and-user-feedback</a>, <a href="nodes/runtime-guardrails.html">runtime-guardrails</a>, <a href="nodes/build-vs-buy.html">build-vs-buy</a>, <a href="nodes/eval-tooling-landscape.html">eval-tooling-landscape</a>, <a href="nodes/responsible-ai-ethics.html">responsible-ai-ethics</a>, <a href="nodes/standards.html">standards</a>, <a href="nodes/team-roles-and-process.html">team-roles-and-process</a>.</p></article>
+  </main>
+  
+</div>
+<div class="scrim" hidden></div>
+<div class="palette" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="palette-box">
+    <input type="search" placeholder="Search nodes, topics, sources…" aria-label="Search query" autocomplete="off">
+    <div class="results" role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

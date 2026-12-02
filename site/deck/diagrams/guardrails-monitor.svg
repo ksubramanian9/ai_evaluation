@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Guards around the model, a fallback path, and the three numbers every guard needs. -->
+  <g font-size="17" font-weight="700" text-anchor="middle">
+    <rect x="20" y="20" width="270" height="60" rx="12" fill="#F4F5F7" stroke="#D5DAE1" stroke-width="2"/>
+    <text x="155" y="57" fill="#1F2430">User input</text>
+    <rect x="20" y="112" width="270" height="60" rx="12" fill="#F8EEC8" stroke="#735600" stroke-width="2.5"/>
+    <text x="155" y="149" fill="#735600">Input guard</text>
+    <rect x="20" y="204" width="270" height="60" rx="12" fill="#D9E8F8" stroke="#B4D0EF" stroke-width="2"/>
+    <text x="155" y="241" fill="#1D5794">Model</text>
+    <rect x="20" y="296" width="270" height="60" rx="12" fill="#F8EEC8" stroke="#735600" stroke-width="2.5"/>
+    <text x="155" y="333" fill="#735600">Output guard</text>
+    <rect x="20" y="388" width="270" height="60" rx="12" fill="#F4F5F7" stroke="#D5DAE1" stroke-width="2"/>
+    <text x="155" y="425" fill="#1F2430">Response</text>
+  </g>
+  <g fill="#5C6473">
+    <path d="M 146 84 L 164 84 L 155 104 Z"/><path d="M 146 176 L 164 176 L 155 196 Z"/>
+    <path d="M 146 268 L 164 268 L 155 288 Z"/><path d="M 146 360 L 164 360 L 155 380 Z"/>
+  </g>
+
+  <g stroke="#984613" stroke-width="2.5" fill="none" stroke-dasharray="7 5">
+    <path d="M 294 142 C 340 142, 340 70, 392 70"/>
+    <path d="M 294 326 C 340 326, 340 110, 392 110"/>
+  </g>
+  <rect x="396" y="30" width="284" height="110" rx="14" fill="#FCE3D1" stroke="#F4C3A0" stroke-width="2"/>
+  <text x="416" y="66" font-size="18" font-weight="700" fill="#984613">Blocked</text>
+  <text x="416" y="94" font-size="15" fill="#1F2430">safe refusal, a fallback</text>
+  <text x="416" y="116" font-size="15" fill="#1F2430">answer, or a human handoff</text>
+
+  <rect x="396" y="200" width="284" height="248" rx="14" fill="#D5F0E4" stroke="#A9DEC6" stroke-width="2"/>
+  <text x="416" y="236" font-size="15" font-weight="700" fill="#1C6A4B">SCORE EVERY GUARD ON</text>
+  <text x="416" y="276" font-size="17" font-weight="600" fill="#1F2430">Attacks stopped</text>
+  <text x="416" y="298" font-size="14" fill="#5C6473">red team and held-out jailbreaks</text>
+  <text x="416" y="340" font-size="17" font-weight="600" fill="#1F2430">Good requests refused</text>
+  <text x="416" y="362" font-size="14" fill="#5C6473">on real production traffic</text>
+  <text x="416" y="404" font-size="17" font-weight="600" fill="#1F2430">Added latency and cost</text>
+  <text x="416" y="426" font-size="14" fill="#5C6473">per request</text>
+</svg>

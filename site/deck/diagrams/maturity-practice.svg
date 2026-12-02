@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- A synthesized five-level maturity staircase. Step i: x = 20 + 236i, top = 330 - 70i, bottom 450. -->
+  <rect x="20" y="330" width="220" height="120" rx="12" fill="#E4E7EC" stroke="#C6CCD5" stroke-width="2"/>
+  <text x="40" y="358" font-size="13" font-weight="700" fill="#3E4957">LEVEL 0</text>
+  <text x="40" y="386" font-size="20" font-weight="700" fill="#3E4957">Vibes</text>
+  <text x="40" y="412" font-size="14" fill="#1F2430">manual spot checks;</text>
+  <text x="40" y="432" font-size="14" fill="#1F2430">"looks good to me"</text>
+
+  <rect x="256" y="260" width="220" height="190" rx="12" fill="#D9E8F8" stroke="#B4D0EF" stroke-width="2"/>
+  <text x="276" y="288" font-size="13" font-weight="700" fill="#1D5794">LEVEL 1</text>
+  <text x="276" y="316" font-size="20" font-weight="700" fill="#1D5794">Golden set</text>
+  <text x="276" y="342" font-size="14" fill="#1F2430">a versioned dataset</text>
+  <text x="276" y="362" font-size="14" fill="#1F2430">and a script anyone</text>
+  <text x="276" y="382" font-size="14" fill="#1F2430">can run</text>
+
+  <rect x="492" y="190" width="220" height="260" rx="12" fill="#D5F0E4" stroke="#A9DEC6" stroke-width="2"/>
+  <text x="512" y="218" font-size="13" font-weight="700" fill="#1C6A4B">LEVEL 2</text>
+  <text x="512" y="246" font-size="20" font-weight="700" fill="#1C6A4B">Gated</text>
+  <text x="512" y="272" font-size="14" fill="#1F2430">evals in CI with</text>
+  <text x="512" y="292" font-size="14" fill="#1F2430">baselines, intervals</text>
+  <text x="512" y="312" font-size="14" fill="#1F2430">and validated judges</text>
+
+  <rect x="728" y="120" width="220" height="330" rx="12" fill="#F8EEC8" stroke="#EBD88E" stroke-width="2"/>
+  <text x="748" y="148" font-size="13" font-weight="700" fill="#735600">LEVEL 3</text>
+  <text x="748" y="176" font-size="20" font-weight="700" fill="#735600">Closed loop</text>
+  <text x="748" y="202" font-size="14" fill="#1F2430">traces, online judges;</text>
+  <text x="748" y="222" font-size="14" fill="#1F2430">production failures</text>
+  <text x="748" y="242" font-size="14" fill="#1F2430">feed the datasets</text>
+
+  <rect x="964" y="50" width="216" height="400" rx="12" fill="#FCE3D1" stroke="#F4C3A0" stroke-width="2"/>
+  <text x="984" y="78" font-size="13" font-weight="700" fill="#984613">LEVEL 4</text>
+  <text x="984" y="106" font-size="20" font-weight="700" fill="#984613">Governed</text>
+  <text x="984" y="132" font-size="14" fill="#1F2430">named owners, signed</text>
+  <text x="984" y="152" font-size="14" fill="#1F2430">reports; the evals</text>
+  <text x="984" y="172" font-size="14" fill="#1F2430">themselves are audited</text>
+</svg>
