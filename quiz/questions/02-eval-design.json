@@ -1,0 +1,729 @@
+{
+  "branch": "02-eval-design",
+  "title": "Eval design",
+  "questions": [
+    {
+      "id": "annotation-guidelines-1",
+      "node": "annotation-guidelines",
+      "level": "L1",
+      "type": "single",
+      "question": "Two annotators label about 98% of items as 'not toxic' and agree on 96% of all items, yet Cohen's kappa is low. What best explains this?",
+      "options": [
+        "Kappa measures agreement with a ground-truth answer key, which the two annotators do not have",
+        "Chance agreement is high when one label dominates, and kappa subtracts it out",
+        "Kappa only counts items where an annotator chose the rare label, so it ignores most of the data",
+        "Kappa penalises annotators whenever they use the majority label, to discourage lazy labelling"
+      ],
+      "answer": [1],
+      "explanation": "Kappa is (p_o - p_e)/(1 - p_e); when one label dominates, p_e is very high (about 96% here), so 96% raw agreement is no better than chance. The tempting claim that kappa ignores most items is wrong, since it uses every item."
+    },
+    {
+      "id": "annotation-guidelines-2",
+      "node": "annotation-guidelines",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "Two annotators rate chatbot answers on a 1-5 helpfulness scale. Nearly all disagreements are between adjacent scores such as 4 and 5, and 1-versus-5 clashes are rare. A teammate reports a modest unweighted kappa and wants to rewrite the guideline immediately.",
+      "question": "What is the most appropriate way to quantify their agreement?",
+      "options": [
+        "Unweighted kappa, because ordinal labels should always be treated as unrelated categories",
+        "Raw percent agreement alone, because kappa cannot be applied to ordinal scales",
+        "Accuracy of one annotator scored against the other as if it were ground truth",
+        "Weighted kappa, which penalises large gaps more than adjacent-level disagreements"
+      ],
+      "answer": [3],
+      "explanation": "Weighted kappa is the standard option for ordinal labels because a 4-vs-5 disagreement is less serious than 1-vs-5. Unweighted kappa treats every disagreement as equally bad, so it understates their real agreement."
+    },
+    {
+      "id": "annotation-guidelines-3",
+      "node": "annotation-guidelines",
+      "level": "L2",
+      "type": "single",
+      "question": "After adjudicating disagreements and revising an annotation guideline, how should you check that reliability actually improved?",
+      "options": [
+        "Re-score the same adjudicated items, since the annotators can now be checked against the agreed labels",
+        "Check that the revised guideline is longer and contains more decision rules than before",
+        "Have annotators label fresh items under the revised guideline and compare kappa with the first round",
+        "Ask the annotators whether they feel more confident applying the new version"
+      ],
+      "answer": [2],
+      "explanation": "Fresh items are needed because the adjudicated items were discussed and resolved, so agreement on them is inflated. Confidence or length of the guideline says nothing measurable about reliability."
+    },
+    {
+      "id": "baselines-and-thresholds-1",
+      "node": "baselines-and-thresholds",
+      "level": "L1",
+      "type": "single",
+      "question": "What does a majority-class baseline tell you when you evaluate a classifier?",
+      "options": [
+        "The upper bound on accuracy, set by how well the best human annotator can label the same items",
+        "The expected score of a perfectly calibrated model on the same data",
+        "The minimum number of test items needed for a narrow confidence interval",
+        "The score from always predicting the most frequent label, which a useful model must beat"
+      ],
+      "answer": [3],
+      "explanation": "A majority-class baseline needs no learning, so it shows how much of a score is explained by label imbalance alone. It says nothing about the human ceiling or about required sample size."
+    },
+    {
+      "id": "baselines-and-thresholds-2",
+      "node": "baselines-and-thresholds",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A fraud-flagging classifier is 97% accurate on a labelled set in which 96% of transactions are legitimate. The team's agreed target was 90% accuracy, and a manager says 97% is far above it and wants to ship.",
+      "question": "What is the best response to the manager's proposal?",
+      "options": [
+        "Ship it, since the score clears the target agreed in advance, but keep monitoring accuracy after launch",
+        "Raise the target to 99% so the gate is harder to pass, keeping accuracy as the only metric",
+        "Compare with the 96% majority baseline, note the small gain, and check per-class results such as fraud recall",
+        "Collect more legitimate transactions so that accuracy rises further above the target and the margin looks safer, then ship"
+      ],
+      "answer": [2],
+      "explanation": "Always predicting 'legitimate' already yields 96%, so 97% shows little. Raising the target on the same metric does not fix the problem, and adding easy cases only inflates accuracy further."
+    },
+    {
+      "id": "baselines-and-thresholds-3",
+      "node": "baselines-and-thresholds",
+      "level": "L3",
+      "type": "single",
+      "question": "Two expert annotators agree with each other on about 88% of the items in a golden set. A team sets its release gate at 98% accuracy against those labels. What is the main problem?",
+      "options": [
+        "98% is too low, because a production model should reach 100% on any carefully curated golden set",
+        "Human agreement is irrelevant, because the model is scored against stored labels rather than against any people",
+        "The gate is above expert agreement, so label ambiguity caps the achievable score and the target is unrealistic",
+        "Scoring above human agreement proves the model is superhuman, so the gate is fine"
+      ],
+      "answer": [2],
+      "explanation": "When experts disagree on 12% of items, the labels on those items are partly arbitrary, so a high score mostly reflects matching one annotator's quirks. Human agreement therefore acts as a practical ceiling when setting thresholds."
+    },
+    {
+      "id": "contamination-and-leakage-1",
+      "node": "contamination-and-leakage",
+      "level": "L1",
+      "type": "single",
+      "question": "What does benchmark contamination mean?",
+      "options": [
+        "Benchmark labels contain random errors that lower every model's score by the same amount",
+        "The benchmark is dominated by one topic, so aggregate scores hide weaknesses in other areas",
+        "The grader prompt contains wording that unintentionally biases it toward longer answers",
+        "Test items leak into a model's training data, so scores can overstate its true ability"
+      ],
+      "answer": [3],
+      "explanation": "Contamination is about test data leaking into training, which makes performance look better than it really is. The other options describe label noise, poor coverage and judge bias, which are separate problems."
+    },
+    {
+      "id": "contamination-and-leakage-2",
+      "node": "contamination-and-leakage",
+      "level": "L2",
+      "type": "single",
+      "question": "Why can comparing a model's likelihood of benchmark examples in canonical order versus shuffled order help flag contamination?",
+      "options": [
+        "A never-seen benchmark should show no order preference, so higher likelihood for canonical order hints at memorisation",
+        "Shuffled items are always harder for any model, so a gap in accuracy between orderings reveals its reasoning ability",
+        "The gap measures calibration and shows how well the model knows what it does not know on that benchmark",
+        "It lets you read the training data directly by decoding the shuffled items back out of the model's outputs"
+      ],
+      "answer": [0],
+      "explanation": "A model that never saw the benchmark has no reason to prefer one ordering of its examples, so a systematic preference is evidence of exposure. The test is statistical evidence; it does not recover training data or measure calibration."
+    },
+    {
+      "id": "contamination-and-leakage-3",
+      "node": "contamination-and-leakage",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team keeps a private golden set to judge prompt changes. To fix recurring failures, an engineer pastes several failing golden items with their ideal answers into the system prompt as few-shot examples and into the LLM judge's calibration examples.",
+      "question": "What is the main problem with this practice?",
+      "options": [
+        "Golden items now sit in the prompts, so later scores partly reflect copied answers instead of generalisation",
+        "No problem as long as the underlying model is never fine-tuned on those golden items, since prompts do not count as training",
+        "Only the judge's examples matter, because few-shot examples in a system prompt never affect scored outputs",
+        "The only real issue is that the longer prompt and judge context make each evaluation run more expensive"
+      ],
+      "answer": [0],
+      "explanation": "Putting golden items in few-shot or judge prompts is a standard way to contaminate a private set: the system can reproduce known answers, so the set stops measuring unseen performance even without fine-tuning. Few-shot examples directly influence outputs, so the second option is wrong."
+    },
+    {
+      "id": "contamination-and-leakage-4",
+      "node": "contamination-and-leakage",
+      "level": "L3",
+      "type": "single",
+      "question": "A model scores 8 points lower on a freshly written paraphrased twin of a benchmark subset than on the original, and a paired comparison shows the gap is well outside sampling noise. The twin's difficulty has not been independently checked. What can reasonably be concluded?",
+      "options": [
+        "The model has certainly memorised the benchmark, because only memorisation can produce a drop of that size on a twin",
+        "Transfer to fresh items is weaker, but the gap alone does not separate contamination from overfitting or a harder twin",
+        "The benchmark is invalid, so all earlier results obtained on it should be discarded and the work repeated",
+        "Nothing can be concluded, because any paraphrase changes the task and gaps on twins are never informative"
+      ],
+      "answer": [1],
+      "explanation": "A real gap on a matched fresh set is informative about generalisation, but it is consistent with several causes, including overfitting to the benchmark's style or a harder twin. Claiming certain memorisation overreaches, and dismissing the gap ignores real evidence."
+    },
+    {
+      "id": "coverage-and-slicing-1",
+      "node": "coverage-and-slicing",
+      "level": "L1",
+      "type": "single",
+      "question": "Why report results by slice as well as in aggregate?",
+      "options": [
+        "Slice-level scores are always more statistically precise than the aggregate",
+        "An aggregate average can look strong while a subgroup or input type fails badly",
+        "Slicing removes the need to collect additional test cases",
+        "Aggregate scores are mathematically invalid whenever a dataset covers more than one topic"
+      ],
+      "answer": [1],
+      "explanation": "Averages weight each slice by its size, so a small but important slice can fail without moving the total. Slices are usually smaller than the whole set, so they are noisier, not more precise."
+    },
+    {
+      "id": "coverage-and-slicing-2",
+      "node": "coverage-and-slicing",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A support bot scores 90% overall on a golden set. Only 6 items are tagged non-English, and 4 of them are correct. The product lead says a non-English problem is now confirmed and wants an immediate fix based on the 67% figure.",
+      "question": "What is the soundest response?",
+      "options": [
+        "Accept 67% as the slice's true accuracy, since the six items are a representative sample of that group",
+        "Ignore the slice entirely, because the overall 90% already meets the target agreed for launch",
+        "Merge non-English items into an 'other' slice so the weak result is no longer shown separately",
+        "Give the slice an exact or Wilson interval, expect it to be wide, and add targeted cases first"
+      ],
+      "answer": [3],
+      "explanation": "With only six items the estimate is very uncertain, so neither declaring a confirmed 67% nor dismissing the slice is justified. Merging slices hides the issue instead of resolving it."
+    },
+    {
+      "id": "coverage-and-slicing-3",
+      "node": "coverage-and-slicing",
+      "level": "L2",
+      "type": "single",
+      "question": "What does a CheckList-style invariance test check?",
+      "options": [
+        "That the output changes in a predictable direction when the input is deliberately altered, such as negating a sentence",
+        "That the system handles the simplest possible inputs for a capability correctly",
+        "That the output stays the same under changes that should not matter, such as a typo or swapping a person's name",
+        "That the system's score is the same at every temperature setting"
+      ],
+      "answer": [2],
+      "explanation": "Invariance tests perturb inputs in ways that should not change the answer and flag any change. The option about predictable change describes a directional expectation test, and the simplest-inputs option describes a minimum functionality test."
+    },
+    {
+      "id": "eval-dataset-versioning-1",
+      "node": "eval-dataset-versioning",
+      "level": "L1",
+      "type": "single",
+      "question": "Why should every recorded eval result include the version of the eval dataset?",
+      "options": [
+        "So scores compare like with like, as label fixes can change a score with no system change",
+        "Because the dataset version determines which model weights and prompt template get loaded for each evaluation run",
+        "Because versioned datasets are automatically protected from contamination once they have a tag",
+        "Because scores are only considered valid for the first published version of any dataset"
+      ],
+      "answer": [0],
+      "explanation": "A score depends on both the system and the dataset, so a trend line that mixes dataset versions can show phantom improvements or regressions. Versioning does not by itself prevent contamination."
+    },
+    {
+      "id": "eval-dataset-versioning-2",
+      "node": "eval-dataset-versioning",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A dashboard shows a 4-point jump in pass rate in the same week the team corrected 40 mislabelled items and shipped a new prompt. Leadership credits the prompt entirely.",
+      "question": "How can the team separate the effect of the label fixes from the effect of the prompt change?",
+      "options": [
+        "Score old and new system versions on both dataset versions and compare the changes",
+        "Compare the new score with last month's score, since a 40-item correction is small",
+        "Rerun only the new prompt on the corrected set, because old results cannot be rescored once labels change",
+        "Credit the prompt, because label fixes change rankings but never absolute scores"
+      ],
+      "answer": [0],
+      "explanation": "Scoring each system version on each dataset version isolates how much of the jump is caused by labels and how much by the prompt. Label corrections can shift absolute scores as well as rankings."
+    },
+    {
+      "id": "eval-dataset-versioning-3",
+      "node": "eval-dataset-versioning",
+      "level": "L3",
+      "type": "single",
+      "question": "A team runs its evals daily while tuning prompts and also uses the same set for release decisions. Which practice best keeps a holdout meaningful?",
+      "options": [
+        "Score the holdout after every prompt change so overfitting is caught as early as possible",
+        "Share the holdout with all engineers so everyone understands its failure cases",
+        "Reuse one set but rotate which items are designated as the holdout each day",
+        "Keep a sealed holdout scored only at release time; tune against a separate dev set"
+      ],
+      "answer": [3],
+      "explanation": "Each look at a holdout while tuning leaks information into the system and erodes its value, so it should be consulted rarely. Rotating which items are the holdout exposes every item to tuning, and sharing the holdout widely has a similar leakage effect."
+    },
+    {
+      "id": "eval-dataset-versioning-4",
+      "node": "eval-dataset-versioning",
+      "level": "L2",
+      "type": "single",
+      "question": "A golden set has become saturated: nearly every system passes nearly every item. What is the sensible next step?",
+      "options": [
+        "Keep it as the headline metric, since stable high scores show that the system is reliable and mature",
+        "Delete it entirely, because a set that is almost always passed carries no information worth the upkeep",
+        "Splice harder items into the same set and keep plotting one continuous trend line across the change",
+        "Keep it as a regression suite for backsliding, and add a new harder set as the discriminating measure"
+      ],
+      "answer": [3],
+      "explanation": "A saturated set no longer separates good from better systems but still catches regressions, so it is worth keeping in that role. Splicing items into the same line would make later scores incomparable with earlier ones."
+    },
+    {
+      "id": "eval-driven-development-1",
+      "node": "eval-driven-development",
+      "level": "L1",
+      "type": "single",
+      "question": "In eval-driven development, what is the 'red' step of the red-green loop?",
+      "options": [
+        "Writing eval cases that the current system fails, before changing the prompt",
+        "Flagging outputs that a reviewer marked unsafe so they can be removed from the set",
+        "Running the final holdout once to confirm that the system is ready for release",
+        "Rewriting the success criteria after inspecting a batch of the system's outputs"
+      ],
+      "answer": [0],
+      "explanation": "As in test-driven development, red means the new cases fail first, which proves they can detect the problem; green means the change makes them pass. Holdout runs and criteria revisions belong to other stages."
+    },
+    {
+      "id": "eval-driven-development-2",
+      "node": "eval-driven-development",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team iterates a prompt 15 times against 50 dev cases and watches the pass rate climb from 56% to 92%. No other data has been scored, and the team plans to ship.",
+      "question": "What is the best way to check that the gain is real?",
+      "options": [
+        "Score the final prompt on a hidden holdout never used in iteration; compare it with dev",
+        "Add the holdout cases to the dev set and keep iterating on the combined set until both sets reach about 92%",
+        "Treat the dev score as sufficient, since a 36-point rise is far too large to be caused by overfitting",
+        "Rerun the dev set several times at temperature zero to confirm that the 92% result is stable"
+      ],
+      "answer": [0],
+      "explanation": "Only data that played no part in iteration can reveal overfitting to the dev cases. Rerunning the same dev set tests stability but not generalisation, so it cannot expose overfitting."
+    },
+    {
+      "id": "eval-driven-development-3",
+      "node": "eval-driven-development",
+      "level": "L2",
+      "type": "single",
+      "question": "A capability eval that once failed often is now passed on nearly all cases by every recent system version. What is the usual best practice?",
+      "options": [
+        "Delete the cases, because they no longer represent unsolved problems and only slow down runs",
+        "Keep it as the main capability metric, since near 100% shows the feature is finished",
+        "Move it into the regression suite against backsliding, and add harder cases for headroom",
+        "Lower the passing threshold so that the eval remains informative for the team"
+      ],
+      "answer": [2],
+      "explanation": "Passing evals still protect against future regressions, so they move to the regression suite, while new harder cases supply the headroom needed to show progress. Lowering thresholds does not restore discrimination."
+    },
+    {
+      "id": "golden-datasets-1",
+      "node": "golden-datasets",
+      "level": "L1",
+      "type": "single",
+      "question": "Which test best indicates that a golden-set task is well specified?",
+      "options": [
+        "A strong model solves it correctly on the first attempt it is given",
+        "It was written by the most senior engineer on the team and reviewed once",
+        "The grader returns a score for it without raising any errors during a run",
+        "Two domain experts independently reach the same verdict on it"
+      ],
+      "answer": [3],
+      "explanation": "If independent experts cannot agree, the task or label is ambiguous and will add noise. A model solving it or a grader running without error says nothing about whether the expected behaviour is well defined."
+    },
+    {
+      "id": "golden-datasets-2",
+      "node": "golden-datasets",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A new agent eval reports near-zero scores for every system tried, including strong ones that appear to solve the tasks when you try them by hand.",
+      "question": "What is the most likely explanation, and what should the team do next?",
+      "options": [
+        "All systems are genuinely weak, so the low scores should be reported as the baseline for the team",
+        "The dataset is too small, so hundreds more tasks should be added using the same grader",
+        "The sampling temperature is too high, so set it to zero and rerun all systems",
+        "A broken task or grader; read transcripts and check against a hand-run reference solution"
+      ],
+      "answer": [3],
+      "explanation": "Near-zero scores for systems that visibly succeed point to defects in the tasks or graders, not to model weakness. Adding more tasks with the same faulty grader would reproduce the problem at larger scale."
+    },
+    {
+      "id": "golden-datasets-3",
+      "node": "golden-datasets",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team builds a golden set for a feature that must decline out-of-scope medical questions. Every case is a request that should be declined. A trivial version that refuses everything scores 100%.",
+      "question": "What does this reveal, and what is the fix?",
+      "options": [
+        "The set is saturated and should now be retired as the team's headline metric",
+        "The grader is too lenient, so swap in a stricter judge model and keep the same cases",
+        "One-sided set that rewards over-refusal; add in-scope requests that must be answered",
+        "The set is too small, so duplicate the existing cases to increase statistical power"
+      ],
+      "answer": [2],
+      "explanation": "A set containing only cases that should be declined cannot punish a system that declines everything, so it rewards over-refusal. Duplicating cases adds no new information, and a stricter judge would not change the one-sided composition."
+    },
+    {
+      "id": "golden-datasets-4",
+      "node": "golden-datasets",
+      "level": "L3",
+      "type": "single",
+      "question": "Which composition of a golden set for a production assistant is most defensible?",
+      "options": [
+        "Only the hardest cases, since easy cases never separate one system from another",
+        "Real-traffic cases plus tagged edge and adversarial cases, reported separately",
+        "Only synthetic cases, because they are cheaper to produce than real traffic samples",
+        "Only typical production cases, so the score matches average traffic exactly"
+      ],
+      "answer": [1],
+      "explanation": "Real traffic keeps the set representative, while tagged edge and adversarial cases test behaviour that matters but is rare; reporting them separately avoids distorting the average. Single-source sets either miss realism or miss important failure regions."
+    },
+    {
+      "id": "metric-selection-1",
+      "node": "metric-selection",
+      "level": "L1",
+      "type": "single",
+      "question": "What does ROUGE-L measure when scoring a generated summary against a reference summary?",
+      "options": [
+        "Whether each factual claim in the summary is supported by the source document text",
+        "Longest-common-subsequence word overlap, which does not assess factual faithfulness",
+        "Semantic similarity between embedding vectors of the generated and reference summaries",
+        "How a judge model rates the summary quality on a one-to-five Likert scale"
+      ],
+      "answer": [1],
+      "explanation": "ROUGE-L is a surface-overlap metric, so a fluent summary with invented facts can still overlap well with the reference. Faithfulness checks, embedding similarity and judge ratings are different measurement approaches."
+    },
+    {
+      "id": "metric-selection-2",
+      "node": "metric-selection",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A customer-facing agent must resolve a task correctly every time a user tries it. It succeeds on 80% of individual trials, and trials are independent.",
+      "question": "Which metric matches the requirement, and what is its approximate value for three trials?",
+      "options": [
+        "pass@k, about 0.99",
+        "pass^k, about 0.51",
+        "pass^k, about 0.99",
+        "pass@k, about 0.51"
+      ],
+      "answer": [1],
+      "explanation": "pass^k is the probability that all k trials succeed, 0.8 cubed is about 0.51, which matches a 'must work every time' requirement. pass@k (at least one success) is about 0.99 here and would hide the inconsistency."
+    },
+    {
+      "id": "metric-selection-3",
+      "node": "metric-selection",
+      "level": "L2",
+      "type": "single",
+      "question": "How can an exact-match metric mislead when studying how performance changes with model scale?",
+      "options": [
+        "No credit for near misses, so steady gains can look like a sudden jump in ability",
+        "It rewards verbose outputs, so larger models appear better than they actually are",
+        "It is too lenient, so small and large models look identical on the benchmark",
+        "It depends on a judge model's self-preference, which grows as the model gets larger"
+      ],
+      "answer": [0],
+      "explanation": "All-or-nothing metrics stay near zero until outputs become fully correct, which can make smooth improvement look abrupt. Exact match involves no judge and is strict rather than lenient."
+    },
+    {
+      "id": "metric-selection-4",
+      "node": "metric-selection",
+      "level": "L3",
+      "type": "single",
+      "question": "For a summarization task, a team hand-labels 30 outputs and ranks three candidate metrics by rank correlation with those labels: ROUGE-L 0.2, embedding cosine 0.5, LLM judge 0.8. Which conclusion is best supported?",
+      "options": [
+        "ROUGE-L should still be used, because it is cheap, widely standard and fully deterministic, which matter more than agreement",
+        "Average all three metrics, since combining several metrics always beats the best single one",
+        "The judge is now validated for all future tasks and domains, because its correlation reaches 0.8",
+        "The judge correlates highest in this sample, but with 30 labels the interval is wide and judges have known biases, so validate on more labels"
+      ],
+      "answer": [3],
+      "explanation": "The judge agrees best with the human labels for this decision, but 30 labels give a wide interval around each correlation and judges have known biases, so more validation is needed. Agreement measured on one task does not transfer automatically to others."
+    },
+    {
+      "id": "quality-dimensions-taxonomy-1",
+      "node": "quality-dimensions-taxonomy",
+      "level": "L1",
+      "type": "single",
+      "question": "Why is a single aggregate quality score risky when evaluating an LLM application?",
+      "options": [
+        "It cannot be computed at all unless every dimension has first been put on the same scale",
+        "It forces every one of the dimensions to be scored by a trained human rater",
+        "It can hide trade-offs, such as better helpfulness coming with worse safety",
+        "It is only a valid way of summarising quality for classification tasks with fixed labels"
+      ],
+      "answer": [2],
+      "explanation": "A composite lets strength on one dimension mask weakness on another, which is why dimensions are reported separately. Composites can be computed in many ways and do not require human raters."
+    },
+    {
+      "id": "quality-dimensions-taxonomy-2",
+      "node": "quality-dimensions-taxonomy",
+      "level": "L2",
+      "type": "single",
+      "question": "A RAG assistant gives fluent answers that are consistent with the passages it retrieved, but those passages concern a different product than the one asked about. Which dimension is mainly failing?",
+      "options": [
+        "Faithfulness of the answer to the retrieved context",
+        "Tone and style of the response for the user",
+        "Context relevance of the retrieved passages",
+        "Latency of the whole retrieval and generation pipeline"
+      ],
+      "answer": [2],
+      "explanation": "The answer is faithful to its context, yet the context is off-topic, so retrieval quality is the failing part. Treating this as a faithfulness problem would send the team to fix generation instead of retrieval."
+    },
+    {
+      "id": "quality-dimensions-taxonomy-3",
+      "node": "quality-dimensions-taxonomy",
+      "level": "L2",
+      "type": "multi",
+      "question": "Which of the following quality dimensions can usually be measured without a model judge or human rater? Select all that apply.",
+      "options": [
+        "Response latency",
+        "Token cost per request",
+        "Appropriateness of tone for a distressed customer",
+        "Whether the output parses against a required JSON schema",
+        "Whether a long answer is faithful to nuanced source text"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Latency, cost and schema validity can be computed directly from logs or code. Tone appropriateness and faithfulness to nuanced text require judgement from a human or a model."
+    },
+    {
+      "id": "quality-dimensions-taxonomy-4",
+      "node": "quality-dimensions-taxonomy",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "To cut costs, a team shortens a support assistant's answers. Latency and price improve and the aggregate quality score stays flat, but per-dimension reports show completeness falling and unresolved tickets rising.",
+      "question": "How should the team decide whether to ship the change?",
+      "options": [
+        "Ship it, since the aggregate score did not decrease and cost and latency both improved",
+        "Set per-dimension thresholds from requirements and judge the change against each one",
+        "Drop completeness from the report, because it is the dimension that conflicts with the savings",
+        "Roll back and optimise only for completeness, ignoring latency and price entirely from now on"
+      ],
+      "answer": [1],
+      "explanation": "A flat aggregate can conceal an offsetting loss in completeness that is now hurting users, so each dimension needs its own acceptable level. Removing a dimension from reporting or ignoring cost entirely are both one-dimensional answers."
+    },
+    {
+      "id": "rubric-design-1",
+      "node": "rubric-design",
+      "level": "L1",
+      "type": "single",
+      "question": "Why might a binary pass/fail rubric yield more reliable labels than a 1-5 scale?",
+      "options": [
+        "Binary rubrics capture more nuance than five-point scales do, so their labels are richer",
+        "No fuzzy boundaries between adjacent levels, so raters have fewer chances to disagree",
+        "Binary rubrics remove the need to validate an LLM judge against human labels",
+        "A binary rubric cannot be affected by drift in rater standards over time"
+      ],
+      "answer": [1],
+      "explanation": "Fewer levels mean fewer fuzzy boundaries such as 3 versus 4, which usually improves agreement, though at the cost of nuance. Binary rubrics still need validation and can still drift."
+    },
+    {
+      "id": "rubric-design-2",
+      "node": "rubric-design",
+      "level": "L2",
+      "type": "single",
+      "question": "Which rewrite of the vague level descriptor 'Score 3: adequate answer' is best?",
+      "options": [
+        "Score 3: a reasonably good answer that is somewhat helpful overall",
+        "Score 3: clearly better than a 2 but not quite as good as a 4",
+        "Score 3: correct and cites one source, but omits a required caveat",
+        "Score 3: the rater feels the answer is broadly acceptable in context"
+      ],
+      "answer": [2],
+      "explanation": "Anchors should describe observable evidence that two raters would spot in the same way. The other options restate the label in vague, subjective or circular terms."
+    },
+    {
+      "id": "rubric-design-3",
+      "node": "rubric-design",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "Raters grade 100 outputs with a rubric drafted before anyone saw outputs. Midway they keep meeting acceptable-looking answers the rubric does not cover, and their personal standard for a 4 shifts. Early and late labels now disagree.",
+      "question": "What is the best way to handle this?",
+      "options": [
+        "Freeze the original rubric and discard the raters whose scores shifted during the session",
+        "Iterate on the rubric: add anchors, log changes, and relabel earlier items under the final version",
+        "Average the early and late labels together, trusting that the drift will cancel out",
+        "Replace the rubric with an LLM judge's scores, since a model never drifts the way a person does"
+      ],
+      "answer": [1],
+      "explanation": "People refine their criteria as they see real outputs, so rubrics need controlled revision followed by relabelling under the final version. Averaging mixes two different standards, and a judge applying an unrefined rubric still inherits its gaps."
+    },
+    {
+      "id": "rubric-design-4",
+      "node": "rubric-design",
+      "level": "L3",
+      "type": "single",
+      "question": "What is the most defensible way to validate an LLM judge that applies a rubric?",
+      "options": [
+        "Measure agreement with independent human labels on held-out items and probe for position bias",
+        "Check that its written explanations sound coherent and consistently cite the rubric's wording",
+        "Confirm it gives identical scores when run twice on the same output at fixed settings",
+        "Accept its scores whenever a larger second judge model independently agrees with it"
+      ],
+      "answer": [0],
+      "explanation": "Validity is shown by agreement with human judgement on data not used to write the rubric. Consistent or plausible-sounding scores can still be systematically wrong, and two models can share the same bias."
+    },
+    {
+      "id": "synthetic-data-generation-1",
+      "node": "synthetic-data-generation",
+      "level": "L1",
+      "type": "single",
+      "question": "Why is embedding-similarity deduplication usually applied to LLM-generated test cases?",
+      "options": [
+        "Generators produce near-duplicates, which overweight some situations",
+        "Duplicates would make the dataset illegal to publish under most data licences",
+        "Deduplication guarantees that every remaining case has a correct expected answer",
+        "Embeddings can detect whether a case already appeared in the model's training data"
+      ],
+      "answer": [0],
+      "explanation": "Near-duplicates cluster on a few themes and make the set look bigger and more varied than it is. Deduplication says nothing about label correctness or contamination."
+    },
+    {
+      "id": "synthetic-data-generation-2",
+      "node": "synthetic-data-generation",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team generates 500 test cases with an LLM. A human reviews a random sample of 30 and finds 9 with wrong expected answers or unanswerable questions.",
+      "question": "What is the best interpretation and next step?",
+      "options": [
+        "With 500 items the invalid ones largely average out, so they can usually be left in scoring",
+        "The invalid items mostly show the target model is weak, so they should be kept as hard cases",
+        "The sample shows exactly 30% are invalid, so delete 150 items chosen at random from the set",
+        "Perhaps 30% are invalid, so review or filter them and fix the generator prompt; the estimate is rough"
+      ],
+      "answer": [3],
+      "explanation": "Wrong labels and unanswerable items add noise or bias to scores, and a sample of 30 gives only a rough rate. Deleting at random would not target the invalid items, and invalid items are not evidence of model weakness."
+    },
+    {
+      "id": "synthetic-data-generation-3",
+      "node": "synthetic-data-generation",
+      "level": "L2",
+      "type": "multi",
+      "question": "Which of the following are real risks of relying on LLM-generated test cases? Select all that apply.",
+      "options": [
+        "Items with wrong labels or unanswerable questions",
+        "A case distribution that differs from real production traffic",
+        "Near-duplicate items that overweight some situations",
+        "Generated items automatically enter the production model's training data, so they can never be used",
+        "Embedding-based deduplication is impossible for generated text"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Validity, realism and duplication are the main risks of synthetic cases, and they are managed by review, traffic comparison and deduplication. Generated items do not automatically leak into production training, and deduplication works on any text."
+    },
+    {
+      "id": "synthetic-data-generation-4",
+      "node": "synthetic-data-generation",
+      "level": "L2",
+      "type": "single",
+      "question": "A team uses the same LLM to write test questions, answer them and judge the answers. What is the main risk?",
+      "options": [
+        "Costs rise sharply because the same model cannot be cached when it plays several roles",
+        "The model will refuse to judge answers that it generated itself, so the pipeline stalls",
+        "Shared blind spots and self-preference can inflate scores and hide errors",
+        "Scores become fully deterministic, so they can no longer be compared across separate runs"
+      ],
+      "answer": [2],
+      "explanation": "One model playing every role tends to favour its own style and miss its own systematic mistakes, which makes results look better than they are. Using a different model as judge and validating with humans reduces this."
+    },
+    {
+      "id": "task-definition-and-success-criteria-1",
+      "node": "task-definition-and-success-criteria",
+      "level": "L1",
+      "type": "single",
+      "question": "Which is the best-written success criterion for a support-ticket summarizer?",
+      "options": [
+        "At least 90% of summaries on a 200-ticket sample should be of consistently high quality and useful to support agents",
+        "The new summarizer should beat the previous version on most tickets wherever that is feasible for the team",
+        "At least 90% of summaries on a 200-ticket sample include the issue, product and requested action, per two reviewers",
+        "Summaries must feel natural to read, and most of the team should be happy with them before launch"
+      ],
+      "answer": [2],
+      "explanation": "A good criterion is specific, measurable and states a method and threshold. The other options use vague words such as quality, better and happy that cannot be checked."
+    },
+    {
+      "id": "task-definition-and-success-criteria-2",
+      "node": "task-definition-and-success-criteria",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "While grading 20 outputs of a support assistant, reviewers realise they care about invented policy details, which no written criterion mentions. Several earlier grades would change under a criterion that covered it.",
+      "question": "What does this situation illustrate, and how should it be handled?",
+      "options": [
+        "Criteria drift: grading helps define criteria, so revise iteratively, log each change and re-grade",
+        "A grading error: the reviewers should ignore invented policy details because they were not in the criteria",
+        "A measurement failure: criteria should be frozen before any outputs are seen and never changed",
+        "A model failure: the model should be retrained until invented policy details disappear"
+      ],
+      "answer": [0],
+      "explanation": "People often discover what they care about only after reading outputs, so criteria evolve while grading. Handling it with logged revisions and re-grading keeps results interpretable, whereas freezing criteria leaves the discovered gap unmeasured."
+    },
+    {
+      "id": "task-definition-and-success-criteria-3",
+      "node": "task-definition-and-success-criteria",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team defines 'user satisfaction' with an assistant as the thumbs-up rate on responses. After tuning to raise thumbs-ups the rate climbs, but support escalations and factual complaints also rise.",
+      "question": "What is the most accurate diagnosis?",
+      "options": [
+        "The thumbs-up metric is merely noisy, so collecting many more votes will close the mismatch",
+        "Satisfaction cannot be observed directly, so it cannot be meaningfully evaluated at all",
+        "Escalations and complaints are unrelated to satisfaction and should be excluded from the analysis",
+        "The proxy diverged from the construct: thumbs-up can reward agreeable answers, so check direct measures"
+      ],
+      "answer": [3],
+      "explanation": "An unobservable construct is measured through a proxy, and tuning to the proxy can pull it away from the real concept. More votes reduce noise but not this systematic divergence, and unobservable constructs can still be assessed via stated assumptions."
+    },
+    {
+      "id": "validity-and-reliability-1",
+      "node": "validity-and-reliability",
+      "level": "L1",
+      "type": "single",
+      "question": "Which statement best distinguishes construct validity from reliability for an eval?",
+      "options": [
+        "Reliability asks whether the eval measures the claimed capability; construct validity asks whether results are repeatable",
+        "Construct validity asks whether the eval measures the claimed capability; reliability asks whether results are stable",
+        "Both ask whether results are repeatable, but validity applies to humans and reliability to models",
+        "Construct validity is established by having many items, and reliability by covering many topics"
+      ],
+      "answer": [1],
+      "explanation": "An eval can be perfectly repeatable yet measure the wrong thing, or measure the right thing noisily; the two properties are independent. Item count and topic coverage do not define either concept."
+    },
+    {
+      "id": "validity-and-reliability-2",
+      "node": "validity-and-reliability",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "Prompt B scores 82% and prompt A scores 80% on the same 200-item eval. A teammate wants to ship B immediately.",
+      "question": "What is the best response?",
+      "options": [
+        "Ship B, because any higher score on identical items is a real improvement we can rely on",
+        "Do a paired analysis of per-item differences with an interval; 2 points may be noise",
+        "Conclude there is no difference, because 200 items can never detect any gap between prompts",
+        "Rerun each prompt once more and ship whichever one scores higher the second time"
+      ],
+      "answer": [1],
+      "explanation": "With 200 items the sampling error on each score is a few points, so a 2-point gap needs a paired interval to judge. It is wrong to say gaps are never detectable, and a single rerun adds just more noise."
+    },
+    {
+      "id": "validity-and-reliability-3",
+      "node": "validity-and-reliability",
+      "level": "L3",
+      "type": "single",
+      "question": "A team can reliably detect a 4-point improvement with its current eval. They now want to detect a 2-point improvement with the same confidence and power, assuming similar variance. Roughly how does the required number of items change?",
+      "options": [
+        "About four times as many, because detectable effect shrinks with sqrt(n)",
+        "About twice as many, because the effect to detect is half as large",
+        "About the same number, because power depends on variance rather than on n",
+        "About sixteen times as many, because both the effect and the variance are squared"
+      ],
+      "answer": [0],
+      "explanation": "The minimum detectable effect scales with 1/sqrt(n), so halving it needs about four times the items. Doubling would only reduce it by about 29%."
+    },
+    {
+      "id": "validity-and-reliability-4",
+      "node": "validity-and-reliability",
+      "level": "L3",
+      "type": "multi",
+      "question": "Which of the following are reliability problems rather than construct validity problems? Select all that apply.",
+      "options": [
+        "Scores change noticeably across reruns at a temperature above zero",
+        "The interval around the score is wide because the eval has few items",
+        "A benchmark labelled 'reasoning' can largely be solved with memorised facts",
+        "Accuracy swings when the prompt is paraphrased without changing its meaning",
+        "A fluency metric is used to claim the system is factually accurate"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Run-to-run variation, small-sample noise and sensitivity to paraphrase concern the stability of the measurement. A mislabelled capability and a metric that does not capture the claimed property are questions of construct validity."
+    }
+  ]
+}

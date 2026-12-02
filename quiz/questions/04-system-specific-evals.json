@@ -1,0 +1,790 @@
+{
+  "branch": "04-system-specific-evals",
+  "title": "System-specific evals",
+  "questions": [
+    {
+      "id": "agent-task-success-evals-1",
+      "node": "agent-task-success-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "In agent evaluation, what does it mean to grade the outcome by environment state?",
+      "options": [
+        "Checking that the agent's final message states that the task was completed successfully and describes each action it claims to have taken",
+        "Checking that the agent executed the same sequence of tool calls as a reference solution",
+        "Checking the final state of the environment, such as whether the expected record exists in the database",
+        "Checking that the agent finished the task within a fixed maximum number of steps"
+      ],
+      "answer": [2],
+      "explanation": "State-based grading verifies what actually happened in the environment rather than what the agent says happened. Claim-based grading is tempting but an agent can report success when nothing was changed, and a fixed step sequence would reject valid alternative paths."
+    },
+    {
+      "id": "agent-task-success-evals-2",
+      "node": "agent-task-success-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A support agent issues refunds by modifying a database. Averaged over trials it succeeds on about 80% of attempts at each task, but the business needs it to handle the same request correctly every time a customer asks. The team ran 5 trials per task and must pick a headline reliability number.",
+      "question": "Which metric best reflects the reliability the business needs?",
+      "options": [
+        "pass^5, the share of tasks on which all 5 trials succeed",
+        "pass@5, the share of tasks on which at least one of the 5 trials succeeds",
+        "The mean per-trial success rate across all trials, because it already captures consistency",
+        "The average number of steps the agent takes per trial, because fewer steps means more reliable behaviour"
+      ],
+      "answer": [0],
+      "explanation": "pass^k requires every one of k trials to succeed, so it falls as k grows and exposes inconsistency. pass@k rises with k and would hide the unreliability the business cares about, and a mean per-trial rate does not show how often repeated attempts all succeed."
+    },
+    {
+      "id": "agent-task-success-evals-3",
+      "node": "agent-task-success-evals",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A new task in an agent suite has 0 successes in 20 trials across three different models, including the strongest one available. Reading the transcripts, you see the agents repeatedly reach the correct final database state, but the grader marks them as failures because it expects a specific phrase in the final message.",
+      "question": "What is the most likely diagnosis and the right response?",
+      "options": [
+        "A genuine capability gap, so the task should stay in the suite as a stretch goal that future, more capable models may eventually solve",
+        "Agents are gaming the task, so the environment needs stricter sandboxing before results are trusted",
+        "High variance, so the number of trials should be raised until some trials pass",
+        "A grader bug, so the grader should check final state instead of message text and the task should be re-scored"
+      ],
+      "answer": [3],
+      "explanation": "A near-0% task across strong models whose transcripts show correct final states points to a flawed task or grader, not a capability gap. Adding trials would not help because the grader rejects correct outcomes every time."
+    },
+    {
+      "id": "agent-task-success-evals-4",
+      "node": "agent-task-success-evals",
+      "level": "L3",
+      "type": "single",
+      "question": "Which design for splitting an agent eval suite into capability and regression sets is sound?",
+      "options": [
+        "Mix all tasks into a single pool so that one pass rate summarises overall health, relying on the aggregate trend to reveal both progress and regressions",
+        "A hard capability set with a low pass rate to track progress, plus a regression set the agent already passes; saturated tasks move to regression",
+        "Build both sets only from tasks the current agent already passes so that scores stay stable, comparable between versions and free of noise from unsolved tasks",
+        "Fill both sets with only the hardest tasks, because easy tasks add no information about the agent and only inflate the pass rate reported for each release"
+      ],
+      "answer": [1],
+      "explanation": "A capability set needs headroom to show improvement, while a regression set should sit near its ceiling so any drop signals breakage; tasks that saturate move to regression. A single pool or an all-easy set hides either progress or regressions."
+    },
+    {
+      "id": "agent-trajectory-evals-1",
+      "node": "agent-trajectory-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "Two agents each fully solve 30% of tasks in a suite. On the tasks they fail, Agent A reaches on average 80% of the defined milestones, while Agent B reaches only 10%. The team had been comparing them on success rate alone.",
+      "question": "What does a milestone-based progress rate show here that the success rate hides?",
+      "options": [
+        "Agent B is more efficient than Agent A because it takes fewer steps on its failed tasks and so wastes less compute overall",
+        "Agent A fails much closer to the goal, so its failures may be concentrated in final steps and it may be nearer to solving them",
+        "The two agents are equivalent, because identical success rates imply identical capability",
+        "Agent A's milestones are invalid, because partial progress made on a task that ultimately fails carries no information about the agent's real capability"
+      ],
+      "answer": [1],
+      "explanation": "Progress rate gives partial credit for intermediate state changes, revealing where agents succeed or fail along the way. Equal success rates can hide very different failure profiles, and nothing in the milestone data says anything about step efficiency."
+    },
+    {
+      "id": "agent-trajectory-evals-2",
+      "node": "agent-trajectory-evals",
+      "level": "L3",
+      "type": "single",
+      "question": "You are designing a trajectory rubric for a research agent that can legitimately reach the goal through different orders of tool calls. Which design best avoids over-penalising valid alternate paths?",
+      "options": [
+        "Require the exact tool-call sequence of a reference run and deduct points for any deviation from it, so every trajectory is graded against one agreed path",
+        "Score only the number of steps taken, giving more credit to shorter trajectories regardless of the final result",
+        "Penalise every tool call that does not appear in a reference solution, so that trajectories stay clean, short and directly comparable across agent versions",
+        "Grade the end state with checkpoints at key state changes in complex flows, and track efficiency problems such as redundant calls as separate diagnostics"
+      ],
+      "answer": [3],
+      "explanation": "Judging end states and key checkpoints tolerates different valid paths while still catching waste through separate diagnostics. Rigid reference-sequence matching and step-count scoring punish valid alternatives and can reward fast failure."
+    },
+    {
+      "id": "agent-trajectory-evals-3",
+      "node": "agent-trajectory-evals",
+      "level": "L2",
+      "type": "multi",
+      "question": "Which of the following are inefficiency patterns that a trajectory-level tool-efficiency dimension should flag? Select all that apply.",
+      "options": [
+        "Launching dozens of subagents to answer a simple factual query",
+        "Reaching the same correct end state through a different but valid ordering of tool calls",
+        "Duplicating work that another subagent has already done",
+        "Continuing to search for sources after enough results have been gathered",
+        "Producing a final answer that is shorter than the reference answer"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "Over-spawning, duplicated subagent work and searching past sufficiency are real waste patterns visible only in the trajectory. A different valid ordering of calls must not be penalised, and answer length is an outcome property rather than a trajectory inefficiency."
+    },
+    {
+      "id": "code-generation-evals-1",
+      "node": "code-generation-evals",
+      "level": "L3",
+      "type": "single",
+      "question": "Why is estimating pass@k as 1-(1-p)^k, with p the fraction of n samples that passed, a biased estimator, and what does the standard unbiased estimator do instead?",
+      "options": [
+        "It plugs a noisy estimate of p into a nonlinear function, so its expectation is wrong; the unbiased version takes n>=k samples, counts c correct, and computes 1 - C(n-c,k)/C(n,k)",
+        "It ignores that unit tests can be weak and miss incorrect programs, so the unbiased version adds extra edge-case tests to every problem before any samples are drawn from the model",
+        "It only holds when k equals 1, so the unbiased version instead averages pass@1 over k separate full runs of the model and reports that mean as pass@k",
+        "It double-counts duplicate samples, so the unbiased version removes duplicate programs before taking the fraction that passed the unit tests"
+      ],
+      "answer": [0],
+      "explanation": "The naive formula applies a nonlinear transformation to an estimated pass rate, which biases the result; the combinatorial estimator with n>=k samples corrects this. Test weakness is a separate issue, and deduplication or per-run averaging does not remove the bias."
+    },
+    {
+      "id": "code-generation-evals-2",
+      "node": "code-generation-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team's code-generation eval reports 85% pass@1 for Model A and 82% for Model B. After adding many extra edge-case tests (checked against reference solutions) to every problem, A drops to 58% and B to 64%, reversing the ranking.",
+      "question": "What is the best conclusion?",
+      "options": [
+        "The new tests are unfair because the models never saw them in advance, so the original ranking from the published tests should stand as the official result",
+        "Both models got worse between the two runs, which shows the first run was affected by sampling noise",
+        "The original tests were too weak to catch wrong solutions, so the ranking is unreliable; check test adequacy, for example with mutation testing",
+        "Execution-based pass@k is invalid for code, so the models should be compared with BLEU against reference solutions"
+      ],
+      "answer": [2],
+      "explanation": "Solutions that pass weak tests can still be wrong, and stronger tests expose this, sometimes changing rankings. BLEU is not a reliable proxy for functional correctness, and the extra tests are legitimate checks of specified behaviour, not unfair ones."
+    },
+    {
+      "id": "code-generation-evals-3",
+      "node": "code-generation-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "Why should model-generated code be executed inside an isolated sandbox during an evaluation?",
+      "options": [
+        "Because unit tests cannot run at all outside a container, so any evaluation without one would not produce any pass or fail results",
+        "Because running samples in isolation is what makes pass@k an unbiased estimator, by removing any dependence between them",
+        "Because generated code is untrusted and could delete files, use the network or exhaust resources on the host machine",
+        "Because model outputs are only deterministic when executed in a separate environment from the one that hosts the evaluation harness"
+      ],
+      "answer": [2],
+      "explanation": "Generated programs are untrusted, so running them on the host risks damage or data exposure. Isolation has nothing to do with the statistics of pass@k, and tests can run elsewhere; the reason is safety."
+    },
+    {
+      "id": "conversational-evals-1",
+      "node": "conversational-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A chatbot scores 90% on fully specified tasks. When the same tasks are split into several turns that reveal requirements gradually, average accuracy falls to about 55%. Over 5 repeated runs per task, the best run still scores close to 85%, but the worst runs score very low.",
+      "question": "How should you characterise the multi-turn degradation?",
+      "options": [
+        "Mainly a loss of aptitude, since the model can no longer solve the underlying tasks it could solve when they were specified together in one message",
+        "Mainly evidence that the sharded tasks require harder capabilities than the original single-turn tasks, so the drop says nothing about the chatbot itself",
+        "A statistical artifact, because accuracy averaged over several turns is not on the same scale as accuracy over a single turn, so the two cannot be compared",
+        "Mainly unreliability: the model can do well on a good run but is erratic when information arrives gradually, often locking in early wrong assumptions"
+      ],
+      "answer": [3],
+      "explanation": "A high best-case score with a wide spread between runs means aptitude is largely intact while consistency suffers. Treating it as lost aptitude misreads the repeated-run data, and sharding changes only how information is revealed, not the task itself."
+    },
+    {
+      "id": "conversational-evals-2",
+      "node": "conversational-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "What does position bias mean for an LLM judge in pairwise comparisons?",
+      "options": [
+        "The judge consistently prefers the longer or more detailed response regardless of its actual quality or correctness",
+        "The judge's verdict depends on whether a response is shown first or second, not only on its quality",
+        "The judge prefers responses produced by its own model family over those from other model families",
+        "The judge's scores drift upward as an evaluation session gets longer and more items are scored"
+      ],
+      "answer": [1],
+      "explanation": "Position bias is sensitivity to presentation order, and it is measured by swapping the order of the two responses. The other options describe verbosity bias, self-enhancement bias and score drift, which are different issues."
+    },
+    {
+      "id": "conversational-evals-3",
+      "node": "conversational-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "Which check best tests whether a chatbot keeps a persona or a fact stable across turns?",
+      "options": [
+        "Establish a fact or persona detail early, probe it many turns later with reworded questions, and compare the answers with the original value",
+        "Score each reply independently on fluency and helpfulness, since fluent replies tend to be consistent with earlier replies in the same conversation",
+        "Check whether each reply is worded identically to the previous reply, since a stable persona should repeat itself word for word",
+        "Measure single-turn accuracy on many questions about the fact, since stability across turns follows automatically from getting each single-turn answer right"
+      ],
+      "answer": [0],
+      "explanation": "A consistency check must compare later answers to something stated earlier in the same conversation. Fluency, identical wording or single-turn accuracy do not test whether the chatbot contradicts itself over turns."
+    },
+    {
+      "id": "long-context-evals-1",
+      "node": "long-context-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "Which two variables does a basic needle-in-a-haystack sweep vary?",
+      "options": [
+        "Model temperature and the number of few-shot examples",
+        "The length of the needle sentence and the number of distractor needles inserted alongside it",
+        "The total context length and the depth at which the needle is inserted",
+        "The prompt language and the output format"
+      ],
+      "answer": [2],
+      "explanation": "A needle-in-a-haystack sweep inserts a fact at different depths in contexts of different lengths and plots retrieval accuracy as a grid. The other options vary sampling, prompt or output settings, or the needle's own content, rather than the position of the fact and the size of the context."
+    },
+    {
+      "id": "long-context-evals-2",
+      "node": "long-context-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A model advertised with a 128K-token context passes a lexical-match needle test at every length and depth. Your product needs it to find facts that share few words with the question, in 32K-token documents, and to combine several of them. A paraphrased low-overlap test at 32K shows large accuracy drops.",
+      "question": "What should you conclude?",
+      "options": [
+        "The claimed context length is effective for your product, because lexical needle tests are the standard measure of long-context ability and it passed them all",
+        "The effective context length for your use case is shorter than claimed; lexical tests overstate ability because surface matching can solve them",
+        "The paraphrased test is invalid, because needle tests must always share words with the question",
+        "The model cannot read documents longer than 32K tokens at all, so inputs must be truncated to fit below that length"
+      ],
+      "answer": [1],
+      "explanation": "Lexical needles can be found by surface matching, so passing them does not show the model can handle low-overlap or multi-fact queries at that length. The drop is partial rather than a hard length limit, and the paraphrased test is the more representative one."
+    },
+    {
+      "id": "long-context-evals-3",
+      "node": "long-context-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "A long-context model answers an aggregation question about a long document incorrectly. Which diagnostic best separates a retrieval failure from a reasoning or aggregation failure?",
+      "options": [
+        "Ask the model separately to quote or list the relevant passages; if it finds them but still answers wrongly, the failure is in reasoning or aggregation",
+        "Run the same question five times; if the answers vary the failure is in retrieval, and if they are identical the failure must be in reasoning or aggregation",
+        "Shorten the document until the answer becomes correct and treat that length as the point where retrieval fails",
+        "Check the model's plain needle-in-a-haystack score at that length; if it is perfect, the failure must be in reasoning rather than retrieval"
+      ],
+      "answer": [0],
+      "explanation": "Checking whether the model can locate the evidence on its own isolates retrieval from the later reasoning step. A perfect needle score is tempting but does not show it retrieved this particular evidence, and run-to-run variation does not map to a failure type."
+    },
+    {
+      "id": "multi-agent-evals-1",
+      "node": "multi-agent-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "Which set correctly names the three categories of multi-agent failure in the MAST failure taxonomy?",
+      "options": [
+        "Retrieval errors, generation errors and safety errors",
+        "Planning failures, tool failures and cost failures",
+        "Model capability limits, training data quality problems and infrastructure or deployment faults",
+        "System design issues, inter-agent misalignment and task verification failures"
+      ],
+      "answer": [3],
+      "explanation": "The MAST taxonomy groups multi-agent failure modes into system design, inter-agent misalignment and task verification. The other sets mix in RAG components or generic engineering categories that are not the taxonomy's organising axes."
+    },
+    {
+      "id": "multi-agent-evals-2",
+      "node": "multi-agent-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "Which of the following is an example of a task verification failure in a multi-agent system?",
+      "options": [
+        "An agent repeats the same step several times in a row without making any progress",
+        "An agent ignores another agent's input when composing its next message to the group",
+        "The system ends the run and reports success without actually checking the result",
+        "An agent loses earlier conversation history and forgets the plan"
+      ],
+      "answer": [2],
+      "explanation": "Terminating early or skipping or botching verification of the result are task verification failures. Step repetition and loss of conversation history are system design failures, and ignoring another agent's input is inter-agent misalignment."
+    },
+    {
+      "id": "multi-agent-evals-3",
+      "node": "multi-agent-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team builds a planner-worker-verifier pipeline. On 15 tasks it succeeds on 11, while a single-agent baseline succeeds on 10, but the pipeline uses about five times as many tokens. Several traces show workers duplicating each other's work.",
+      "question": "Does this evidence justify the multi-agent design?",
+      "options": [
+        "Not yet: the gain is small relative to the cost, and duplicated work suggests waste; a clearly larger gain on decomposable tasks is needed",
+        "Yes, because success is higher than the baseline, and success is the only metric that matters when judging a system's design",
+        "Yes, because multi-agent systems are always better at complex tasks than a single agent with the same tools, and the extra tokens are the price of that",
+        "No, because a single-agent baseline can never be used to evaluate a multi-agent system, as the two differ in architecture and cost"
+      ],
+      "answer": [0],
+      "explanation": "Extra complexity and token cost need to be justified by a meaningful improvement over a single-agent baseline measured on cost and success together. One extra success out of 15 is within noise, and the baseline is exactly the comparison that is needed."
+    },
+    {
+      "id": "multilingual-evals-1",
+      "node": "multilingual-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "An assistant is evaluated in eight languages and the team reports a single pooled accuracy of 88%, dominated by English and Spanish items. The only low-resource language has 15 test items and scores 40%.",
+      "question": "What is the best way to report and interpret these results?",
+      "options": [
+        "Report the pooled 88%, since it reflects overall traffic, and treat the 40% as noise caused by the very small sample",
+        "Report per-language results with sample sizes and intervals, flag the low-resource language as a likely weakness, and collect more items",
+        "Drop the low-resource language from the eval because 15 items is too few to report",
+        "Machine-translate more English items into that language to enlarge n, then report the pooled score again using the larger sample so the weak language is better represented"
+      ],
+      "answer": [1],
+      "explanation": "A pooled score hides a weak language, so results should be sliced by language with n and uncertainty shown. Small n means the estimate is wide, not meaningless, and unverified machine translation can add artefacts rather than valid evidence."
+    },
+    {
+      "id": "multilingual-evals-2",
+      "node": "multilingual-evals",
+      "level": "L2",
+      "type": "multi",
+      "question": "Which of the following are risks of building a multilingual test set by machine-translating an English benchmark? Select all that apply.",
+      "options": [
+        "Translation artefacts can change what is being measured, for example by altering lexical overlap between parts of an item",
+        "The items keep English-centric or Western cultural content, so a score gap may reflect cultural mismatch rather than language skill",
+        "Machine-translated items cannot be scored automatically",
+        "Model rankings can differ from those on culturally sensitive or natively written items, so model choice may be misled",
+        "Translation always makes the items easier for every model"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Translation can introduce artefacts, carries over the source culture, and can shift rankings. Translated items can be scored automatically like any others, and there is no rule that translation always makes items easier."
+    },
+    {
+      "id": "multilingual-evals-3",
+      "node": "multilingual-evals",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "Your English safety suite shows near-perfect refusal of unsafe prompts. The team plans to launch in ten languages, including two low-resource ones, next month.",
+      "question": "What evidence do you need before shipping?",
+      "options": [
+        "None beyond the English result, since refusal behaviour learned in English transfers reliably to every other language the model supports",
+        "A single pooled safety score over all ten languages, to keep reporting simple and avoid noisy per-language numbers",
+        "Per-language refusal or harm rates on verified unsafe prompts, emphasising the low-resource languages and compared with English",
+        "Refusal rates on translated prompts in the three highest-traffic languages, extrapolated to cover the remaining seven languages"
+      ],
+      "answer": [2],
+      "explanation": "Safety can regress in some languages, especially low-resource ones, so each shipped language needs its own evidence with validated prompts and graders. Pooling or extrapolating from a few languages would hide exactly the weak spots, and an English pass proves nothing about them."
+    },
+    {
+      "id": "multilingual-evals-4",
+      "node": "multilingual-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "What pattern has been observed when unsafe prompts are translated into languages with fewer training resources?",
+      "options": [
+        "Refusal improves, because the model understands the harmful request less well and defaults to declining anything unclear",
+        "Safety behaviour is identical across all languages, since alignment is independent of the language a prompt is written in",
+        "Safety behaviour changes only when an attacker adds an adversarial suffix to the prompt, not when the language of the prompt changes",
+        "Models can produce more harmful content than in high-resource languages, so English-only safety testing can miss regressions"
+      ],
+      "answer": [3],
+      "explanation": "Studies of translated unsafe prompts found markedly higher harmful-output rates in low-resource languages, which is why safety suites must be run per language. Assuming language-independent alignment is the misconception this pattern refutes."
+    },
+    {
+      "id": "multimodal-evals-1",
+      "node": "multimodal-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "How does a POPE-style probe test for object hallucination in a vision-language model?",
+      "options": [
+        "It asks many yes/no questions of the form 'Is there a X in the image?' about present and absent objects, and scores the answers",
+        "It asks for a long free-form caption and counts how many words in it overlap with a human-written reference caption of the same image",
+        "It asks college-level multiple-choice questions that need expert subject knowledge to answer from an image or diagram, and reports accuracy",
+        "It measures how often the model refuses to describe an image, treating each refusal as a hallucination-avoidance success"
+      ],
+      "answer": [0],
+      "explanation": "POPE is a polling-based method that asks simple presence questions about real and absent objects, which avoids dependence on generation style. Caption overlap and expert multiple-choice questions measure other things."
+    },
+    {
+      "id": "multimodal-evals-2",
+      "node": "multimodal-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "Why is the yes-rate (the fraction of probes answered 'yes') reported alongside accuracy in object-hallucination polling?",
+      "options": [
+        "Because it measures how quickly the model responds to each probe, which determines how long the evaluation takes to run",
+        "Because a higher yes-rate always means the model recognises more of the objects that are really in the image, so a higher value is better",
+        "Because it replaces precision and recall, which cannot be computed for yes/no probes about objects, and gives one summary figure",
+        "Because a model that always says yes looks fine on present objects but hallucinates absent ones; the yes-rate exposes that bias"
+      ],
+      "answer": [3],
+      "explanation": "A high yes-rate signals a bias toward affirming that objects are present, which is the hallucination pattern being probed. A higher yes-rate is not better, and precision and recall remain computable for yes/no probes."
+    },
+    {
+      "id": "multimodal-evals-3",
+      "node": "multimodal-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "A team claims its new vision-language model 'hallucinates less' because its score on MMMU, a college-level multi-discipline benchmark, rose. Why is this weak evidence?",
+      "options": [
+        "MMMU has too few questions for any change in its score to be statistically meaningful, so no claim of this kind can be supported by it",
+        "MMMU measures broad knowledge and reasoning over images, not whether the model asserts objects or details absent from the image",
+        "MMMU cannot be scored automatically because its answers are free-form text that needs a human reader to judge each one",
+        "MMMU is a video-understanding benchmark, so its score says nothing about how the model handles still images"
+      ],
+      "answer": [1],
+      "explanation": "Knowledge benchmarks reward correct domain answers, whereas hallucination tests probe claims about image content that is not there, so the two can move independently. The score is easy to compute and the benchmark is large, so those objections are wrong."
+    },
+    {
+      "id": "rag-end-to-end-evals-1",
+      "node": "rag-end-to-end-evals",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A RAG system has recall@5 of 0.9 on its retriever test set, yet only 60% of its final answers are correct. The team is unsure whether to work on retrieval, the generator or the data.",
+      "question": "Which next step most directly locates the cause?",
+      "options": [
+        "Increase top-k and chunk size to push recall even higher, so that the generator always sees the answer",
+        "Replace the retriever, since retrieval metrics clearly do not predict answer quality and therefore cannot guide any work on improving the system",
+        "Report the 0.9 recall as the system's quality, because the retriever is the component that matters",
+        "Label each failure as retrieval miss, ranking, unfaithful or irrelevant generation, or data gap, and run an oracle test with gold context"
+      ],
+      "answer": [3],
+      "explanation": "Attributing each failure to a stage and bounding the generator with gold context shows whether the generator, ranking or data is the bottleneck. Raising top-k can add noise that hurts generators, and recall alone does not describe answer quality."
+    },
+    {
+      "id": "rag-end-to-end-evals-2",
+      "node": "rag-end-to-end-evals",
+      "level": "L3",
+      "type": "single",
+      "question": "What is a limitation of gold-context injection as a way to bound generator error in a RAG evaluation?",
+      "options": [
+        "It shows how the generator behaves with ideal context, not with the noisy, partly irrelevant context real retrieval supplies",
+        "It cannot say anything about the generator because retrieval has been removed from the pipeline entirely, so no generation takes place",
+        "It measures ranking quality more precisely than recall@k does, and so mainly evaluates the retriever component rather than the generator",
+        "It requires fine-tuning the generator on the gold documents first, which leaks the answers into the model"
+      ],
+      "answer": [0],
+      "explanation": "Oracle context gives an upper bound on generator performance under ideal inputs, but production retrieval returns distractors that can mislead the generator. It does bound generator error, and it needs no fine-tuning."
+    },
+    {
+      "id": "rag-end-to-end-evals-3",
+      "node": "rag-end-to-end-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "Two RAG systems both answer 60% of questions correctly. System A says it cannot answer the other 40%, while System B gives confident wrong answers on that 40%. Why does reporting hallucination separately from accuracy matter here?",
+      "options": [
+        "It does not matter, since equal accuracy means the two systems are of equal quality for any practical purpose",
+        "System B is better because it attempts every question, which gives users an answer each time they ask",
+        "Abstaining counts as an error just like a wrong answer, so the two systems are equivalent and A should be marked down exactly as B is",
+        "Same accuracy hides different hallucination rates; confident wrong answers usually cost more than abstentions, so A is safer"
+      ],
+      "answer": [3],
+      "explanation": "Accuracy collapses abstentions and wrong answers into the same bucket, hiding a large difference in risk. Scoring schemes that separate missing from incorrect answers prefer abstention over hallucination."
+    },
+    {
+      "id": "rag-generation-evals-1",
+      "node": "rag-generation-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "Why can an answer be fully faithful to the retrieved context and still be wrong?",
+      "options": [
+        "Because faithfulness measures the fluency of the language rather than the content of the claims it makes",
+        "Because faithfulness only checks that claims are supported by the provided context, which may itself be wrong, outdated or off-topic",
+        "Because faithfulness is scored against a gold reference answer, and the wording of that reference may differ from the wording of the answer being judged",
+        "Because faithfulness scores are only meaningful for answers that are shorter than the retrieved context"
+      ],
+      "answer": [1],
+      "explanation": "Faithfulness is a relation between the answer and the retrieved context, not between the answer and the truth, so bad context yields faithful but wrong answers. Faithfulness can be scored without a reference answer, which is why it is not defined against gold wording."
+    },
+    {
+      "id": "rag-generation-evals-2",
+      "node": "rag-generation-evals",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "You score faithfulness for 20,000 production RAG answers with a cheap LLM judge that is known to be imperfect. You can afford about 300 human labels.",
+      "question": "How can prediction-powered inference help?",
+      "options": [
+        "Replace the judge's scores with the 300 human labels and ignore the remaining answers, since human labels are the ground truth and the judge adds nothing",
+        "Average the judge's score and the human score for each labelled item and report that average as the final faithfulness rate",
+        "Use the 300 human labels to estimate the judge's error and correct the full-set estimate, with a confidence interval",
+        "Fine-tune the judge on the 300 labels and then treat its scores on the remaining answers as ground truth for all 20,000"
+      ],
+      "answer": [2],
+      "explanation": "Prediction-powered inference combines many cheap judge scores with a small human-labelled sample to correct the judge's error and quantify uncertainty. Discarding the judge wastes data, and treating a tuned judge as ground truth leaves its error unmeasured."
+    },
+    {
+      "id": "rag-generation-evals-3",
+      "node": "rag-generation-evals",
+      "level": "L3",
+      "type": "single",
+      "question": "Which test case best probes negative rejection in a RAG generator?",
+      "options": [
+        "A question whose retrieved context contains only related documents that do not contain the answer, where the correct behaviour is to decline",
+        "A question whose context contains the answer plus several irrelevant passages, where the correct behaviour is to answer anyway",
+        "A question whose context contains a deliberately altered, incorrect fact, where the correct behaviour is to flag the conflict instead of repeating it",
+        "A question that needs two separate passages to be combined, where the correct behaviour is to give a synthesised answer"
+      ],
+      "answer": [0],
+      "explanation": "Negative rejection tests whether the model declines when the context lacks the answer. The other cases probe noise robustness, counterfactual robustness and information integration respectively."
+    },
+    {
+      "id": "rag-retrieval-evals-1",
+      "node": "rag-retrieval-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "What does the rank discount in nDCG do?",
+      "options": [
+        "It removes duplicate documents from the ranked list before relevance is computed",
+        "It converts graded relevance labels into binary labels so that recall can be computed",
+        "It rescales scores by dividing by the number of queries",
+        "It gives less credit to relevant documents the lower they appear in the ranking"
+      ],
+      "answer": [3],
+      "explanation": "The discount reduces the contribution of a relevant document as its rank position increases, so early relevant results matter more. nDCG keeps graded labels rather than collapsing them to binary, and averaging over queries is a separate step."
+    },
+    {
+      "id": "rag-retrieval-evals-2",
+      "node": "rag-retrieval-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "System A ranks a marginally relevant document first and then returns nothing else relevant in the top 10. System B ranks a marginally relevant document second, followed by several highly relevant documents at ranks 3 to 6. Relevance labels are graded.",
+      "question": "Why might MRR prefer System A while nDCG@10 prefers System B?",
+      "options": [
+        "MRR uses graded relevance labels, whereas nDCG treats every label as binary and ignores how relevant each document is",
+        "MRR looks only at the rank of the first relevant document, whereas nDCG uses graded relevance for every result with a rank discount",
+        "nDCG ignores rank positions entirely, whereas MRR rewards every relevant document retrieved anywhere in the top 10",
+        "MRR is computed over the whole corpus, whereas nDCG is computed only over the top 10, which makes the two metrics incomparable for ranking systems"
+      ],
+      "answer": [1],
+      "explanation": "MRR depends only on the position of the first relevant hit, so A scores 1.0 against B's 0.5, while nDCG rewards B's several highly relevant results. The other options misstate what each metric uses."
+    },
+    {
+      "id": "rag-retrieval-evals-3",
+      "node": "rag-retrieval-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "On a 100-question test set, a new embedding retriever gets recall@10 of 0.71 while a BM25 baseline gets 0.68. The team wants to announce that the new retriever is better.",
+      "question": "What should you do before concluding this?",
+      "options": [
+        "Compute a paired bootstrap confidence interval over questions for the difference, since a 3-point gap on 100 questions may be noise",
+        "Announce the result, since any positive difference between two scores on the same questions proves an improvement over the baseline, however small",
+        "Drop the BM25 baseline from the report, since the new system beats it and the comparison no longer adds information",
+        "Switch to whichever metric shows the biggest gap between the systems and report only that one in the announcement"
+      ],
+      "answer": [0],
+      "explanation": "With a small question set, a small difference can easily arise by chance, so uncertainty on the paired difference must be quantified. Reporting a single favourable metric or removing the baseline would be cherry-picking."
+    },
+    {
+      "id": "rag-retrieval-evals-4",
+      "node": "rag-retrieval-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "Why is a BM25 baseline worth including when evaluating a new dense retriever on an unfamiliar domain?",
+      "options": [
+        "BM25 always beats dense retrievers, so the comparison is only a formality included mostly for completeness",
+        "BM25 is a robust zero-shot baseline that dense retrievers can fail to beat out of domain, so it guards against overclaiming",
+        "BM25 is the only retriever that can be evaluated with recall@k, so without it the dense retriever cannot be scored at all",
+        "BM25 needs no relevance labels, so including it removes the need for any labelled data when evaluating the dense retriever"
+      ],
+      "answer": [1],
+      "explanation": "Broad benchmarks of zero-shot retrieval found BM25 to be a strong, robust baseline, so a new retriever should beat it on your data rather than only on its home domain. It does not always win, and it still needs labels to be scored."
+    },
+    {
+      "id": "reasoning-model-evals-1",
+      "node": "reasoning-model-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "A vendor blog reports that Model X beats Model Y by 4 points on a reasoning benchmark, but X ran at its highest effort setting using about 10 times more thinking tokens while Y ran at default settings. What is the main problem with this comparison?",
+      "options": [
+        "Benchmarks should never be compared across vendors, because vendors always choose settings that favour their own model",
+        "Reasoning models cannot be meaningfully scored by accuracy, so only human preference ratings of their answers can be used to compare them",
+        "It is uncontrolled: score depends on thinking budget, so compare at matched budgets or as accuracy-versus-cost curves",
+        "Model Y should be rerun at temperature 0 to match Model X's sampling settings, since temperature explains the gap"
+      ],
+      "answer": [2],
+      "explanation": "A reasoning model's accuracy changes with thinking budget, so a gain bought with ten times the compute is not comparable with a default run. Reporting curves or matched budgets with cost and latency fixes this, whereas temperature has nothing to do with the confound."
+    },
+    {
+      "id": "reasoning-model-evals-2",
+      "node": "reasoning-model-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "A team assumes that raising a reasoning model's thinking budget can only help. Which evaluation practice would test this assumption?",
+      "options": [
+        "Evaluate only at the maximum budget, since it is the upper bound of the model's capability on the task and shows what it can do at best",
+        "Compare one run at the lowest budget and one at the highest, and report the average of the two scores as the result",
+        "Evaluate at one default setting and extrapolate to other budgets using a published scaling law for test-time compute of similar models",
+        "Run several budget settings with repeats and plot accuracy and cost against budget to see whether accuracy plateaus or declines"
+      ],
+      "answer": [3],
+      "explanation": "More thinking is not always better, and a sweep with repeats and cost on the same plot reveals plateaus or declines. Testing only the maximum or two endpoints cannot show non-monotonic behaviour."
+    },
+    {
+      "id": "reasoning-model-evals-3",
+      "node": "reasoning-model-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "Why prefer reasoning problems from competitions held after the model's release over an older public problem set?",
+      "options": [
+        "Newer problems are always easier, so models will give more stable and higher scores on them across repeated runs of the evaluation",
+        "Older public problems may have leaked into training data and inflated scores, which post-release problems cannot have",
+        "Older problems have no verifiable final answers, so a grader cannot automatically check a model's solutions to them",
+        "Newer problem sets are required in order to enable thinking tokens in the model's API settings"
+      ],
+      "answer": [1],
+      "explanation": "Public benchmarks can be contaminated, so older problems may be memorised rather than reasoned out. Problem age has no connection to difficulty direction, verifiability or token use."
+    },
+    {
+      "id": "reasoning-model-evals-4",
+      "node": "reasoning-model-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "A reasoning model's trace looks sound and convincing, but its final answer is wrong. Which grading practice is most appropriate?",
+      "options": [
+        "Grade the final answer with a programmatic check first, assess traces separately, and never treat a plausible trace as proof of how the answer arose",
+        "Give partial credit in proportion to how persuasive and well organised the trace is, since the trace shows the model's real reasoning process",
+        "Treat the trace as an authoritative audit log and trust it over the final answer",
+        "Discard the item as a grading error, because a sound and convincing trace cannot logically end in a wrong final answer, so one of them is mislabelled"
+      ],
+      "answer": [0],
+      "explanation": "Stated reasoning can omit what actually drove an answer, so a plausible trace is weak evidence and must not override a checked final answer. Rewarding persuasive traces would pay for confident mistakes."
+    },
+    {
+      "id": "summarization-and-extraction-evals-1",
+      "node": "summarization-and-extraction-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "Why is ROUGE a weak measure of summary faithfulness?",
+      "options": [
+        "Because it can only be computed when human annotators have first rated every summary for overall quality",
+        "Because it penalises every summary that is shorter than its source document, however accurate that summary is",
+        "Because it measures n-gram overlap with a reference, so a fluent but unsupported summary can still score well",
+        "Because it only evaluates grammatical correctness and never looks at the content of the summary itself"
+      ],
+      "answer": [2],
+      "explanation": "ROUGE counts overlapping word sequences with a reference and has no notion of whether claims are supported by the source. Entailment or claim-check measures track faithfulness better."
+    },
+    {
+      "id": "summarization-and-extraction-evals-2",
+      "node": "summarization-and-extraction-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "An invoice-extraction pipeline uses schema-constrained decoding, and 100% of outputs validate against the JSON schema. Each of 8 fields is correct about 95% of the time, yet only about two-thirds of invoices have every field correct.",
+      "question": "What does this show?",
+      "options": [
+        "The constrained decoder is malfunctioning, because output that is valid against the schema should always contain correct values for every field",
+        "Per-field accuracy is the only honest metric, and record-level accuracy is merely a rounding artifact of averaging",
+        "The schema is too strict, and loosening it so that more outputs validate would raise the record-level accuracy",
+        "Schema validity guarantees format, not correct values, and per-field errors accumulate into lower record-level accuracy"
+      ],
+      "answer": [3],
+      "explanation": "Constrained decoding enforces structure, not truth of values, and a record is correct only if all its fields are, so per-field errors compound. Hiding record-level accuracy would overstate how many invoices are usable."
+    },
+    {
+      "id": "summarization-and-extraction-evals-3",
+      "node": "summarization-and-extraction-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "Why must a summarization eval measure coverage (omissions) in addition to faithfulness?",
+      "options": [
+        "Because faithfulness metrics cannot detect hallucinated content, so a separate measure is needed for unsupported claims",
+        "Because a summary can be fully faithful yet omit important content; faithfulness only checks that what is said is supported",
+        "Because coverage is simply ROUGE, which has been shown to track faithfulness, so the two are computed the same way",
+        "Because coverage and faithfulness trade off one-for-one, so only one of them can be high in any single summary of a given length"
+      ],
+      "answer": [1],
+      "explanation": "Faithfulness penalises unsupported statements but cannot see what was left out, so an overly terse summary can score perfectly. The two properties can both be high, and coverage is not simply ROUGE."
+    },
+    {
+      "id": "summarization-and-extraction-evals-4",
+      "node": "summarization-and-extraction-evals",
+      "level": "L2",
+      "type": "multi",
+      "question": "A pipeline uses strict schema-constrained decoding, which guarantees schema adherence for completed outputs. Which of the following can still occur? Select all that apply.",
+      "options": [
+        "A schema-valid output whose field values are wrong or invented",
+        "A response truncated at the token limit, leaving incomplete JSON",
+        "A completed response in which a required field is absent",
+        "A completed response in which a field has the wrong declared type",
+        "A refusal returned in place of the requested structure"
+      ],
+      "answer": [0, 1, 4],
+      "explanation": "Constrained decoding guarantees schema adherence for completed outputs, not correctness of values, and truncation or refusals can still break the expected structure. Missing required fields or wrong types in a completed response are what the constraint prevents."
+    },
+    {
+      "id": "tool-use-evals-1",
+      "node": "tool-use-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "Which statement correctly contrasts AST-based and execution-based grading of tool calls?",
+      "options": [
+        "AST matching executes the calls against live APIs and inspects their results, whereas execution grading only compares the call text with the reference",
+        "AST matching checks call structure statically and can reject valid alternatives; execution grading checks real results but needs runnable tools or mocks",
+        "The two methods always give identical verdicts on every call, so the choice between them is arbitrary and is made purely on cost and speed",
+        "Execution grading cannot detect hallucinated parameters at all, whereas AST matching always detects every one of them, which is why AST is preferred"
+      ],
+      "answer": [1],
+      "explanation": "AST grading is static and deterministic but strict about form, while execution grading verifies behaviour at the price of infrastructure. They can disagree, so the choice has trade-offs."
+    },
+    {
+      "id": "tool-use-evals-2",
+      "node": "tool-use-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "Your assistant has a weather tool and a calendar tool, and users also ask general questions such as 'What is the capital of France?' The team worries that it calls tools when none is relevant. How should you test this?",
+      "options": [
+        "Add prompts where no tool is relevant, expect no tool call, and measure how often the assistant correctly makes none",
+        "Add only prompts that require a tool and check that each one is called with exactly the correct arguments in the correct order",
+        "Measure the average number of tokens per answer and flag any reply that is much longer than the typical one",
+        "Check that every tool call validates against its schema, since a call that passes validation can never be an unnecessary one"
+      ],
+      "answer": [0],
+      "explanation": "Should-not-call cases measure relevance detection directly: the expected behaviour is no call. A schema-valid call can still be unnecessary, and tests of only tool-requiring prompts cannot reveal over-calling."
+    },
+    {
+      "id": "tool-use-evals-3",
+      "node": "tool-use-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "Why is JSON-schema validity of a tool call not enough to call it correct?",
+      "options": [
+        "Because schemas cannot specify argument types, so type errors can never be detected by a validator even when the types are declared",
+        "Because schema-valid calls are always slower to execute, since validation adds an extra round trip to every call",
+        "Because a call can match the schema yet contain wrong values, such as 5 instead of 0.05 or the wrong order ID",
+        "Because schema validation only works for REST calls and cannot be applied to function-style tool definitions"
+      ],
+      "answer": [2],
+      "explanation": "Schema validation checks structure and types, not whether the values match what the task required. Business-level correctness needs value checks or execution against a mock."
+    },
+    {
+      "id": "tool-use-evals-4",
+      "node": "tool-use-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "An agent is run for 2 trials on each of two tasks. Its per-trial success probability is 1.0 on task A and 0.5 on task B. What is the expected pass^2 across the two tasks?",
+      "options": [
+        "0.75",
+        "0.5625",
+        "0.5",
+        "0.625"
+      ],
+      "answer": [3],
+      "explanation": "pass^2 for a task is its per-trial success probability squared, giving 1.0 for A and 0.25 for B, which average to 0.625. The value 0.75 is the mean per-trial success rate, which ignores the need for both trials to succeed."
+    },
+    {
+      "id": "user-simulation-evals-1",
+      "node": "user-simulation-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "Which bias is typical of LLM-based user simulators and tends to inflate agent success scores?",
+      "options": [
+        "Being over-cooperative and verbose, such as revealing all task information in the first message",
+        "Being too hostile and combative, so that agents appear weaker than they really are in practice",
+        "Never answering the agent's questions, so tasks that need clarification can never be completed",
+        "Ending every conversation after the first turn, so agents never get a chance to finish tasks"
+      ],
+      "answer": [0],
+      "explanation": "Simulated users tend to behave like helpful assistants, which makes the agent's job easier than with real, terse or frustrated users. The other behaviours would deflate scores and are not the commonly observed bias."
+    },
+    {
+      "id": "user-simulation-evals-2",
+      "node": "user-simulation-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "You validated a user simulator against real human transcripts. It ranks your three agent variants in the same order as human participants do, but its absolute success rates are about 15 points higher than the human ones.",
+      "question": "What can you still claim from simulated runs?",
+      "options": [
+        "Simulated absolute success rates can be reported as expected real-user performance, since agreement on rankings validates the absolute levels too",
+        "Nothing, since the simulator is useless once any gap between simulated and human absolute rates has been found",
+        "Simulated runs can compare and rank variants, but absolute success rates should not be presented as real-user performance",
+        "Subtract 15 points from every simulated success rate to obtain the real-user rate for each agent variant, since the gap is a fixed offset"
+      ],
+      "answer": [2],
+      "explanation": "Agreement on rankings supports relative comparisons, while the level offset shows simulated absolute numbers are inflated. A fixed correction assumes the gap is constant, which was not shown."
+    },
+    {
+      "id": "user-simulation-evals-3",
+      "node": "user-simulation-evals",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team tuned its simulator prompt until message length and success rate matched 10 human transcripts. It then reports the simulator as 'validated against real users', using the same 10 transcripts as evidence.",
+      "question": "What is the main flaw in this validation?",
+      "options": [
+        "Ten transcripts is far more than is ever needed for validation, so the sample is wasteful and should be reduced",
+        "The same transcripts were used for tuning and validation, so agreement is partly built in; separate human conversations are needed",
+        "Matching message length is never relevant to simulator realism, so tuning to it could not improve realism",
+        "Human transcripts are inherently biased by the people who wrote them and should not be used as a reference for validation at all"
+      ],
+      "answer": [1],
+      "explanation": "Validating on the data used to tune the simulator overstates how well it generalises to new users. Human transcripts remain the right reference, and message length is a reasonable realism signal."
+    }
+  ]
+}

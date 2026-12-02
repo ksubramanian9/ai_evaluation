@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Judge inputs -> judge -> reasoning then verdict; validated against human labels in a loop. -->
+  <g font-size="17" font-weight="600">
+    <rect x="20" y="30" width="170" height="56" rx="12" fill="#F4F5F7" stroke="#D5DAE1" stroke-width="2"/>
+    <text x="105" y="65" text-anchor="middle" fill="#1F2430">Output</text>
+    <rect x="20" y="104" width="170" height="56" rx="12" fill="#F4F5F7" stroke="#D5DAE1" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="105" y="139" text-anchor="middle" fill="#5C6473">Reference</text>
+    <rect x="20" y="178" width="170" height="56" rx="12" fill="#D9E8F8" stroke="#B4D0EF" stroke-width="2"/>
+    <text x="105" y="213" text-anchor="middle" fill="#1D5794">Rubric</text>
+  </g>
+  <g stroke="#5C6473" stroke-width="2.5" fill="none">
+    <path d="M 190 58 C 225 58, 225 132, 258 132"/>
+    <path d="M 190 132 L 258 132"/>
+    <path d="M 190 206 C 225 206, 225 132, 258 132"/>
+  </g>
+  <path d="M 256 123 L 272 132 L 256 141 Z" fill="#5C6473"/>
+
+  <rect x="275" y="72" width="190" height="120" rx="16" fill="#F8EEC8" stroke="#735600" stroke-width="2.5"/>
+  <text x="370" y="122" text-anchor="middle" font-size="21" font-weight="700" fill="#735600">Judge model</text>
+  <text x="370" y="148" text-anchor="middle" font-size="14" fill="#735600">different family</text>
+  <text x="370" y="168" text-anchor="middle" font-size="14" fill="#735600">from the generator</text>
+
+  <line x1="465" y1="132" x2="492" y2="132" stroke="#5C6473" stroke-width="2.5"/>
+  <path d="M 490 123 L 506 132 L 490 141 Z" fill="#5C6473"/>
+
+  <rect x="510" y="58" width="170" height="60" rx="12" fill="#F4F5F7" stroke="#D5DAE1" stroke-width="2"/>
+  <text x="595" y="94" text-anchor="middle" font-size="17" font-weight="600" fill="#1F2430">1. Reasoning</text>
+  <rect x="510" y="146" width="170" height="60" rx="12" fill="#D5F0E4" stroke="#1C6A4B" stroke-width="2"/>
+  <text x="595" y="182" text-anchor="middle" font-size="17" font-weight="600" fill="#1C6A4B">2. Pass / fail</text>
+
+  <!-- validation loop -->
+  <rect x="20" y="300" width="660" height="160" rx="16" fill="#F7DCE4" stroke="#EDB6C6" stroke-width="2"/>
+  <text x="45" y="338" font-size="15" font-weight="600" fill="#972D53">BEFORE YOU TRUST IT</text>
+  <text x="45" y="372" font-size="18" fill="#1F2430">Grade 50+ outputs you have labelled by hand</text>
+  <text x="45" y="402" font-size="18" fill="#1F2430">Compare: agreement (kappa) and a confusion matrix</text>
+  <text x="45" y="432" font-size="18" fill="#1F2430">Fix the rubric where it disagrees, then re-check</text>
+  <path d="M 595 206 L 595 290" stroke="#972D53" stroke-width="2.5" fill="none" stroke-dasharray="7 6"/>
+  <path d="M 105 290 L 105 252" stroke="#972D53" stroke-width="2.5" fill="none" stroke-dasharray="7 6"/>
+  <path d="M 96 254 L 105 238 L 114 254 Z" fill="#972D53"/>
+  <text x="122" y="275" font-size="14" font-weight="600" fill="#972D53">iterate the rubric</text>
+</svg>

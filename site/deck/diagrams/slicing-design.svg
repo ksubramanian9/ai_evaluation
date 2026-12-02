@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- One average versus per-slice scores (illustrative). Bars: x 230..650 = 0..100%. -->
+  <text x="20" y="30" font-size="15" font-weight="600" fill="#5C6473">PASS RATE BY SLICE (ILLUSTRATIVE)</text>
+
+  <text x="20" y="88" font-size="18" font-weight="700" fill="#1F2430">Overall</text>
+  <rect x="230" y="64" width="420" height="36" rx="8" fill="#F4F5F7"/>
+  <rect x="230" y="64" width="369.6" height="36" rx="8" fill="#D9E8F8" stroke="#1D5794" stroke-width="2"/>
+  <text x="585" y="89" text-anchor="end" font-size="17" font-weight="700" fill="#1D5794">88%</text>
+
+  <line x1="20" y1="126" x2="680" y2="126" stroke="#D5DAE1" stroke-width="1.5"/>
+
+  <g font-size="17" fill="#1F2430">
+    <text x="20" y="173">English</text>
+    <text x="20" y="231">Spanish</text>
+    <text x="20" y="289">Long inputs</text>
+    <text x="20" y="347">Refund requests</text>
+    <text x="20" y="405">New users</text>
+  </g>
+  <g>
+    <rect x="230" y="150" width="420" height="34" rx="8" fill="#F4F5F7"/>
+    <rect x="230" y="150" width="390.6" height="34" rx="8" fill="#D5F0E4" stroke="#A9DEC6" stroke-width="2"/>
+    <text x="606" y="174" text-anchor="end" font-size="16" font-weight="600" fill="#1C6A4B">93%</text>
+    <rect x="230" y="208" width="420" height="34" rx="8" fill="#F4F5F7"/>
+    <rect x="230" y="208" width="352.8" height="34" rx="8" fill="#D5F0E4" stroke="#A9DEC6" stroke-width="2"/>
+    <text x="569" y="232" text-anchor="end" font-size="16" font-weight="600" fill="#1C6A4B">84%</text>
+    <rect x="230" y="266" width="420" height="34" rx="8" fill="#F4F5F7"/>
+    <rect x="230" y="266" width="256.2" height="34" rx="8" fill="#FCE3D1" stroke="#984613" stroke-width="2"/>
+    <text x="472" y="290" text-anchor="end" font-size="16" font-weight="700" fill="#984613">61%</text>
+    <rect x="230" y="324" width="420" height="34" rx="8" fill="#F4F5F7"/>
+    <rect x="230" y="324" width="302.4" height="34" rx="8" fill="#FCE3D1" stroke="#984613" stroke-width="2"/>
+    <text x="518" y="348" text-anchor="end" font-size="16" font-weight="700" fill="#984613">72%</text>
+    <rect x="230" y="382" width="420" height="34" rx="8" fill="#F4F5F7"/>
+    <rect x="230" y="382" width="378" height="34" rx="8" fill="#D5F0E4" stroke="#A9DEC6" stroke-width="2"/>
+    <text x="594" y="406" text-anchor="end" font-size="16" font-weight="600" fill="#1C6A4B">90%</text>
+  </g>
+  <text x="20" y="466" font-size="16" font-weight="600" fill="#984613">The average looks fine. Two slices are failing.</text>
+</svg>

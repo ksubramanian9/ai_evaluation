@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Evaluation Quiz</title>
+<meta name="description" content="Self-test quiz for the AI Evaluation Map: questions by branch, with explanations and links back to each concept.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/quiz.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><span class="brand-mark">◈</span> AI Evaluation Quiz</a>
+  <nav class="top-links" aria-label="Site">
+    <a href="../site/index.html">Back to the map</a>
+  </nav>
+  <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg class="ico ico-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
+    <svg class="ico ico-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg>
+  </button>
+</header>
+
+<main id="main" class="app">
+  <div id="loadError" class="card hidden" role="alert"></div>
+
+  <!-- ============ SETUP ============ -->
+  <section id="setupScreen" class="hidden" aria-labelledby="setupTitle">
+    <div class="hero">
+      <div class="eyebrow"><span class="tick"></span>Self-test</div>
+      <h1 id="setupTitle">AI Evaluation &amp; Testing quiz</h1>
+      <p class="lede" id="setupLede"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Topics</h2>
+        <span class="links">
+          <button class="link-btn" id="selectAll" type="button">Select all</button>
+          <button class="link-btn" id="selectNone" type="button">Select none</button>
+        </span>
+      </div>
+      <div class="topic-list" id="topicList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Options</h2>
+      <div class="opt-grid">
+        <fieldset class="field">
+          <legend>Level</legend>
+          <div class="seg" id="levelSeg" role="radiogroup" aria-label="Level">
+            <label><input type="radio" name="level" value="all" checked><span>All</span></label>
+            <label><input type="radio" name="level" value="L1"><span>L1 Awareness</span></label>
+            <label><input type="radio" name="level" value="L2"><span>L2 Working</span></label>
+            <label><input type="radio" name="level" value="L3"><span>L3 Expert</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Question pool</legend>
+          <div class="seg" id="poolSeg" role="radiogroup" aria-label="Question pool">
+            <label><input type="radio" name="pool" value="all" checked><span>All questions</span></label>
+            <label><input type="radio" name="pool" value="missed"><span>Missed &amp; unseen</span></label>
+          </div>
+          <p class="hint" id="poolHint"></p>
+        </fieldset>
+        <div class="field">
+          <label for="numQ" class="lbl">Number of questions</label>
+          <div class="inline">
+            <input type="number" id="numQ" min="1" value="20" inputmode="numeric">
+            <span class="hint" id="maxQHint"></span>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">Answer order</span>
+          <label class="check"><input type="checkbox" id="shuffleOptions" checked> Shuffle answer order</label>
+        </div>
+      </div>
+      <button class="btn accent wide" id="startBtn" type="button">Start quiz</button>
+      <div class="foot-row">
+        <span class="hint" id="historyHint"></span>
+        <button class="link-btn" id="resetBtn" type="button">Reset progress</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="quizScreen" class="card hidden" aria-label="Quiz">
+    <div class="progress-wrap">
+      <span class="progress-label" id="progressLabel">Question 1 / 20</span>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-bar" id="progressBar"></div></div>
+      <span class="score-live" id="scoreLive">0/0</span>
+    </div>
+    <div class="q-meta" id="qMeta"></div>
+    <div class="scenario hidden" id="qScenario"></div>
+    <h2 class="q-text" id="qText" tabindex="-1"></h2>
+    <p class="q-hint" id="qHint"></p>
+    <div class="options" id="qOptions" role="group" aria-labelledby="qText"></div>
+    <div class="feedback hidden" id="qFeedback" role="status" aria-live="polite"></div>
+    <div class="btn-row">
+      <button class="btn accent" id="submitBtn" type="button" disabled>Submit answer</button>
+      <button class="btn accent hidden" id="nextBtn" type="button">Next question</button>
+      <button class="link-btn push" id="quitBtn" type="button">End quiz</button>
+    </div>
+    <p class="kbd-hint">Keys: <kbd>1</kbd>–<kbd>6</kbd> choose, <kbd>Enter</kbd> submit / next</p>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="resultsScreen" class="hidden" aria-labelledby="resultsTitle">
+    <div class="card">
+      <h2 id="resultsTitle" class="sr-only">Results</h2>
+      <div class="score-hero">
+        <div class="ring" id="ring" role="img" aria-label="Score"></div>
+        <div>
+          <div class="score-big" id="scoreBig">0/0</div>
+          <div class="score-sub" id="scoreSub"></div>
+        </div>
+      </div>
+      <div class="breakdowns">
+        <div>
+          <h3>By topic</h3>
+          <div id="byBranch" class="bars"></div>
+        </div>
+        <div>
+          <h3>By level</h3>
+          <div id="byLevel" class="bars"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn accent" id="retakeBtn" type="button">New quiz</button>
+        <button class="btn hidden" id="retryMissedBtn" type="button">Retry the questions I missed</button>
+      </div>
+    </div>
+    <div class="card hidden" id="reviewCard">
+      <h2>Review missed questions</h2>
+      <div id="reviewBody"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/quiz.js"></script>
+</body>
+</html>
