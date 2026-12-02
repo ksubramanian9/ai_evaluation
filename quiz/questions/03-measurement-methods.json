@@ -1,0 +1,620 @@
+{
+  "branch": "03-measurement-methods",
+  "title": "Measurement methods",
+  "questions": [
+    {
+      "id": "benchmark-limitations-1",
+      "node": "benchmark-limitations",
+      "level": "L2",
+      "type": "single",
+      "question": "Which statement correctly distinguishes contamination from saturation of a benchmark?",
+      "options": [
+        "Contamination means top models score near the ceiling so that differences between them are uninformative; saturation means benchmark text appeared in the training data, and benchmark authors usually address the first of these by adding more questions",
+        "Contamination means benchmark items or answers leaked into training data and inflate scores; saturation means top models score so close to the ceiling that the benchmark can no longer separate them.",
+        "The two terms describe the same underlying problem and differ only in whether the leak of benchmark text into training data was deliberate or accidental.",
+        "Contamination refers to wrong answer keys in the test set, while saturation refers to a model scoring lower on paraphrased versions of the same items."
+      ],
+      "answer": [1],
+      "explanation": "Contamination is about leakage of test content into training and the resulting inflated scores, while saturation is about the benchmark losing discriminating power near its ceiling. The first distractor simply swaps the definitions."
+    },
+    {
+      "id": "benchmark-limitations-2",
+      "node": "benchmark-limitations",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A lab reports 92% on a public math benchmark whose test items have been online for years. A reviewer suspects the model has memorized items rather than learned to solve them. You may write new items or modify existing ones.",
+      "question": "Which check most directly tests the suspicion of memorization?",
+      "options": [
+        "Re-run the same benchmark with several random seeds and average the scores, so that run-to-run noise no longer distorts the 92% headline figure.",
+        "Put a bootstrap confidence interval around the 92% score and report it with the headline result so readers can see the sampling uncertainty.",
+        "Check whether the 92% exceeds the average score of human test-takers who attempted the same published items under timed conditions.",
+        "Compare accuracy on the original items with accuracy on newly written items of matched difficulty, or on paraphrased versions of them."
+      ],
+      "answer": [3],
+      "explanation": "Memorization shows up as a gap between performance on seen items and on fresh or paraphrased items of similar difficulty. Repeating the run or adding a confidence interval only measures sampling noise on the same, possibly leaked, items."
+    },
+    {
+      "id": "benchmark-limitations-3",
+      "node": "benchmark-limitations",
+      "level": "L3",
+      "type": "single",
+      "question": "A newly written benchmark that mimics an older one shows lower accuracy for some models than the older benchmark did. What does this kind of fresh-set result support, and what does it not establish?",
+      "options": [
+        "It proves the models that dropped were deliberately trained on the original test set, and that models showing no drop are completely free of contamination.",
+        "It shows the original benchmark is invalid for every model, so all of the scores ever reported on it should be discarded as meaningless.",
+        "It is consistent with overfitting to the original items for the models that dropped; it does not show the benchmark measures real-world ability.",
+        "It shows that models with no drop are validated for real-world use, because strong performance on fresh items proves construct validity."
+      ],
+      "answer": [2],
+      "explanation": "A drop relative to fresh matched items points to memorization or overfitting for those models, but it cannot show intent and says nothing about whether the benchmark's construct matches real-world performance. The distractors overreach in both directions."
+    },
+    {
+      "id": "confidence-intervals-for-evals-1",
+      "node": "confidence-intervals-for-evals",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "Two prompt variants were run on the same 200 questions: variant A scored 71% and variant B scored 75%. The team computed a separate 95% interval for each, saw that the intervals overlap, and concluded there is no difference.",
+      "question": "What is the best way to decide whether the difference is real?",
+      "options": [
+        "Use a paired bootstrap or paired test on per-question differences; the scores are correlated, so overlapping separate intervals do not mean no difference.",
+        "Treat the overlap of the two separate intervals as proof that the prompts are indistinguishable, and stop the analysis there since no further test is needed.",
+        "Raise the confidence level of both intervals to 99% so that only very large differences between the prompts can be called significant.",
+        "Pool the two prompts' results into one set of 400 items and compute a single interval for the combined accuracy of both prompts."
+      ],
+      "answer": [0],
+      "explanation": "Both prompts answer the same questions, so their per-question scores are correlated and a paired analysis of differences is more powerful than comparing two independent intervals. Overlap of separate intervals is a conservative and often misleading comparison for paired data."
+    },
+    {
+      "id": "confidence-intervals-for-evals-2",
+      "node": "confidence-intervals-for-evals",
+      "level": "L2",
+      "type": "single",
+      "question": "A model answers 29 of 30 items correctly. Which statement about intervals for this accuracy is most accurate?",
+      "options": [
+        "The Wald interval is exact for any sample size as long as the observed accuracy is not exactly 50%, so it can be used here without concern; Wilson and Bayesian alternatives add complexity without improving coverage in any case",
+        "A bootstrap over the 30 items is guaranteed to give correct coverage, so it is always preferable to Wilson intervals at this size.",
+        "The simple Wald (CLT) interval is narrow and can extend above 100%, understating uncertainty at this size; a Wilson or Beta-Bernoulli Bayesian interval is better suited.",
+        "No interval is meaningful with only 30 items, so the accuracy should be reported as a bare point estimate with no uncertainty attached."
+      ],
+      "answer": [2],
+      "explanation": "With few items and accuracy near the boundary, the normal approximation breaks down and badly understates uncertainty. Bootstrap intervals also under-cover at such small sizes, and a point estimate without uncertainty is worse than a wide, honest interval."
+    },
+    {
+      "id": "confidence-intervals-for-evals-3",
+      "node": "confidence-intervals-for-evals",
+      "level": "L2",
+      "type": "multi",
+      "question": "Which of the following make it easier to detect a true difference between two models on an eval? Select all that apply.",
+      "options": [
+        "A larger true difference between the models",
+        "More evaluation items",
+        "Higher correlation between the two models' per-item scores when analyzing paired differences",
+        "Raising the required confidence level to 99.9%",
+        "Reporting only the best-performing of many variants"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Power grows with effect size, item count, and variance reduction from pairing correlated scores. A stricter confidence level lowers power, and picking the best of many variants inflates false positives rather than improving detection."
+    },
+    {
+      "id": "confidence-intervals-for-evals-4",
+      "node": "confidence-intervals-for-evals",
+      "level": "L3",
+      "type": "single",
+      "question": "A team tries 20 prompt variants on one eval set, finds the best one beats the baseline at p < 0.05, and reports it as a significant improvement. What is the main problem?",
+      "options": [
+        "Nothing is wrong, because each comparison used the 0.05 level and the best one passed, so the number of variants tried does not matter.",
+        "Taking the best of many comparisons without correcting for multiplicity inflates the result; confirm it on fresh data or tighten the threshold.",
+        "The only problem is that 20 variants is too few; testing 100 or more variants would make the best result reliable enough to report as a real gain.",
+        "The test is invalid because variants may only be compared with each other and never with a baseline, whatever the number of variants."
+      ],
+      "answer": [1],
+      "explanation": "With many comparisons, some will look significant by chance, and reporting only the winner builds in an upward bias. Running more variants makes the selection effect worse, not better."
+    },
+    {
+      "id": "embedding-similarity-metrics-1",
+      "node": "embedding-similarity-metrics",
+      "level": "L1",
+      "type": "single",
+      "question": "How does BERTScore differ from n-gram overlap metrics such as BLEU?",
+      "options": [
+        "It asks a language model to rate each candidate on a numeric scale and then averages those ratings across the test set, so it needs no reference text and works without any ground truth at all",
+        "It counts exact n-gram matches like BLEU but uses much longer n-grams, which makes it stricter about the exact wording used.",
+        "It measures only the length ratio between candidate and reference after removing stop words from both texts.",
+        "It matches candidate and reference tokens by the similarity of contextual embeddings rather than exact n-grams, so it can give credit for paraphrases."
+      ],
+      "answer": [3],
+      "explanation": "BERTScore compares tokens through contextual embeddings, so synonyms and rephrasings can match. It is not an LLM-judge rating and it is not just a stricter exact-match variant."
+    },
+    {
+      "id": "embedding-similarity-metrics-2",
+      "node": "embedding-similarity-metrics",
+      "level": "L1",
+      "type": "single",
+      "question": "A sentence-embedding model gives two sentences a cosine similarity of 0.85. What can you conclude?",
+      "options": [
+        "Little on its own: raw cosine values are hard to interpret and need calibrating against human-labeled pairs before a threshold is chosen.",
+        "The two sentences share about 85% of their meaning, since cosine similarity is a direct percentage of semantic overlap between the two texts.",
+        "The two sentences share roughly 85% of their words, because cosine similarity between embeddings counts the proportion of matching tokens.",
+        "Any pair scoring above 0.8 is a paraphrase, regardless of which embedding model produced the score or how the sentences were embedded."
+      ],
+      "answer": [0],
+      "explanation": "Raw cosine values are hard to interpret on their own: they are not percentages of meaning or of word overlap, so any threshold must be calibrated against human labels."
+    },
+    {
+      "id": "embedding-similarity-metrics-3",
+      "node": "embedding-similarity-metrics",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team grades free-text answers by cosine similarity to a reference answer, passing anything above 0.8. In a spot check they find answers that negate a key claim or swap a number still pass.",
+      "question": "What is the most sensible response?",
+      "options": [
+        "Raise the threshold to 0.99 so that only near-identical embeddings pass, then manually review every answer scoring between 0.9 and 0.99.",
+        "Probe the metric with negation, entity-swap and number-swap pairs, calibrate the threshold against human labels, and add a meaning-aware check such as an LLM judge.",
+        "Switch to a larger embedding model, which will reliably separate contradictions from paraphrases, so the 0.8 threshold can stay and no further checks are needed.",
+        "Average cosine scores over many answers so that individual contradictions cancel out and the aggregate pass rate reflects true quality."
+      ],
+      "answer": [1],
+      "explanation": "Cosine similarity can still score high when most of the wording is reused, so contradictions can pass; the blind spots should be probed and covered with a complementary check. A higher threshold would also reject legitimate paraphrases, and a bigger model is not guaranteed to fix it."
+    },
+    {
+      "id": "eval-harness-design-1",
+      "node": "eval-harness-design",
+      "level": "L1",
+      "type": "multi",
+      "question": "Which of the following should be recorded so that an eval score can be reproduced later? Select all that apply.",
+      "options": [
+        "The exact prompt template, including any few-shot examples",
+        "The total dollar cost of the run",
+        "Sampling parameters such as temperature and maximum tokens",
+        "The dataset version, grader version and code revision (or a hash of the full configuration)",
+        "The wall-clock duration of the run"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "Scores shift with prompt format, sampling settings, and the versions of data, grader and code, so these must be logged. Cost and duration are useful operational facts but do not determine the score."
+    },
+    {
+      "id": "eval-harness-design-2",
+      "node": "eval-harness-design",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team's harness reports accuracy on a dataset called support-qa-v1. After an engineer edits the prompt template without changing the dataset ID, the score for the same model jumps by six points, and the team compares it with last month's number.",
+      "question": "What is the core problem with this comparison?",
+      "options": [
+        "There is no problem, because the questions are identical and only the model differs between runs, so the six points reflect a real model difference.",
+        "The only issue is that the scores should be averaged across the old and new templates to get one fair number for the model's performance.",
+        "The dataset ID no longer identifies the whole setup, so the gain cannot be credited to the model; pin the full configuration and rerun the baseline.",
+        "The new template is probably better, so the older score should simply be replaced by the new one in all reports and dashboards going forward."
+      ],
+      "answer": [2],
+      "explanation": "Prompt format, few-shot examples and similar conventions change scores, so an unchanged dataset ID does not make two runs comparable. Averaging or replacing scores hides the difference instead of controlling for it."
+    },
+    {
+      "id": "eval-harness-design-3",
+      "node": "eval-harness-design",
+      "level": "L2",
+      "type": "single",
+      "question": "Why should a harness store raw model outputs instead of only final scores?",
+      "options": [
+        "So graders can be fixed, replaced or added and the stored outputs re-graded without calling the model again.",
+        "So that the dataset no longer needs to be versioned, since the stored outputs fully describe the items that were tested.",
+        "Because storing outputs makes sampled model responses deterministic on the next run, which removes run-to-run variance.",
+        "Because graders can only be run once per output, and storing the outputs is the only way to keep their results afterward."
+      ],
+      "answer": [0],
+      "explanation": "Stored outputs decouple generation from grading, so grader bugs or new metrics do not require paying for or re-sampling the model. Storing outputs neither replaces dataset versioning nor makes sampling deterministic."
+    },
+    {
+      "id": "human-evaluation-1",
+      "node": "human-evaluation",
+      "level": "L1",
+      "type": "single",
+      "question": "What role do human ratings play in evaluating generated text?",
+      "options": [
+        "They make rubrics unnecessary, because trained raters can rely on their overall impression of each output.",
+        "They are the reference against which automatic metrics and LLM judges are validated and calibrated.",
+        "They are the cheapest and fastest option, which is why they are normally used for every evaluation run.",
+        "They are needed only at the very end of a project, not to validate any other measurement method."
+      ],
+      "answer": [1],
+      "explanation": "Human judgment is the ground truth that cheaper methods are checked against. It is costly, and rubrics are still needed so that raters apply consistent criteria."
+    },
+    {
+      "id": "human-evaluation-2",
+      "node": "human-evaluation",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team plans to compare two chatbots using three crowd raters who give each response one overall quality score from 1 to 10, with no scale descriptions. Responses from system A are always shown before system B's.",
+      "question": "Which redesign would most improve the validity of the study?",
+      "options": [
+        "Add ten more raters but keep the same unanchored single scale and fixed presentation order, and ask every rater to write a short explanation of each score.",
+        "Switch to a 100-point scale so that raters can express finer differences between the two systems' responses and use more of the range.",
+        "Average the raters' scores per response so that individual disagreement is smoothed out and no longer visible in the final report.",
+        "Define separate criteria with anchored scale descriptions, train and qualify raters, randomize presentation order, and pilot to refine the rubric."
+      ],
+      "answer": [3],
+      "explanation": "Validity comes from clear anchored criteria, trained raters and controlling order effects, tested in a pilot. More raters or a finer scale do not fix a vague rubric or a fixed presentation order that favors system A."
+    },
+    {
+      "id": "human-evaluation-3",
+      "node": "human-evaluation",
+      "level": "L2",
+      "type": "single",
+      "question": "When is paying for human evaluation most clearly worth the cost compared with an LLM judge?",
+      "options": [
+        "Always, because LLM judges cannot agree with human raters on any criterion, however carefully they are prompted and calibrated.",
+        "Never, because a capable LLM judge is equivalent to a human rater on every criterion and costs far less per item, so paying for humans adds nothing.",
+        "When you need ground-truth labels to validate a judge, or the criterion is subjective or high-stakes and no judge has been shown to match people.",
+        "Only when the eval set is very large, since human raters become cheaper per item than an LLM judge once the volume is high enough."
+      ],
+      "answer": [2],
+      "explanation": "Humans are most valuable as the calibration reference and for unvalidated or high-stakes criteria, after which a validated judge can scale. Claiming judges never or always match humans ignores the need to measure agreement."
+    },
+    {
+      "id": "inter-rater-agreement-1",
+      "node": "inter-rater-agreement",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "Two annotators label 1,000 model outputs as harmful or safe; about 95% of outputs are safe. They agree on 92% of items, but Cohen's kappa comes out near 0.15.",
+      "question": "How should this result be interpreted?",
+      "options": [
+        "Raw agreement is uninformative because most items are the easy majority class; the low kappa shows agreement on the rare harmful class is near chance.",
+        "The 92% agreement shows the labels are reliable enough to use as ground truth, so the low kappa value can be set aside as a misleading artifact of class imbalance.",
+        "The kappa calculation must be broken, since observed agreement this high is always accompanied by a high kappa under any class balance.",
+        "The annotators should be given even more safe items so that the measured agreement rises further above chance and kappa improves."
+      ],
+      "answer": [0],
+      "explanation": "With 95/5 labels two raters agree about 90% of the time by chance alone, so 92% is barely above chance, which kappa correctly reveals. Adding more easy items would raise percent agreement without improving the labels."
+    },
+    {
+      "id": "inter-rater-agreement-2",
+      "node": "inter-rater-agreement",
+      "level": "L2",
+      "type": "single",
+      "question": "Five raters score outputs on a 1-5 ordinal scale and some raters skipped some items. Which agreement coefficient fits best?",
+      "options": [
+        "Cohen's kappa with unweighted categories, which is designed for any number of raters and tolerates missing ratings.",
+        "Simple percent agreement, because it already treats near misses on an ordinal scale as partial agreement and corrects for chance.",
+        "Cohen's kappa computed separately for each pair of raters, discarding any pair that has a missing rating.",
+        "Krippendorff's alpha with an ordinal metric, which handles many raters, missing ratings and ordered scales."
+      ],
+      "answer": [3],
+      "explanation": "Krippendorff's alpha supports multiple coders, missing data and different measurement levels. Cohen's kappa is for two raters, and percent agreement ignores chance and the ordering of the scale."
+    },
+    {
+      "id": "inter-rater-agreement-3",
+      "node": "inter-rater-agreement",
+      "level": "L3",
+      "type": "single",
+      "question": "Why is raw percent agreement a weak way to validate an LLM judge against human labels?",
+      "options": [
+        "It is too strict, because any single disagreement is counted as a complete failure of the judge on that item and its whole category.",
+        "It ignores chance agreement and can be high even when the judge is systematically more lenient than humans; use chance-corrected agreement and a confusion matrix.",
+        "It cannot be computed when the judge and the humans use the same label set, because identical categories make the percentage undefined and uninformative.",
+        "It is fine on its own, because a judge above 90% agreement always gives aggregate scores within a point of the human scores."
+      ],
+      "answer": [1],
+      "explanation": "Percent agreement can look excellent while the judge is consistently more lenient or harsher than people, shifting aggregate scores. The claim that over 90% agreement guarantees near-identical scores is false."
+    },
+    {
+      "id": "judge-bias-and-calibration-1",
+      "node": "judge-bias-and-calibration",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "You test a pairwise judge by running 100 answer pairs twice, with the order of the two answers swapped. On 35 of the pairs the judge's preferred answer changes with the order.",
+      "question": "What is the most appropriate next step?",
+      "options": [
+        "Report only the 65 consistent pairs, since the flipped pairs are noise that can be dropped from the eval entirely, since those pairs mostly reflect ambiguous questions rather than any property of the judge",
+        "Always place the system under test first, which makes the bias constant across runs and therefore harmless to comparisons.",
+        "Treat the flip rate as measured position bias and aggregate over both orders, counting a win only when it holds in both, and report what this changes.",
+        "Do nothing, because order effects average out over many pairs and cannot change which system ranks higher."
+      ],
+      "answer": [2],
+      "explanation": "A 35% flip rate is a large position effect; balanced-position aggregation controls it directly. Dropping flipped pairs discards the hardest cases, and fixing an order leaves a systematic tilt in favor of one slot."
+    },
+    {
+      "id": "judge-bias-and-calibration-2",
+      "node": "judge-bias-and-calibration",
+      "level": "L3",
+      "type": "single",
+      "question": "How does regression-based length control for a pairwise judge work in principle?",
+      "options": [
+        "It fits a model of judge preference with terms for system identity and length difference, then predicts preference at zero length difference.",
+        "It truncates every answer to the same number of tokens before the judge sees it, so that the length of an answer can no longer matter in the comparison.",
+        "It subtracts a fixed penalty from the win rate of every answer for each additional token that the answer contains, regardless of quality.",
+        "It instructs the judge in its prompt to ignore length and trusts that the instruction removes the bias entirely from the results."
+      ],
+      "answer": [0],
+      "explanation": "Length control estimates what the preference would be if the answers had equal length by conditioning on the length difference in a fitted model. Truncation destroys content and flat penalties or instructions do not measure the actual length effect."
+    },
+    {
+      "id": "judge-bias-and-calibration-3",
+      "node": "judge-bias-and-calibration",
+      "level": "L2",
+      "type": "single",
+      "question": "A team uses the same model both as the system being evaluated and as its judge. Which risk is most characteristic of this setup?",
+      "options": [
+        "Position bias disappears when the judge and the generator are the same model, so no order control is needed in the setup.",
+        "The judge will refuse to grade outputs that look like its own, leaving gaps in the results for the team to fill by hand.",
+        "The only effect is higher cost, since the scores themselves are unaffected by which model acts as the judge.",
+        "Self-preference: judges tend to rate outputs from their own model or family higher, inflating the system's score."
+      ],
+      "answer": [3],
+      "explanation": "Evaluators favor their own generations, plausibly because such text looks more familiar, so a judge from a different family and human validation are safer. Using the same model does not remove other biases such as position bias."
+    },
+    {
+      "id": "llm-as-judge-1",
+      "node": "llm-as-judge",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team wants an LLM judge to automatically block deployments when its pass rate drops. The prompt was written once, the judge is from the same model family as the generator, the judge version is not pinned, and nobody has compared it with human labels.",
+      "question": "What must happen before this judge can gate releases?",
+      "options": [
+        "Nothing further: gating needs only consistent relative changes, so judge errors cannot affect a trend and the judge version can change freely.",
+        "Validate it on a human-labeled sample with chance-corrected agreement, consider a different-family judge, and pin its version.",
+        "Set the temperature to zero, since deterministic decoding makes the judge's verdicts correct as well as repeatable across runs.",
+        "Swap in a stronger reasoning model, since its verdicts are accurate enough that checking them against human labels adds nothing."
+      ],
+      "answer": [1],
+      "explanation": "An unvalidated judge may be biased or miscalibrated, and shared model family and unpinned versions can shift scores in ways that look like regressions or hide them. Determinism at temperature zero does not make verdicts correct."
+    },
+    {
+      "id": "llm-as-judge-2",
+      "node": "llm-as-judge",
+      "level": "L2",
+      "type": "single",
+      "question": "Which judge prompt design is most likely to give reliable, easily parsed grades?",
+      "options": [
+        "A request to give a final score first, followed by a free-form justification in whatever format the judge prefers to use, with no restriction on how the verdict is worded so that the judge can express nuance",
+        "A single instruction to rate overall quality from 1 to 100 with no rubric, so that the judge is not biased by criteria.",
+        "A detailed rubric with clear criteria, a short reasoning step before the final verdict, and a strictly constrained output format.",
+        "A rubric worded loosely, such as 'good' versus 'bad', so that the judge can apply its own judgment to each case."
+      ],
+      "answer": [2],
+      "explanation": "Clear criteria, reasoning before the verdict and a strict output format improve both quality and parsing. Giving a score before the reasoning removes the benefit of the reasoning step, and vague rubrics make the judgment unstable."
+    },
+    {
+      "id": "llm-as-judge-3",
+      "node": "llm-as-judge",
+      "level": "L3",
+      "type": "single",
+      "question": "What is a genuine trade-off of fine-grained 1-10 Likert judging compared with binary pass/fail judging?",
+      "options": [
+        "Finer scales promise more resolution, but judges use them inconsistently and agreement is harder to validate.",
+        "Fine-grained scales are always more reliable than binary judgments, because they carry more information about each item.",
+        "Binary judging cannot be used for regression gating, because a pass/fail result has no numeric output to threshold.",
+        "Fine-grained scales remove position and verbosity bias, because scores are not compared directly between answers."
+      ],
+      "answer": [0],
+      "explanation": "More scale points offer apparent precision but often less consistent scoring, and vendor guidance recommends pass/fail or pairwise comparison as more reliable; binary rubric checks are also easier to calibrate. Binary results are perfectly usable for gating, and Likert scores still suffer from judge biases."
+    },
+    {
+      "id": "pairwise-comparison-and-ranking-1",
+      "node": "pairwise-comparison-and-ranking",
+      "level": "L1",
+      "type": "single",
+      "question": "In Bradley-Terry or Elo style rating systems, what determines the predicted probability that A beats B?",
+      "options": [
+        "The ratio of the number of games that each of the two players has played so far in the comparison set.",
+        "The sum of the two ratings, so that stronger pairs always have more decisive outcomes than weaker pairs.",
+        "Only which of the two was listed first in the comparison, independent of either rating.",
+        "The difference between their ratings, mapped through a logistic function."
+      ],
+      "answer": [3],
+      "explanation": "Win probability is a logistic function of the rating difference, so equal ratings give 50% and larger gaps give more lopsided odds. Sums, game counts and listing order are not the model's basis."
+    },
+    {
+      "id": "pairwise-comparison-and-ranking-2",
+      "node": "pairwise-comparison-and-ranking",
+      "level": "L2",
+      "type": "single",
+      "question": "Why do online Elo ratings depend on the order of games while a Bradley-Terry fit does not?",
+      "options": [
+        "Bradley-Terry throws away all but the most recent games, which removes any effect of the game sequence on the final ratings.",
+        "Elo updates after every game so the sequence matters; Bradley-Terry fits all outcomes jointly, so shuffling games gives the same ratings.",
+        "Elo requires every game to end in a tie, while Bradley-Terry does not, and ties are what make the order of games matter.",
+        "Bradley-Terry fits a separate rating for each game order and then averages them, which is what makes the overall result order-independent."
+      ],
+      "answer": [1],
+      "explanation": "Elo is a sequential update rule whose result depends on the order of updates; Bradley-Terry maximizes a likelihood over the whole set of outcomes. It does not discard data or need ties either way."
+    },
+    {
+      "id": "pairwise-comparison-and-ranking-3",
+      "node": "pairwise-comparison-and-ranking",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A public leaderboard ranks chatbots from crowdsourced pairwise votes. One provider privately tested about twenty variants of its model and published only the highest-scoring one.",
+      "question": "How should you interpret the published rating of the winning variant?",
+      "options": [
+        "It is likely biased upward by best-of-many selection, so it may overstate how a typical release would score; check disclosure of private testing and the intervals.",
+        "It is unbiased, because every individual vote is independent of how many variants were privately tested before publication, so the published rating needs no adjustment.",
+        "It is biased downward, because testing many variants spreads the available votes thinly across the different candidates.",
+        "The rating method corrects for selection automatically, so the number of private variants is irrelevant to interpretation."
+      ],
+      "answer": [0],
+      "explanation": "Publishing only the best of many privately tested variants builds in an upward selection bias even if each vote is valid. Rating fits estimate strengths from the votes; they do not undo selective disclosure."
+    },
+    {
+      "id": "programmatic-checks-1",
+      "node": "programmatic-checks",
+      "level": "L1",
+      "type": "single",
+      "question": "What does functional-correctness grading of generated code measure?",
+      "options": [
+        "How closely the program's text overlaps with a reference solution, measured with n-gram matching on the source code.",
+        "How similar the program's embedding is to the embedding of a reference solution written by the benchmark authors.",
+        "Whether the generated program passes a set of tests when it is executed.",
+        "How concise and well styled the program is when compared with other submissions for the same problem."
+      ],
+      "answer": [2],
+      "explanation": "Functional correctness runs the code against tests, so differently written but correct programs pass while similar-looking wrong programs fail. Text overlap and embedding similarity cannot capture that."
+    },
+    {
+      "id": "programmatic-checks-2",
+      "node": "programmatic-checks",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "An invoice-extraction pipeline produces JSON that validates against its schema in 100% of test cases. A manual spot check shows that the invoice total is wrong in a noticeable share of outputs.",
+      "question": "What is the right conclusion and next step?",
+      "options": [
+        "The extraction is correct, so the wrong totals must come from a faulty spot check, since 100% schema-valid outputs show the values are right too.",
+        "Schema validity only guarantees structure and types; add value checks, such as the total equaling the sum of line items, and compare with gold labels.",
+        "Move from schema-constrained output to plain valid-JSON mode, which also checks the correctness of the values it contains for each field.",
+        "Tighten the schema with ranges and patterns on every field until every wrong value is impossible, so no value checks are required."
+      ],
+      "answer": [1],
+      "explanation": "A schema can confirm the shape of the output but cannot know whether the values are right, so value-level rules and gold comparisons are needed. JSON mode guarantees even less than a schema does."
+    },
+    {
+      "id": "programmatic-checks-3",
+      "node": "programmatic-checks",
+      "level": "L3",
+      "type": "single",
+      "question": "A report says Model B is far better than Model A, but A's figure is pass@1 while B's is pass@100 on the same code benchmark. What is the right critique?",
+      "options": [
+        "Pass@100 is the true accuracy of a model, and pass@1 underestimates it because of sampling noise in a single attempt, and the gap simply measures how much noise a single sampled attempt contains per problem",
+        "The gap must come from test leakage, since sampling more times cannot change a model's score on the same problems.",
+        "The scores answer different questions: pass@1 reflects one attempt while pass@100 credits any of 100 attempts, so compare only at the same number of samples.",
+        "The comparison is valid as long as both numbers come from the same benchmark, because the benchmark fixes the metric."
+      ],
+      "answer": [2],
+      "explanation": "Functional-correctness scores rise with the number of samples allowed, so the sample budget is part of the metric definition. Neither figure is the true accuracy, and the gap here is expected without any leakage."
+    },
+    {
+      "id": "public-benchmarks-1",
+      "node": "public-benchmarks",
+      "level": "L1",
+      "type": "single",
+      "question": "Why should a benchmark score be read together with its setup?",
+      "options": [
+        "Prompt format, number of few-shot examples and the grader can change the score, so results from different setups are not directly comparable.",
+        "Setup details only affect how long the evaluation takes to run, and they have no influence on the score that is reported.",
+        "Because the benchmark's name fully standardizes the setup, so the extra details are never needed to interpret a result, and hosted-model scores are therefore automatically comparable across every provider",
+        "Setup details matter only for open-weight models and never for hosted models, whose providers fix the setup centrally."
+      ],
+      "answer": [0],
+      "explanation": "The same model can score differently under different prompt templates, shot counts or graders, so a number is meaningful only with its configuration. The benchmark name alone does not fix those choices."
+    },
+    {
+      "id": "public-benchmarks-2",
+      "node": "public-benchmarks",
+      "level": "L1",
+      "type": "single",
+      "question": "A benchmark's answer key is found to contain errors in a few percent of its questions. What does this imply for reading leaderboard results?",
+      "options": [
+        "Nothing, because wrong keys affect all models equally and can never change how the models are ranked against each other on the leaderboard.",
+        "It matters only for models scoring below 50%, because errors in the key cannot affect the scores of stronger models near the top.",
+        "Scores have a ceiling below 100%, and small gaps between top models may reflect noise or key errors rather than real ability differences.",
+        "It makes the benchmark harder in a useful way, since models must learn to resist the wrong answers in the key to score well."
+      ],
+      "answer": [2],
+      "explanation": "Label errors mean even a perfect model cannot reach 100%, and near the top small gaps can be dominated by key errors and prompt sensitivity. Errors do not cancel neatly for every model."
+    },
+    {
+      "id": "public-benchmarks-3",
+      "node": "public-benchmarks",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A product team must choose between two models for a contract-summarization tool. Model A leads Model B by one point on a popular general benchmark, and both are otherwise acceptable.",
+      "question": "How should the team decide?",
+      "options": [
+        "Choose Model A, because any lead on a popular benchmark is reliable evidence of better performance on every downstream task, including this one.",
+        "Build a small eval from the team's own documents, score both models with intervals, and decide on that; a 1-point public gap may be noise.",
+        "Choose whichever model scored higher on the most benchmarks, averaging across benchmarks so that the noise cancels out completely.",
+        "Choose the cheaper model, because the gap is too small to matter and task-specific evidence is unlikely to add much beyond that."
+      ],
+      "answer": [1],
+      "explanation": "A public benchmark measures a general construct under a specific setup, and a one-point gap is easily within noise and prompt sensitivity. A task-specific eval measures what the product actually needs."
+    },
+    {
+      "id": "reference-based-metrics-1",
+      "node": "reference-based-metrics",
+      "level": "L1",
+      "type": "single",
+      "question": "What does BLEU measure?",
+      "options": [
+        "Recall of reference n-grams in the candidate, with no penalty at all for candidates that are much longer than the reference.",
+        "Semantic equivalence between candidate and reference, as judged by comparing their contextual embeddings token by token.",
+        "The fraction of candidate sentences that a panel of human raters has marked as fluent and grammatical.",
+        "Clipped n-gram precision of a candidate against one or more references, with a brevity penalty."
+      ],
+      "answer": [3],
+      "explanation": "BLEU is built on modified (clipped) n-gram precision plus a brevity penalty; recall of reference content is the emphasis of ROUGE. It does not use embeddings or human fluency ratings."
+    },
+    {
+      "id": "reference-based-metrics-2",
+      "node": "reference-based-metrics",
+      "level": "L1",
+      "type": "single",
+      "question": "Why should a published BLEU score include its configuration signature and number of references?",
+      "options": [
+        "Tokenization, normalization and reference count change the score, so numbers from different configurations cannot be compared.",
+        "The signature identifies who computed the score, which allows the reported result to be audited by other research groups later.",
+        "BLEU scores are valid only if the signature matches one officially recognized standard; otherwise the metric cannot be computed at all.",
+        "More references always lower the score, so the count must be reported so that readers can adjust the number back upward."
+      ],
+      "answer": [0],
+      "explanation": "Scores shift with tokenization, normalization and the reference set, and more references generally raise BLEU rather than lower it. A signature makes the configuration explicit so comparisons are fair."
+    },
+    {
+      "id": "reference-based-metrics-3",
+      "node": "reference-based-metrics",
+      "level": "L2",
+      "type": "single",
+      "question": "A summarizer's output has a high ROUGE score but human reviewers find it misleading, while a paraphrasing summarizer with lower ROUGE is rated better. What is the best interpretation?",
+      "options": [
+        "The human reviewers must be wrong, because ROUGE is an established metric known to correlate with quality for each individual summary.",
+        "The paraphrasing system must have lower recall of key content, which is what a lower ROUGE score generally reveals about a summary.",
+        "Overlap metrics reward lexical match, not meaning, so they can invert quality rankings; keep them for tracking changes to one fixed system.",
+        "ROUGE is a faulty metric in nearly all settings and gives little useful signal even for tracking changes to a single fixed system."
+      ],
+      "answer": [2],
+      "explanation": "A summary that copies much of the reference wording can score high even when a detail is wrong, and valid paraphrases are penalized. Overlap metrics remain useful for fixed-configuration regression tracking of one system, so rejecting them everywhere is too strong."
+    },
+    {
+      "id": "sandboxing-untrusted-code-1",
+      "node": "sandboxing-untrusted-code",
+      "level": "L1",
+      "type": "single",
+      "question": "Why should model-generated code be executed in a sandbox when it is graded?",
+      "options": [
+        "Python code generated by a model cannot run correctly outside a container, because it relies on container-specific libraries and paths.",
+        "Generated programs may be incorrect or harmful: they could modify or delete files, exfiltrate data, or exhaust host resources.",
+        "Sandboxing is required mainly so that the model's output becomes deterministic from one run to the next, with identical results each time.",
+        "Tests cannot be attached to generated programs unless the programs are being run inside a container with a dedicated test runner."
+      ],
+      "answer": [1],
+      "explanation": "The risk is that unreviewed code can damage or leak from the host, which isolation and resource limits contain. Sandboxing does not make outputs deterministic and is not needed for tests to run."
+    },
+    {
+      "id": "sandboxing-untrusted-code-2",
+      "node": "sandboxing-untrusted-code",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team grades generated programs in one long-lived Docker container with default settings. One program started endless processes and brought down the runner, and later tasks scored higher after earlier runs left files behind.",
+      "question": "Which change best fixes the setup?",
+      "options": [
+        "Run the code as a non-root user, which is enough to contain an adversarial program, and reuse the shared container for later tasks without cleanup.",
+        "Keep the shared container but extend the timeout so that heavy programs can finish before they are forcibly stopped by the runner.",
+        "Scan generated code for suspicious keywords and system calls before running it, and keep the rest of the setup unchanged.",
+        "Run each trial in a fresh container with networking disabled, CPU, memory, process and time limits set, a read-only root filesystem, and automatic cleanup."
+      ],
+      "answer": [3],
+      "explanation": "Per-trial isolation with strict limits and cleanup prevents both host damage and state leaking between trials. A non-root user does not contain an adversarial program, and keyword filters are easily bypassed."
+    },
+    {
+      "id": "sandboxing-untrusted-code-3",
+      "node": "sandboxing-untrusted-code",
+      "level": "L2",
+      "type": "single",
+      "question": "Which statement about isolation layers for running untrusted code is accurate?",
+      "options": [
+        "Containers share the host kernel, so a kernel flaw can break isolation; gVisor and microVMs raise the barrier but do not replace egress and resource limits.",
+        "Containers give the same isolation strength as virtual machines, because both rely on namespaces and control groups to separate workloads from the host.",
+        "With gVisor in use, network egress and resource limits no longer need to be configured, since the sandbox intercepts every system call from the program.",
+        "A microVM removes the need to filter network egress, because a guest virtual machine cannot reach the network by default, so no egress policy is ever required."
+      ],
+      "answer": [0],
+      "explanation": "Containers rely on the shared host kernel, whereas gVisor and microVMs add stronger boundaries but do not replace network filtering and resource limits. The distractors assume stronger isolation removes those controls."
+    }
+  ]
+}

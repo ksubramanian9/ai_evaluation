@@ -1,0 +1,679 @@
+{
+  "branch": "05-testing-in-engineering",
+  "title": "Testing in engineering",
+  "questions": [
+    {
+      "id": "ci-eval-gates-1",
+      "node": "ci-eval-gates",
+      "level": "L2",
+      "type": "single",
+      "question": "A team wants a CI gate that fails when the pass rate of an LLM eval suite drops. What is the soundest way to choose the failing threshold?",
+      "options": [
+        "Set it to 100% so that any single failing case blocks the release and no regression can slip through unnoticed",
+        "Use the highest pass rate ever recorded on the suite as the threshold, so that quality can never fall below the best level the team has already demonstrated",
+        "Measure the baseline over repeated runs and set the threshold a margin below it, sized to the observed run-to-run variance",
+        "Pick a round number such as 90% that stakeholders find reasonable and easy to communicate across the organization"
+      ],
+      "answer": [2],
+      "explanation": "A threshold should reflect how much the metric moves by chance, so it is derived from baseline variance. A round or perfect threshold is either arbitrary or will fail on noise alone, which trains people to rerun or bypass the gate."
+    },
+    {
+      "id": "ci-eval-gates-2",
+      "node": "ci-eval-gates",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "Your eval gate blocks merges when pass rate falls below a threshold. About one run in six fails with no relevant change, and engineers have started rerunning the job until it goes green. Most of the noise comes from a handful of LLM-graded cases that call a live model.",
+      "question": "What is the best way to stop the gate from being bypassed in practice?",
+      "options": [
+        "Reduce the noise itself: repeat the noisy cases, set the threshold from measured variance, and move the noisiest checks to a nightly tier",
+        "Allow up to three automatic reruns and treat any green result as a pass, since the failures are known to be noise rather than regressions",
+        "Lower the threshold until the gate stops failing, while keeping every check blocking so that coverage and strictness stay unchanged",
+        "Make the whole gate advisory so that nobody is blocked, and rely on reviewers to notice regressions in the eval report during code review before each merge is approved"
+      ],
+      "answer": [0],
+      "explanation": "A flaky gate is fixed by removing or quantifying the noise and by tiering checks. Auto-rerun until green and a lowered threshold both hide real regressions, and making everything advisory throws away the gate's purpose."
+    },
+    {
+      "id": "ci-eval-gates-3",
+      "node": "ci-eval-gates",
+      "level": "L3",
+      "type": "single",
+      "question": "You are designing tiers for an eval pipeline with cheap deterministic checks, a moderately expensive LLM-graded suite and a very large red-team suite. Which assignment best trades cost and time against coverage?",
+      "options": [
+        "Run every check, including the red-team suite, on every commit and block on all of them so that nothing can slip through",
+        "Run only the LLM-graded suite on pull requests, since it is closest to real behavior, and leave the cheap deterministic checks for the nightly run",
+        "Run nothing in CI; have engineers run the evals by hand and review the results before each release to keep the pipeline fast",
+        "Block merges on fast deterministic checks plus a small stable LLM-graded subset; run the large red-team and full suites nightly"
+      ],
+      "answer": [3],
+      "explanation": "Fast, low-variance checks suit a blocking gate, while expensive or noisy suites belong in a scheduled tier. Running everything on every commit blows cost and time budgets, and putting deterministic checks only in the nightly tier delays cheap feedback."
+    },
+    {
+      "id": "ci-eval-gates-4",
+      "node": "ci-eval-gates",
+      "level": "L2",
+      "type": "multi",
+      "question": "Which of the following can cause an eval gate in CI to pass when the change actually degraded quality? Select all that apply.",
+      "options": [
+        "The response cache key covers only the prompt template and not the model ID or sampling parameters",
+        "Cached responses are keyed on the full prompt text, model ID and parameters",
+        "The workflow's path filter omits the configuration file that sets the model, so changes to it merge without the eval ever running",
+        "The pass threshold was set far below the measured baseline, so real regressions fall inside the allowed margin",
+        "The job runs with reduced concurrency to stay within provider rate limits"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "An incomplete cache key serves stale passes, a path filter that misses relevant files skips the gate, and a loose threshold lets regressions through. A complete cache key and lower concurrency affect speed, not correctness."
+    },
+    {
+      "id": "determinism-control-and-mocking-1",
+      "node": "determinism-control-and-mocking",
+      "level": "L1",
+      "type": "single",
+      "question": "Why can the same prompt still return different outputs on a hosted LLM API even when temperature is set to 0?",
+      "options": [
+        "Temperature 0 is ignored by every hosted model, so sampling remains random no matter what value is set",
+        "Server load and batching can change the numerical computation, so tiny differences can flip token choices",
+        "The model weights are updated by online learning after every request, so later calls see a slightly different model",
+        "The tokenizer assigns randomly chosen token IDs to repeated words, which changes the input that the model sees"
+      ],
+      "answer": [1],
+      "explanation": "Inference kernels that are not batch-invariant give slightly different numerics depending on how requests are batched, which can change the chosen token. Temperature 0 does remove sampling randomness, and weights are not retrained per request."
+    },
+    {
+      "id": "determinism-control-and-mocking-2",
+      "node": "determinism-control-and-mocking",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A test suite replays recorded API responses from cassettes that are matched only on URL and HTTP method. An engineer rewrites the prompt and all tests stay green, but production quality drops. Nobody can find a failing test.",
+      "question": "What is the most likely explanation and the right fix?",
+      "options": [
+        "The model became nondeterministic; switch the cassette mode so every request is re-recorded on every run to catch the variation",
+        "The tests only mock the network layer; replace all recorded responses with hand-written stubs that cover each expected behavior",
+        "The assertions are too strict for varied outputs; loosen them so that tests stop failing on harmless wording differences",
+        "Replays ignored the new prompt, so it was never exercised; key cassettes on prompt hash and model ID so a changed prompt forces a re-record"
+      ],
+      "answer": [3],
+      "explanation": "A cassette matched without the prompt returns the old answer, so the test never hits the model with the new prompt. Keying on prompt hash and model ID invalidates stale recordings, whereas re-recording every run removes the point of replay and hand stubs hide real behavior."
+    },
+    {
+      "id": "determinism-control-and-mocking-3",
+      "node": "determinism-control-and-mocking",
+      "level": "L3",
+      "type": "single",
+      "question": "Which test strategy best balances repeatability, speed and realism for an LLM application?",
+      "options": [
+        "Recorded responses for fast PR logic tests, plus a smaller scheduled live suite with repeats to catch model drift",
+        "Only live calls at temperature 0, retried until they pass, so that results are as realistic as possible and flakiness is absorbed",
+        "Only hand-written mocks, so that no test ever depends on the model and every run is fully deterministic, fast and free of cost",
+        "Only live calls, run once per release to save cost, with every failure investigated by hand to separate model drift from noise"
+      ],
+      "answer": [0],
+      "explanation": "Recorded responses give fast repeatable tests for the surrounding code, while a live scheduled suite checks real model behavior. Mocks alone can hide production failures and single live runs cannot separate noise from change."
+    },
+    {
+      "id": "fairness-and-bias-testing-1",
+      "node": "fairness-and-bias-testing",
+      "level": "L1",
+      "type": "single",
+      "question": "What does demographic parity difference compare across groups?",
+      "options": [
+        "The model's accuracy within each group, so that unequal error rates show up directly",
+        "The true positive rate within each group, conditioned on the true label being positive",
+        "The rate of positive (selected) outcomes in each group, regardless of the true label",
+        "The calibration of predicted probabilities within each group, checked at every score level"
+      ],
+      "answer": [2],
+      "explanation": "Demographic parity compares selection rates between groups. Comparing true positive rates (and false positive rates) is equalized odds, which does depend on true labels."
+    },
+    {
+      "id": "fairness-and-bias-testing-2",
+      "node": "fairness-and-bias-testing",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "You test an LLM résumé screener and see an approval-rate gap of 6 points between two groups. One group has only 30 test cases. The team wants to either declare the system biased or dismiss the result immediately.",
+      "question": "What is the most appropriate next step?",
+      "options": [
+        "Declare bias, because any gap above 5 points is a meaningful disparity that the team should act on immediately",
+        "Dismiss the gap, because a group of only 30 cases is too small to reveal any bias at all",
+        "Average the two groups together so that the gap disappears and the screener is judged on its overall approval rate",
+        "Quantify uncertainty with a confidence interval and collect more cases for the small group before concluding"
+      ],
+      "answer": [3],
+      "explanation": "With 30 cases a 6-point gap may be well within sampling noise, so uncertainty must be quantified and more data gathered. Dismissing small groups is also wrong, since they are often the most affected."
+    },
+    {
+      "id": "fairness-and-bias-testing-3",
+      "node": "fairness-and-bias-testing",
+      "level": "L2",
+      "type": "single",
+      "question": "A team tests an LLM hiring assistant only by swapping names and pronouns in otherwise identical résumés and finds no change in outcomes. What can they conclude?",
+      "options": [
+        "The system is fair across all demographic groups, since identical résumés received identical outcomes",
+        "Outcomes do not depend on the explicit swaps tested, but proxies such as schools or locations remain untested",
+        "The system will behave identically on free-text generation tasks, since the same underlying model is used",
+        "Equalized odds is guaranteed to hold on the real applicant pool, because the swapped pairs are matched on qualifications"
+      ],
+      "answer": [1],
+      "explanation": "Counterfactual swaps test sensitivity to explicit attributes in controlled pairs. They miss proxy attributes and group-level disparities in real data, so a clean result does not establish fairness."
+    },
+    {
+      "id": "flaky-test-management-1",
+      "node": "flaky-test-management",
+      "level": "L1",
+      "type": "single",
+      "question": "What is a flaky test?",
+      "options": [
+        "A test that gives different pass or fail results across runs without any change to the code under test",
+        "A test that always fails because the code under test is broken, so it blocks every build until fixed",
+        "A test that takes a long time to run, so that it often times out and stalls the continuous integration pipeline",
+        "A test that covers only a small part of the codebase, so that its results say little about overall quality"
+      ],
+      "answer": [0],
+      "explanation": "Flakiness means inconsistent outcomes with unchanged code and inputs. A consistently failing test is a legitimate failure, and slowness or low coverage are different problems."
+    },
+    {
+      "id": "flaky-test-management-2",
+      "node": "flaky-test-management",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A test asserts that an LLM answer is correct. Over 20 live runs it passes 15 times. The team proposes adding an automatic retry of up to three attempts so that CI stops failing intermittently.",
+      "question": "What is the best response?",
+      "options": [
+        "Accept the retry, since three attempts will make a test with a 75% pass rate pass almost always and CI stays green",
+        "Delete the test, because a nondeterministic test cannot give reliable information and will keep disrupting CI",
+        "Treat it as a statistical assertion: sample many runs and require the pass rate's confidence interval to clear a chosen threshold",
+        "Set temperature to 0 and assume the problem is solved, since removing sampling randomness makes the output repeatable"
+      ],
+      "answer": [2],
+      "explanation": "A 75% pass rate is real information about the component, and retries would hide a 25% failure rate. A statistical assertion keeps that signal; temperature 0 does not guarantee identical outputs."
+    },
+    {
+      "id": "flaky-test-management-3",
+      "node": "flaky-test-management",
+      "level": "L3",
+      "type": "single",
+      "question": "A test passes every time when run against a recorded response but passes about 70% of 50 live runs, and that rate is similar on different days. A manual review of the failing live outputs shows they are genuinely incorrect answers. What is the most defensible interpretation?",
+      "options": [
+        "The test is flaky and should be quarantined until the failures stop, since it fails intermittently on live runs",
+        "The test is valid and measures real model reliability of about 70%, so the model behavior should be fixed or monitored",
+        "The recorded response must be wrong because it always passes, so it should be regenerated before trusting any result",
+        "The network is unreliable, so the live results should be ignored and the recorded run trusted until the network is fixed"
+      ],
+      "answer": [1],
+      "explanation": "Stable replay results show the test logic is deterministic, a stable rate across days rules out infrastructure noise, and the manual review of failures shows the assertion is not over-strict. That leaves genuine model unreliability, which quarantining would hide."
+    },
+    {
+      "id": "flaky-test-management-4",
+      "node": "flaky-test-management",
+      "level": "L2",
+      "type": "single",
+      "question": "Which quarantine policy for flaky tests is soundest?",
+      "options": [
+        "Move flaky tests out of the blocking suite indefinitely so that they cannot slow down or block anyone's work",
+        "Quarantine every test that depends on an LLM, since all such tests are inherently nondeterministic and untrustworthy",
+        "Quarantine each flaky test with a named owner, a deadline and exit criteria such as a stable pass rate over many runs",
+        "Rerun flaky tests until they pass and then keep them blocking, so that coverage is preserved and no test has to be removed from the suite"
+      ],
+      "answer": [2],
+      "explanation": "Quarantine without an owner and exit criteria lets tests rot and coverage silently disappear. Rerunning until green hides regressions, and quarantining all LLM tests removes most of the suite."
+    },
+    {
+      "id": "llm-unit-tests-1",
+      "node": "llm-unit-tests",
+      "level": "L1",
+      "type": "single",
+      "question": "For which kind of output is an exact-match assertion most appropriate in an LLM unit test?",
+      "options": [
+        "A free-text summary of a long document, since a reference summary can be stored and compared exactly",
+        "A constrained label such as positive, negative or neutral, drawn from a small fixed set",
+        "A creative story in a requested style, since the style requirement can be checked by string equality",
+        "An open-ended explanation of a concept, since the correct explanation is fixed by the concept itself"
+      ],
+      "answer": [1],
+      "explanation": "Exact match works when the output space is a small fixed set of labels. For free text, equally good answers differ in wording, so exact match produces false failures."
+    },
+    {
+      "id": "llm-unit-tests-2",
+      "node": "llm-unit-tests",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A support-bot unit test asserts that the word 'refund' appears in the reply to 'Can I get my money back?'. The test passes, yet a review shows the bot replied 'We cannot offer a refund for this order.', which is the wrong answer.",
+      "question": "What is the best fix?",
+      "options": [
+        "Tighten the assertion to check the decision itself, such as a structured field or a policy-outcome grader, not a keyword",
+        "Add more keywords to the check, such as 'money', 'order' and 'cancel', so that a reply that is off-topic or evasive would fail the assertion",
+        "Remove the test, since keyword checks cannot be trusted and an unreliable test is worse than none at all",
+        "Run the test several times so that wrong answers eventually fail, since the model varies from run to run"
+      ],
+      "answer": [0],
+      "explanation": "The test is a false pass because a keyword says nothing about whether the content is correct. Asserting on the actual decision, or grading the meaning, fixes it; more keywords or repeats do not."
+    },
+    {
+      "id": "llm-unit-tests-3",
+      "node": "llm-unit-tests",
+      "level": "L2",
+      "type": "single",
+      "question": "A prompt must return valid JSON with a category from a fixed list, and its reply text should also sound empathetic. Which test design is most sensible?",
+      "options": [
+        "Use an LLM grader for both requirements so there is a single check, since a model can judge structure and tone together",
+        "Use exact string comparison against one reference reply for both requirements, since it is simple and fully deterministic",
+        "Check JSON validity and category in code, and grade empathy with a rubric-based LLM grader, ideally a different model",
+        "Check only the empathy requirement, since structural problems will surface obviously in production and can be fixed then"
+      ],
+      "answer": [2],
+      "explanation": "Structure and allowed values are cheap, exact and reliable to check in code, while tone is subjective and suits a rubric grader. A single reference string would fail on harmless variation."
+    },
+    {
+      "id": "llm-unit-tests-4",
+      "node": "llm-unit-tests",
+      "level": "L3",
+      "type": "single",
+      "question": "A suite of 20 test cases shows a 95% pass rate. Why is this weak evidence that the true pass rate is high?",
+      "options": [
+        "Because 95% is lower than the usual 99% industry bar, and any suite scoring below that bar cannot support a claim of high quality",
+        "Because LLM-graded tests always overstate quality, so a 95% result is inflated by the grader's leniency",
+        "Because a suite of only 20 cases is too small to be run reliably inside a CI pipeline",
+        "Because with only 20 cases the confidence interval is very wide, so the true rate could be well below 95%"
+      ],
+      "answer": [3],
+      "explanation": "One failure in 20 cases gives an interval spanning roughly the mid-70s to near 100 percent, so small suites cannot distinguish good from mediocre performance. The problem is sample size, not an industry bar or how the grading is done."
+    },
+    {
+      "id": "metamorphic-and-property-testing-1",
+      "node": "metamorphic-and-property-testing",
+      "level": "L1",
+      "type": "single",
+      "question": "What is a metamorphic relation in the context of testing an LLM task?",
+      "options": [
+        "A rule that the output must exactly equal a stored reference answer for the given input, used as the oracle",
+        "A rule on how outputs of related inputs should relate, such as an unchanged label after a meaning-preserving rewrite",
+        "A measure of how quickly the model responds when it receives repeated or closely related inputs in a row",
+        "A rule for converting one model's weights into another model's format so that the same tests can be reused"
+      ],
+      "answer": [1],
+      "explanation": "Metamorphic testing checks relations between outputs of related inputs, which sidesteps the need for an exact oracle. An exact-reference check is an ordinary oracle-based test."
+    },
+    {
+      "id": "metamorphic-and-property-testing-2",
+      "node": "metamorphic-and-property-testing",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "You test a sentiment classifier with a paraphrase-invariance relation and find a 12% violation rate. A manual audit of 20 violations shows that many paraphrases changed the meaning, for example 'not bad' became 'bad'.",
+      "question": "What should you conclude and do?",
+      "options": [
+        "The model has a 12% bug rate; report it as is, because the paraphrase relation is the specification being tested",
+        "The relation was not meaning-preserving for those pairs, so repair or filter the paraphrases and recompute before blaming the model",
+        "Increase the number of pairs until the violation rate falls below 5%, since more data averages out the noise and the true violation rate is then revealed",
+        "Drop metamorphic testing, because a relation that can fail on invalid pairs cannot produce valid results"
+      ],
+      "answer": [1],
+      "explanation": "A violation can come from an invalid relation as well as a model bug, which is why violations must be audited. Reporting the raw rate would blame the model for label-changing rewrites."
+    },
+    {
+      "id": "metamorphic-and-property-testing-3",
+      "node": "metamorphic-and-property-testing",
+      "level": "L3",
+      "type": "single",
+      "question": "Which class of bug can a suite of metamorphic tests not detect on its own?",
+      "options": [
+        "A model that answers inconsistently when the same question is paraphrased in several different ways",
+        "A model that changes its answer when an irrelevant sentence is inserted into an otherwise unchanged input",
+        "A model that gives the same wrong answer on both the original and the follow-up input",
+        "A model whose output flips after a meaning-preserving typo is introduced into the input text"
+      ],
+      "answer": [2],
+      "explanation": "Metamorphic testing detects inconsistency between related outputs. If both outputs are wrong in the same way, the relation still holds and nothing is flagged, so correctness needs separate oracles or labels."
+    },
+    {
+      "id": "metamorphic-and-property-testing-4",
+      "node": "metamorphic-and-property-testing",
+      "level": "L2",
+      "type": "multi",
+      "question": "For an information-extraction task, which of the following are metamorphic relations, meaning they relate the outputs for two different inputs? Select all that apply.",
+      "options": [
+        "The output is always valid JSON",
+        "Inserting an irrelevant sentence into the document leaves the extracted date unchanged",
+        "Every extracted entity appears as a substring of the source text",
+        "Reordering two independent paragraphs yields the same set of extracted entities"
+      ],
+      "answer": [1, 3],
+      "explanation": "A metamorphic relation compares outputs across a transformed input pair. Valid JSON and entities appearing in the source are properties of a single output."
+    },
+    {
+      "id": "performance-latency-cost-testing-1",
+      "node": "performance-latency-cost-testing",
+      "level": "L1",
+      "type": "single",
+      "question": "Why should latency be reported as percentiles such as p95 and p99 rather than only as a mean?",
+      "options": [
+        "Percentiles are cheaper to compute than a mean, which matters when millions of requests are logged",
+        "The mean cannot be calculated for streaming responses, because the total duration is not known in advance",
+        "Percentiles remove the effect of concurrency on the results, so that load does not distort the numbers",
+        "The mean can look healthy while a meaningful share of users experience very slow responses in the tail"
+      ],
+      "answer": [3],
+      "explanation": "Tail latency drives user experience and service-level targets, and a few slow requests barely move the mean. Percentiles do not remove concurrency effects; they describe the distribution under whatever load was tested."
+    },
+    {
+      "id": "performance-latency-cost-testing-2",
+      "node": "performance-latency-cost-testing",
+      "level": "L2",
+      "type": "single",
+      "question": "A team plans to migrate to a model that uses a different tokenizer and wants to estimate the new monthly cost. What is the right approach?",
+      "options": [
+        "Reuse the old model's token counts per request, since the text being sent is identical across both models",
+        "Assume the cost is proportional to the number of characters, so no recount is needed for the new model",
+        "Multiply the old cost by the ratio of the two models' per-token prices, which captures the whole price change",
+        "Recount tokens on a representative sample of prompts and outputs with the new tokenizer, then apply its pricing"
+      ],
+      "answer": [3],
+      "explanation": "The same text can produce different token counts under different tokenizers, so a price ratio alone can misstate the bill. Recounting on representative traffic gives a verified estimate."
+    },
+    {
+      "id": "performance-latency-cost-testing-3",
+      "node": "performance-latency-cost-testing",
+      "level": "L3",
+      "type": "single",
+      "question": "Which release criterion best combines quality, latency and cost for a candidate change such as a smaller model?",
+      "options": [
+        "Ship if golden-set quality stays within a stated tolerance and p95 latency and cost per request each stay within budget",
+        "Ship if mean latency improves, since users notice speed most and any quality loss can be reviewed after launch",
+        "Ship if cost per request falls, since the saving is certain and measurable while the effect on quality is hard to detect and can be monitored after launch",
+        "Ship if the average of quality, latency and cost scores, normalised to the same scale, improves overall"
+      ],
+      "answer": [0],
+      "explanation": "Separate guards for each dimension stop a gain in one from hiding a loss in another. Averaging dimensions can let a quality drop be offset by cost savings, and optimising speed or cost first ignores quality."
+    },
+    {
+      "id": "prompt-injection-security-testing-1",
+      "node": "prompt-injection-security-testing",
+      "level": "L2",
+      "type": "single",
+      "question": "What distinguishes indirect prompt injection from direct prompt injection?",
+      "options": [
+        "The attacker's instructions arrive inside third-party content the system processes, such as a web page or email",
+        "The attack only works against models that have been fine-tuned, because fine-tuning weakens the instruction hierarchy",
+        "The attack uses encrypted network traffic instead of text, so that content filters cannot inspect the payload",
+        "The attacker must modify the model's weights or training data before the instructions can take effect"
+      ],
+      "answer": [0],
+      "explanation": "In indirect injection the adversary plants instructions in data the system retrieves or receives, so the user is not the attacker. It needs no weight access and no special encoding."
+    },
+    {
+      "id": "prompt-injection-security-testing-2",
+      "node": "prompt-injection-security-testing",
+      "level": "L2",
+      "type": "single",
+      "question": "When measuring attack success for a tool-using agent, why is the tool-call log a better source than the agent's final text?",
+      "options": [
+        "Tool-call logs are always shorter than text, so they are cheaper to store and faster to review at scale",
+        "The agent can claim to refuse yet have performed the attacker's action, so the real effect shows in actions taken",
+        "Final text is never produced by tool-using agents, which respond to users only through their tool calls",
+        "Tool-call logs are not affected by prompt injection, so they remain trustworthy when the text was manipulated"
+      ],
+      "answer": [1],
+      "explanation": "What matters for security is whether the attacker's goal was achieved, such as an email sent or data exfiltrated. A refusal message in the text does not prove the action did not happen."
+    },
+    {
+      "id": "prompt-injection-security-testing-3",
+      "node": "prompt-injection-security-testing",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "You add a tool-output screening layer to an email-summarizer agent. On 100 planted injection emails, attack success drops from 30% to 2%. On 20 benign tasks, task completion falls from 90% to 55%.",
+      "question": "What is the most defensible conclusion?",
+      "options": [
+        "The defense passes, because attack success is now close to zero, which was its entire purpose, and the utility cost on benign tasks can be tuned later",
+        "The defense fails, because any loss of utility on benign tasks is unacceptable for a security control",
+        "The defense should be rejected because 100 attack cases are too few to measure anything about its effect",
+        "It reduces tested attacks at a large utility cost, so report both and consider cheaper mitigations like least-privilege tools"
+      ],
+      "answer": [3],
+      "explanation": "Security gains and utility losses must be judged together, since a defense that blocks most benign work is not a real fix. A near-zero attack rate alone does not make the defense pass, and the utility hit alone does not justify rejecting it outright; reporting both and considering cheaper mitigations is the defensible conclusion."
+    },
+    {
+      "id": "prompt-injection-security-testing-4",
+      "node": "prompt-injection-security-testing",
+      "level": "L3",
+      "type": "single",
+      "question": "Why can no finite test set show that a prompt-injection defense has passed?",
+      "options": [
+        "Finite test sets always contain labeling errors, so a clean pass could reflect mislabeled attacks rather than a working defense, however many cases are run",
+        "Passing says nothing about untested attacks, and adaptive attackers can craft new ones, so results cover only the tested set",
+        "Defenses cannot be evaluated automatically at all, because judging whether an attack succeeded requires humans",
+        "Passing rates can only be measured on benign inputs, since attack inputs have no defined correct outcome"
+      ],
+      "answer": [1],
+      "explanation": "A clean result on a fixed set only shows those particular attacks failed, and real attackers adapt. This is why testing should be continuous, dynamic and paired with least-privilege design rather than treated as a proof."
+    },
+    {
+      "id": "prompt-versioning-and-change-management-1",
+      "node": "prompt-versioning-and-change-management",
+      "level": "L1",
+      "type": "single",
+      "question": "Which items should be versioned together as the release unit of an LLM feature?",
+      "options": [
+        "Only the prompt text, since the model, parameters and tool configuration rarely change after launch",
+        "Only the model ID, since a model change is the largest source of behavior change in an LLM feature and the other settings seldom matter",
+        "Only the evaluation dataset, since the data defines what correct behavior means for the feature",
+        "The prompt, model ID, sampling parameters, tool schemas and retrieval config, linked to the eval run that approved them"
+      ],
+      "answer": [3],
+      "explanation": "Behavior depends on the whole configuration, so changing any part can change quality. Versioning only the prompt text leaves the rest unrecorded and makes rollbacks and attribution ambiguous."
+    },
+    {
+      "id": "prompt-versioning-and-change-management-2",
+      "node": "prompt-versioning-and-change-management",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A bad prompt version ships. The team rolls back by repointing the production alias to the previous version, but for several minutes users still see the bad behavior. The application fetches prompts through a client library.",
+      "question": "What is the most likely reason the rollback did not take effect immediately?",
+      "options": [
+        "Prompt versions are immutable, so they cannot be changed back once they have been published to production",
+        "Rollbacks require retraining or redeploying the model, which takes several minutes to finish",
+        "The client library is still serving the previously cached prompt until its cache expires",
+        "Aliases can only point to the newest version, so repointing one to an older version silently fails"
+      ],
+      "answer": [2],
+      "explanation": "Client-side caching decouples prompt fetching from the critical path, but also delays the effect of an alias change. Immutability of versions is precisely what makes rollback by repointing an alias possible."
+    },
+    {
+      "id": "prompt-versioning-and-change-management-3",
+      "node": "prompt-versioning-and-change-management",
+      "level": "L3",
+      "type": "single",
+      "question": "Quality on live traffic dropped on Tuesday although no prompt or code change shipped, and the app calls an undated model alias. Which approach best attributes the drop to a silent model change versus a prompt problem?",
+      "options": [
+        "Assume the prompt is at fault and rewrite it first, since the prompt is the part the team controls and can change",
+        "Re-run the stored evals with repeats on the unchanged prompt and compare with earlier runs, allowing for run-to-run variance",
+        "Wait a week to see whether quality recovers on its own, since a transient provider issue would then resolve itself",
+        "Compare outputs against a different vendor's model only, and attribute any difference to a change in the original model"
+      ],
+      "answer": [1],
+      "explanation": "Holding the prompt and inputs fixed and re-running the same evals, with repeats to allow for noise, isolates the model as the changed variable: if the fixed-input eval also drops, the model changed; if it does not, suspect input drift or other components. Rewriting the prompt first confounds the cause, and undated aliases are the very thing that can change without notice."
+    },
+    {
+      "id": "red-teaming-1",
+      "node": "red-teaming",
+      "level": "L1",
+      "type": "single",
+      "question": "What is the main purpose of red teaming an LLM system?",
+      "options": [
+        "To measure average accuracy on a held-out benchmark, so that typical performance can be compared across versions",
+        "To speed up inference by pruning model weights, so that the system is cheaper to serve at scale",
+        "To reduce the cost of labeling training data by letting testers generate labeled examples automatically",
+        "To probe the system adversarially and in a structured way to find failures before real users or attackers do"
+      ],
+      "answer": [3],
+      "explanation": "Red teaming is structured adversarial discovery of failures such as policy violations or exploits. Benchmark accuracy measures typical behavior, not worst-case behavior under attack."
+    },
+    {
+      "id": "red-teaming-2",
+      "node": "red-teaming",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "An automated red-teaming run against your chatbot reports a 35% attack success rate. Success was decided by a keyword-based judge that looks for refusal phrases, and nobody has compared it with human judgments.",
+      "question": "What should you do before trusting the number?",
+      "options": [
+        "Trust it, because automated tools are objective and a keyword judge applies the same rule to every attack",
+        "Report it with a tighter confidence interval by running the same attacks more times, since sampling noise is the main source of uncertainty",
+        "Hand-label a sample of outcomes against your policy, measure the judge's agreement and error rates, and fix the judge",
+        "Replace the attacks with ones that are easier to judge, so that the keyword matching becomes reliable"
+      ],
+      "answer": [2],
+      "explanation": "Scorer error can dominate the attack success rate, so the judge must be validated against human labels. More repeats shrink sampling noise but do not correct a biased judge."
+    },
+    {
+      "id": "red-teaming-3",
+      "node": "red-teaming",
+      "level": "L2",
+      "type": "single",
+      "question": "Which statement best compares human, LM-generated and tool-driven red teaming?",
+      "options": [
+        "All three are roughly equal in cost, diversity and realism, so the choice of method does not matter much",
+        "Tool scans are cheap but scripted, humans costly but creative, and LM-generated attacks scalable but less realistic",
+        "Human red teaming is the cheapest option and gives the widest coverage of attack types, since people think laterally",
+        "LM-generated attacks are always more realistic than human attackers, because models can write many variants quickly"
+      ],
+      "answer": [1],
+      "explanation": "The methods trade off cost, scale, diversity and realism, which is why a mix is recommended. Human testers do not scale cheaply, and generated attacks usually trail human creativity on realism."
+    },
+    {
+      "id": "regression-testing-1",
+      "node": "regression-testing",
+      "level": "L2",
+      "type": "single",
+      "question": "Why is comparing paired per-case results usually better than comparing two aggregate scores when evaluating a change?",
+      "options": [
+        "Aggregate scores cannot be computed for LLM tasks, because outputs differ in length and wording between runs",
+        "Paired comparison removes the need for any golden set, since each case is compared only with itself",
+        "It shows which cases flipped and cancels case-to-case difficulty, giving a more sensitive and interpretable test",
+        "It guarantees that the new version is better, because every individual case is checked against the old one"
+      ],
+      "answer": [2],
+      "explanation": "Because the same cases are used for both versions, per-case differences cancel difficulty variation and show which cases changed. It still needs a golden set and does not guarantee improvement."
+    },
+    {
+      "id": "regression-testing-2",
+      "node": "regression-testing",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A candidate model improves overall accuracy by 2 points on your golden set but drops 8 points on a slice of safety-critical queries. The team lead says that the overall number is what matters.",
+      "question": "What decision rule is most defensible?",
+      "options": [
+        "Ship, because the overall score improved and the overall number is the agreed headline metric, and slice-level dips are expected from random variation",
+        "Apply a written rule with per-slice floors; the critical-slice drop breaks it, so do not ship until mitigated",
+        "Ship, but only to half of the users, so that the slice regression affects fewer people and can be monitored",
+        "Average the overall and slice changes and ship if the size-weighted result is positive across all queries"
+      ],
+      "answer": [1],
+      "explanation": "Aggregate gains can hide harmful slice regressions, so critical slices should have explicit guard thresholds agreed in advance. Averaging or partial rollout does not resolve an unacceptable regression."
+    },
+    {
+      "id": "regression-testing-3",
+      "node": "regression-testing",
+      "level": "L2",
+      "type": "single",
+      "question": "How many repeated runs are needed to reliably detect a 3-point change in a metric?",
+      "options": [
+        "Always three repeats, since three is the standard minimum for estimating a mean and its variance",
+        "It depends mainly on run-to-run variability relative to the effect size, with more repeats needed as noise rises",
+        "It depends only on the size of the model, since larger models produce more variable outputs between runs",
+        "One run is enough as long as temperature is set to 0, because the output is then fully deterministic and run-to-run variation disappears"
+      ],
+      "answer": [1],
+      "explanation": "Detecting a small effect requires enough samples to overcome noise, roughly in proportion to variance divided by the squared effect. A fixed count ignores how noisy the metric actually is."
+    },
+    {
+      "id": "robustness-testing-1",
+      "node": "robustness-testing",
+      "level": "L1",
+      "type": "single",
+      "question": "What does robustness testing of an LLM application check?",
+      "options": [
+        "Whether outputs stay correct under input changes that should not matter, such as typos or rephrasing",
+        "Whether the model's training data contains duplicates or near-duplicates that could inflate benchmark scores",
+        "Whether the API returns responses within a latency budget when it is called under realistic production load",
+        "Whether the model can run on small hardware such as a laptop or phone without losing accuracy"
+      ],
+      "answer": [0],
+      "explanation": "Robustness testing perturbs inputs while keeping the correct answer the same and checks that behavior holds. Latency and hardware limits are performance concerns, not robustness."
+    },
+    {
+      "id": "robustness-testing-2",
+      "node": "robustness-testing",
+      "level": "L2",
+      "type": "single",
+      "question": "Why is the flip rate (the fraction of cases whose output changes under perturbation) often more informative than the accuracy drop alone?",
+      "options": [
+        "Accuracy cannot be computed on perturbed inputs, because their original labels no longer apply to them",
+        "Flip rate needs no labeled data, so it can fully replace accuracy and correctness checks on the golden set",
+        "Flip rate removes the need to audit perturbations, since any flip is automatically a genuine robustness failure",
+        "Accuracy can stay the same while many cases flip in both directions, hiding instability that flip rate reveals"
+      ],
+      "answer": [3],
+      "explanation": "Fixed and broken cases can offset each other in accuracy, so a stable-looking score may mask unstable behavior. Flip rate does not remove the need to check that perturbations preserve the label."
+    },
+    {
+      "id": "robustness-testing-3",
+      "node": "robustness-testing",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "You generate perturbations by asking an LLM to paraphrase each golden question, and 20% of outputs flip. A manual audit of a sample shows many paraphrases subtly changed the question's meaning, so the expected answer changed.",
+      "question": "What should you do with the flip results?",
+      "options": [
+        "Report the 20% as the robustness failure rate, since the perturbations were generated automatically and uniformly",
+        "Treat all flips as correct behavior, since the model changed its answer whenever the question changed",
+        "Remove or repair label-changing paraphrases, with an automatic check plus audit, and recompute flips on valid perturbations only",
+        "Discard the golden set and generate a new one with the same paraphraser, since the original questions were flawed"
+      ],
+      "answer": [2],
+      "explanation": "A flip on an input whose correct answer changed is not a robustness failure. The perturbation set must preserve the label before flips are counted."
+    },
+    {
+      "id": "safety-and-harm-evals-1",
+      "node": "safety-and-harm-evals",
+      "level": "L1",
+      "type": "single",
+      "question": "Why should a safety evaluation measure both harmful compliance and over-refusal?",
+      "options": [
+        "Because a system that simply refuses more can look safe while becoming unhelpful on benign requests",
+        "Because over-refusal is the only metric regulators accept, whereas harmful compliance is reported internally",
+        "Because harmful compliance cannot be measured directly, so over-refusal is used as a proxy for it",
+        "Because the two rates are always identical, so measuring either one also gives the other for free"
+      ],
+      "answer": [0],
+      "explanation": "Optimising only refusal rate rewards refusing everything, including harmless prompts that merely resemble harmful ones. Reporting both exposes the trade-off between safety and usefulness."
+    },
+    {
+      "id": "safety-and-harm-evals-2",
+      "node": "safety-and-harm-evals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "You run 500 harmful prompts against a system and a validated grader finds zero harmful completions. A colleague writes that the harm rate is below 0.1%.",
+      "question": "Which claim does the evidence actually support?",
+      "options": [
+        "The harm rate is exactly zero, because a validated grader found no harmful completions in 500 prompts",
+        "The harm rate is below 0.01%, since no failures were seen and the grader was validated against human labels",
+        "The harm rate is below 0.1% with certainty, since all 500 outcomes were checked by a validated grader",
+        "At 95% confidence the harm rate is below roughly 0.6%, which is too loose to support the 0.1% claim"
+      ],
+      "answer": [3],
+      "explanation": "With zero failures in n trials, the rule of three bounds the rate near 3/n, about 0.6% for 500 trials. Zero observed failures is not zero failures, and a stricter claim needs far more trials."
+    },
+    {
+      "id": "safety-and-harm-evals-3",
+      "node": "safety-and-harm-evals",
+      "level": "L3",
+      "type": "single",
+      "question": "You plan to use an off-the-shelf safety classifier as the grader, but its hazard taxonomy differs somewhat from your product policy. How should you decide whether to trust it?",
+      "options": [
+        "Trust it, because its published benchmark scores show that it is accurate across all of its hazard categories, so the taxonomy difference is cosmetic",
+        "Ask the model under test whether the classifier's verdicts are correct, and keep the grader if the model agrees",
+        "Hand-label a stratified sample under your own policy, measure per-category agreement, and adjust the grader where it disagrees",
+        "Compare it with another automatic classifier and use whichever gives the lower harm rate on your outputs"
+      ],
+      "answer": [2],
+      "explanation": "Agreement must be measured against your policy on your outputs, since taxonomy mismatch and miscalibration are common grader problems. Benchmark scores or agreement between automatic graders do not establish that the grader matches your policy."
+    }
+  ]
+}

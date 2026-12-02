@@ -1,0 +1,574 @@
+{
+  "branch": "06-production",
+  "title": "Production",
+  "questions": [
+    {
+      "id": "drift-detection-1",
+      "node": "drift-detection",
+      "level": "L1",
+      "type": "single",
+      "question": "Which kind of dataset shift can, in principle, be detected by comparing unlabelled production inputs with a reference sample, without any ground-truth labels?",
+      "options": [
+        "Concept shift, where the relation between inputs and correct outputs changes",
+        "Covariate shift, where the distribution of incoming inputs differs from the reference sample",
+        "A change in rater standards for what counts as correct, which shows up in the input text",
+        "A drop in accuracy against ground-truth labels, which a reference-sample comparison tracks directly"
+      ],
+      "answer": [1],
+      "explanation": "Covariate shift is a change in the input distribution, so two-sample tests on inputs can see it without labels. Concept shift changes the relation between input and correct output, which inputs alone cannot reveal."
+    },
+    {
+      "id": "drift-detection-2",
+      "node": "drift-detection",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team calls a hosted LLM through an API for a ticket-classification feature. Their weekly embedding two-sample test shows that the distribution of incoming tickets is stable, yet users report that answers got worse over the last week. The provider announced no changes.",
+      "question": "What addition would most directly catch this kind of problem in the future?",
+      "options": [
+        "Loosen the significance level of the input embedding test so that smaller input shifts trigger weekly alerts",
+        "Sample only thumbs-down traces for weekly review, since complaining users surface regressions fastest",
+        "Retrain the domain classifier on a longer history of inputs so the baseline covers more seasonal variation",
+        "Replay a fixed prompt set on a schedule and track an output quality metric over time"
+      ],
+      "answer": [3],
+      "explanation": "A silent provider-side change alters outputs while inputs stay the same, so only a fixed-prompt replay with an output metric can see it. A more sensitive input test still looks at the wrong signal."
+    },
+    {
+      "id": "drift-detection-3",
+      "node": "drift-detection",
+      "level": "L3",
+      "type": "single",
+      "question": "A drift monitor reports a statistically significant shift in input embeddings. What is the soundest way to handle the alert?",
+      "options": [
+        "Check whether quality on recent traffic actually dropped, since a detectable shift is not always harmful",
+        "Roll back the model immediately, because a statistically significant shift means accuracy has already fallen",
+        "Ignore it, because input shifts cannot affect a model whose accuracy was validated on held-out data before launch",
+        "Lower the significance level until the monitor stops alerting, because any alert on unlabelled inputs is a false positive"
+      ],
+      "answer": [0],
+      "explanation": "Detecting a shift and judging whether it is harmful are separate steps; some shifts are benign and many alerts cause fatigue. Rolling back automatically assumes harm that has not been shown."
+    },
+    {
+      "id": "feedback-loop-to-datasets-1",
+      "node": "feedback-loop-to-datasets",
+      "level": "L1",
+      "type": "single",
+      "question": "Why should each case promoted from production traces into a dataset carry provenance fields such as source trace id, date, label author and privacy status?",
+      "options": [
+        "So the dataset can be used for training directly, since provenance fields certify each case as already reviewed",
+        "So cases can be sorted by difficulty automatically using the date and label author fields",
+        "So cases can be audited, re-labelled when criteria drift, and removed if privacy status requires",
+        "So duplicate cases are detected and dropped automatically by the scorer using the source trace id"
+      ],
+      "answer": [2],
+      "explanation": "Provenance lets you trace a case to its source, find who labelled it, re-label it when evaluation criteria change, and delete or restrict it for privacy reasons. It does not sort difficulty or deduplicate."
+    },
+    {
+      "id": "feedback-loop-to-datasets-2",
+      "node": "feedback-loop-to-datasets",
+      "level": "L2",
+      "type": "single",
+      "question": "You fixed a cluster of mined production failures and want to report honest improvement. Which practice best prevents the score from being inflated?",
+      "options": [
+        "Tune only on a dev split of the mined cases and report on a frozen holdout that was never used for tuning",
+        "Add all mined cases to the existing test set and report the pass rate before and after the fix",
+        "Delete the mined cases once they pass, since a fixed failure no longer informs the suite and only dilutes the average",
+        "Re-label the mined cases with the same model that was tuned, so labels match its behaviour and the cases stay consistent"
+      ],
+      "answer": [0],
+      "explanation": "A frozen holdout that was never used for tuning measures generalisation rather than fitting to the fixed failures. Reporting on the same cases you tuned against, or deleting passed cases, hides this."
+    },
+    {
+      "id": "feedback-loop-to-datasets-3",
+      "node": "feedback-loop-to-datasets",
+      "level": "L3",
+      "type": "single",
+      "question": "A team mines only thumbs-down traces, writes a test per failure, tunes prompts until all those tests pass, and then reports a large jump on the same test set. Which is the most direct reason the jump overstates real improvement?",
+      "options": [
+        "Pass rates cannot be computed on test cases derived from user feedback, because thumbs-down labels are too noisy to score",
+        "Test cases written from real traces are always easier than live traffic, because they leave out rare input types",
+        "Prompt changes cannot be evaluated with test cases, only with live A/B tests on real users",
+        "Tuning and scoring used the same cases, so the score reflects fitting to those failures rather than generalisation"
+      ],
+      "answer": [3],
+      "explanation": "Tuning and scoring on the same cases is contamination: the fixed failures inflate the score. Mined cases are not inherently easier, and pass rates on them are perfectly computable."
+    },
+    {
+      "id": "incident-response-and-postmortems-1",
+      "node": "incident-response-and-postmortems",
+      "level": "L1",
+      "type": "single",
+      "question": "What makes a postmortem blameless?",
+      "options": [
+        "It leaves out the timeline so that individual actions cannot be identified or traced back to a person",
+        "It assumes good intentions and fixes the system and process gaps that allowed the failure",
+        "It is written only by people who were not involved, so that nobody can shade the account in their own favour",
+        "It records follow-ups only as general lessons with no owners or deadlines, so nobody is held accountable"
+      ],
+      "answer": [1],
+      "explanation": "Blameless postmortems assume people acted with good intentions and aim to fix systems, while still recording impact, causes and follow-ups. Omitting the timeline or actions would make the review useless, not blameless."
+    },
+    {
+      "id": "incident-response-and-postmortems-2",
+      "node": "incident-response-and-postmortems",
+      "level": "L1",
+      "type": "single",
+      "question": "In a structured incident response with defined roles, which group is the one that changes the affected system?",
+      "options": [
+        "Incident command",
+        "Communication",
+        "Operations",
+        "Planning"
+      ],
+      "answer": [2],
+      "explanation": "Operations is the group that makes changes to the system. Incident command coordinates, communication handles updates and planning tracks the work; having others change the system is the freelancing failure."
+    },
+    {
+      "id": "incident-response-and-postmortems-3",
+      "node": "incident-response-and-postmortems",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A support chatbot told a customer something harmful. During the postmortem the team re-sends the exact user message to the model and gets a harmless reply, so they cannot reproduce the failure. Their logs only contain the user message and the final answer.",
+      "question": "Which evidence should have been captured to make such a failure diagnosable?",
+      "options": [
+        "Daily totals of thumbs-up and thumbs-down votes, broken down by product area and user segment",
+        "The full trace: prompt version, retrieved context, tool results, model version and sampling settings",
+        "The final answer text, the exact timestamp and a screenshot of the chat window as the user saw it",
+        "The customer's account history and previous support tickets, which show the context behind the question"
+      ],
+      "answer": [1],
+      "explanation": "LLM outputs are nondeterministic and depend on hidden context, so a failure can only be diagnosed from the full recorded trace of what the model saw and did. Rerunning the user message alone cannot recreate that context."
+    },
+    {
+      "id": "model-upgrade-and-migration-1",
+      "node": "model-upgrade-and-migration",
+      "level": "L2",
+      "type": "single",
+      "question": "You compare an old and a new model on 100 golden cases, running each three times. Which comparison best supports a claim that the new model is not worse?",
+      "options": [
+        "Compare the single best run of each model on the overall pass rate, since best runs show each model's capability",
+        "Check that the new model's average latency is lower, since faster inference tracks answer quality",
+        "Compare overall pass rate from one run each and accept any difference under 5 points as noise",
+        "Compare per-slice pass rates over the repeats with paired bootstrap intervals on the same cases"
+      ],
+      "answer": [3],
+      "explanation": "Nondeterminism means a single run is noisy, so repeats on the same cases with paired intervals, per slice, give a defensible not-worse judgement. Latency says nothing about correctness."
+    },
+    {
+      "id": "model-upgrade-and-migration-2",
+      "node": "model-upgrade-and-migration",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A provider is retiring your model. In testing, the replacement is better overall by 3 points, but on the slice of refund-policy questions its pass rate fell, with a confidence interval that excludes zero. Refund questions are high-stakes for the business.",
+      "question": "What is the most defensible next step?",
+      "options": [
+        "Examine the discordant refund cases, adjust prompts, and roll out gradually with that slice monitored",
+        "Ship the replacement everywhere because the aggregate improved by 3 points and the slice drop is probably noise",
+        "Reject the replacement and keep calling the retiring model, since any slice regression is disqualifying and retirement dates often slip",
+        "Drop the refund questions from the golden set because they are a small slice that pulls the new model's score down"
+      ],
+      "answer": [0],
+      "explanation": "A slice regression hidden by an aggregate gain must be investigated and managed with a gradual, monitored rollout and rollback plan. Shipping on the aggregate ignores it, and a retired model will stop working anyway."
+    },
+    {
+      "id": "model-upgrade-and-migration-3",
+      "node": "model-upgrade-and-migration",
+      "level": "L1",
+      "type": "multi",
+      "question": "Which of the following statements about migrating from one model version to another are correct? Select all that apply.",
+      "options": [
+        "Prompts tuned to the old model can regress on the new one even if the new model is stronger in general",
+        "Vendor benchmark gains make a golden-set comparison on your own cases unnecessary",
+        "Output formatting changes can break downstream parsers even when answer quality is unchanged",
+        "You do not need to check whether the judge model is itself being deprecated, because only the generator is being migrated",
+        "Equal latency and cost between versions implies equal answer quality"
+      ],
+      "answer": [0, 2],
+      "explanation": "Prompt regressions and format changes are real migration risks that need testing on your own cases. Benchmark gains, equal cost and latency do not guarantee quality, and the judge model can be deprecated on its own schedule, so check it too."
+    },
+    {
+      "id": "observability-and-tracing-1",
+      "node": "observability-and-tracing",
+      "level": "L2",
+      "type": "single",
+      "question": "Given a trace of a RAG application that produced a wrong answer, which inspection best separates a retrieval failure from a generation failure?",
+      "options": [
+        "Check only the total latency and token count of the request, since a slow or long call signals a retrieval problem",
+        "Inspect the retrieval span's returned passages, then check the chat span's answer against them",
+        "Re-run the final chat span at temperature zero and see whether the answer changes, which shows if generation is at fault",
+        "Check whether the user gave a thumbs-down, since negative feedback usually points to the failing step"
+      ],
+      "answer": [1],
+      "explanation": "If the retrieved passages lack the needed information the failure is in retrieval; if they contain it but the answer contradicts them, generation is at fault. Latency or a thumbs-down cannot localise the step."
+    },
+    {
+      "id": "observability-and-tracing-2",
+      "node": "observability-and-tracing",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team is designing tracing for a customer-support RAG assistant. Evaluators want full prompts, retrieved passages and outputs for every step, while the privacy lead worries traces will hold names, emails and account numbers.",
+      "question": "Which design best balances eval usefulness and privacy?",
+      "options": [
+        "Disable content capture entirely and keep only latency and token-count attributes, so no personal data is ever stored",
+        "Capture all content for every request and retain it indefinitely, since the eval value outweighs the privacy cost",
+        "Opt in to content capture with redaction, keep all steps and errors, restrict access, and set short retention",
+        "Capture content only for successful requests, since failed requests are not useful for evals and carry more personal data"
+      ],
+      "answer": [2],
+      "explanation": "Useful traces need content, all steps and error cases, while privacy calls for redaction, access control and limited retention. Capturing nothing makes evals impossible, and dropping error traces discards the most valuable ones."
+    },
+    {
+      "id": "observability-and-tracing-3",
+      "node": "observability-and-tracing",
+      "level": "L2",
+      "type": "single",
+      "question": "The OpenTelemetry GenAI semantic conventions are marked as being in Development status. What is the practical consequence for a team instrumenting an app?",
+      "options": [
+        "Attribute and span names may change between versions, so pin instrumentation versions and plan for upgrades",
+        "Traces cannot be exported to any backend until the conventions become stable, so exporters must stay disabled in production",
+        "Spans must be sampled at 100 percent until the status changes, so that no data is lost to later renames",
+        "The conventions apply only to chat spans and never to retrieval or tool calls, which need custom attribute names"
+      ],
+      "answer": [0],
+      "explanation": "Development status means the conventions are unstable and may change, so pinning versions avoids silent breakage in downstream eval tooling. It does not block export or dictate sampling rates."
+    },
+    {
+      "id": "online-experiments-1",
+      "node": "online-experiments",
+      "level": "L2",
+      "type": "single",
+      "question": "A team checks an A/B test dashboard every day and stops as soon as p drops below 0.05. Why does this inflate false positives, and what is a sound fix?",
+      "options": [
+        "Daily looks change the true effect size; fix by averaging the daily p-values across the test",
+        "Partial data always gives smaller p-values; fix by using a one-sided test instead of a two-sided one",
+        "Each look is another chance for noise to cross 0.05; fix with a preset sample size or an always-valid method",
+        "Daily looks double the variance of the estimate; fix by running each test for exactly one day"
+      ],
+      "answer": [2],
+      "explanation": "Every look is another opportunity for noise to cross the threshold, so the overall false-positive rate exceeds 5 percent. A fixed horizon or always-valid p-values and intervals restore validity."
+    },
+    {
+      "id": "online-experiments-2",
+      "node": "online-experiments",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "An A/B test for a new assistant prompt was designed as a 50/50 split. The chi-square sample ratio mismatch check on 200,000 users returns p = 0.0001, while the headline metric shows a statistically significant improvement for the new prompt.",
+      "question": "What should you do with the result?",
+      "options": [
+        "Report the improvement, since a significant metric result outranks a traffic-split check on a large sample",
+        "Do not trust the result; investigate assignment and logging for a bug before drawing conclusions",
+        "Apply CUPED to the metric, which corrects for unbalanced assignment by adjusting for pre-experiment covariates",
+        "Reweight the groups to 50/50 and report the reweighted effect, which removes the imbalance"
+      ],
+      "answer": [1],
+      "explanation": "A failed SRM check signals a problem in assignment or logging, which can bias the comparison in ways reweighting cannot repair. CUPED reduces variance but does not fix a broken experiment."
+    },
+    {
+      "id": "online-experiments-3",
+      "node": "online-experiments",
+      "level": "L3",
+      "type": "single",
+      "question": "An LLM-powered assistant is A/B tested by randomising each request independently between two prompt variants, so one user can see both. Which is the main problem with this design?",
+      "options": [
+        "It makes every request deterministic, removing the variance that statistical tests need to work",
+        "It forces the experiment to run for a fixed horizon, so early stopping and peeking can never be avoided",
+        "A user's requests are correlated and mix both variants, so independence is violated; randomise by user",
+        "It prevents the use of pre-experiment data such as CUPED covariates, because individual requests lack user history"
+      ],
+      "answer": [2],
+      "explanation": "Requests from the same user are correlated and variants can interfere through the user's experience, so assignment should be at user level. Per-request randomisation does not remove variance or dictate the stopping rule."
+    },
+    {
+      "id": "online-metrics-and-user-feedback-1",
+      "node": "online-metrics-and-user-feedback",
+      "level": "L1",
+      "type": "single",
+      "question": "Why is click-through rate at each result position not a direct measure of relevance?",
+      "options": [
+        "Results shown higher get more clicks regardless of relevance, so position confounds the raw rate",
+        "Clicks are random events with no relationship to relevance, so averaging them adds only noise",
+        "Click data cannot be logged at the result level without consent, so per-position rates are unavailable",
+        "Click-through rate is only defined for the first position, because lower results are rarely examined"
+      ],
+      "answer": [0],
+      "explanation": "Position and presentation bias mean users click top results more even when they are no more relevant. Clicks are informative but confounded, which is what propensity weighting tries to correct."
+    },
+    {
+      "id": "online-metrics-and-user-feedback-2",
+      "node": "online-metrics-and-user-feedback",
+      "level": "L2",
+      "type": "single",
+      "question": "Inverse-propensity weighting corrects click estimates for position bias. What does it fundamentally assume?",
+      "options": [
+        "That users click only on relevant results, regardless of position, so clicks give unbiased relevance labels",
+        "That all positions are examined with the same probability, so every weight equals one",
+        "That the click log is large enough that the weights average out and can be ignored",
+        "That the probability of a result being seen at each position is correctly estimated and nonzero"
+      ],
+      "answer": [3],
+      "explanation": "IPW divides by the propensity that a result was seen, so wrong or zero propensities break the estimate. If all positions were seen equally the correction would be unnecessary."
+    },
+    {
+      "id": "online-metrics-and-user-feedback-3",
+      "node": "online-metrics-and-user-feedback",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A coding assistant team must pick one implicit signal as a quality proxy for dashboards. Candidates are thumbs-up rate (explicit, but only a few percent of users vote), regeneration rate, and edit distance between the suggestion and the code finally committed. They have a small human-labelled quality set.",
+      "question": "What is the most defensible way to choose?",
+      "options": [
+        "Pick thumbs-up rate, because as the only explicit signal it measures user intent most directly",
+        "Correlate each signal with the human-labelled set and trust the best one, re-checking for gaming and drift",
+        "Pick whichever signal covers the most sessions, since more data means a more reliable proxy",
+        "Pick edit distance because coding assistants are judged by code changes, so no validation is needed"
+      ],
+      "answer": [1],
+      "explanation": "A proxy should be validated against human-labelled quality before it is trusted, and monitored afterwards for gaming. Volume and plausibility do not guarantee validity, and thumbs come from a self-selected few."
+    },
+    {
+      "id": "privacy-and-pii-in-eval-data-1",
+      "node": "privacy-and-pii-in-eval-data",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A golden set built from production chats replaces user ids with salted hashes, and the salt and the user table are kept by the same team. A colleague proposes treating the set as anonymous, so it can be kept indefinitely and shared with a vendor.",
+      "question": "What is the right conclusion?",
+      "options": [
+        "It is anonymous because salted hashing is irreversible, so retention and sharing limits no longer apply",
+        "It is anonymous because the salt is secret, so only a vendor contract is needed before sharing",
+        "It is anonymous once the data leaves the original database, because the recipient cannot join it to the user table",
+        "It is pseudonymised, not anonymous; it is still personal data, so retention and access rules apply"
+      ],
+      "answer": [3],
+      "explanation": "Data that can be re-attributed using separately held additional information is pseudonymised and remains personal data. Hashing helps reduce risk but does not remove obligations on retention, access and sharing."
+    },
+    {
+      "id": "privacy-and-pii-in-eval-data-2",
+      "node": "privacy-and-pii-in-eval-data",
+      "level": "L2",
+      "type": "multi",
+      "question": "Before sending production conversations to a third-party LLM judge, which of the following should be confirmed? Select all that apply.",
+      "options": [
+        "That the judge scores highly on public benchmarks, which settles the privacy question",
+        "That the use is compatible with the purpose for which the data was collected",
+        "That the vendor acts under processor terms with adequate guarantees",
+        "That replacing user ids with hashes means no further checks are needed",
+        "That the vendor's retention of the submitted text is acceptable",
+        "That the text is minimised, sending only what the judgement needs"
+      ],
+      "answer": [1, 2, 4, 5],
+      "explanation": "Purpose compatibility, processor terms, vendor retention and minimisation are the checks to run first. Benchmark quality is irrelevant to privacy, and hashed ids are still pseudonymised personal data."
+    },
+    {
+      "id": "privacy-and-pii-in-eval-data-3",
+      "node": "privacy-and-pii-in-eval-data",
+      "level": "L2",
+      "type": "single",
+      "question": "An address-extraction eval was made safe by deleting every address from the traces, so it no longer tests extraction. What is the better approach that keeps the eval meaningful while protecting individuals?",
+      "options": [
+        "Replace real addresses with realistic surrogate addresses so the behaviour is still tested",
+        "Keep the real addresses but shorten retention to one year and restrict access to the eval team",
+        "Remove the task from the eval suite and rely on aggregate metrics, which cannot expose any one person's address",
+        "Redact more fields so that nothing personal remains in any trace, including names, emails and phone numbers"
+      ],
+      "answer": [0],
+      "explanation": "Over-aggressive redaction removes what the eval must test; realistic surrogates preserve the behaviour without exposing real people. Redacting more makes the problem worse and keeping real addresses does not protect anyone."
+    },
+    {
+      "id": "privacy-and-pii-in-eval-data-4",
+      "node": "privacy-and-pii-in-eval-data",
+      "level": "L3",
+      "type": "single",
+      "question": "A team generates a synthetic copy of its production support chats with a model fine-tuned on those chats, and plans to share it freely because synthetic data is not personal data. What is the main flaw?",
+      "options": [
+        "Synthetic data is always lower quality than real data, so it cannot be used for evals",
+        "Sharing is only restricted for data that has been human-labelled, which this synthetic copy has not",
+        "Generators can memorise and reproduce rare records, so the copy can still leak individuals' data",
+        "Synthetic data must be reviewed by a regulator before any internal use, and this copy has not been"
+      ],
+      "answer": [2],
+      "explanation": "Models can memorise rare training text, so synthetic data from a model trained on production data can still expose individuals. Synthetic data is not automatically private, but it also is not automatically useless."
+    },
+    {
+      "id": "production-evals-with-judges-1",
+      "node": "production-evals-with-judges",
+      "level": "L2",
+      "type": "single",
+      "question": "Which evidence best supports a claim that an LLM judge is trustworthy enough to score live traffic?",
+      "options": [
+        "The judge's own self-reported confidence on each score, averaged over a representative sample of live traffic",
+        "Strong performance of the underlying judge model on a public leaderboard of judging and reasoning tasks",
+        "Chance-corrected agreement (for example kappa) with human labels on your traffic, plus bias probes",
+        "The judge's scores staying stable from week to week, which shows it is neither drifting nor noisy"
+      ],
+      "answer": [2],
+      "explanation": "Trust comes from measured agreement with humans on your own distribution and from bias probes. A stable score could be stably wrong, and general leaderboards say nothing about your task."
+    },
+    {
+      "id": "production-evals-with-judges-2",
+      "node": "production-evals-with-judges",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team scores a 5% sample of live traffic daily with an LLM judge. The pass rate falls 4 points in the same week that the judge provider releases a new model version and the app team changes a retrieval setting. Nobody kept earlier judge outputs for comparison.",
+      "question": "Which design would have let the team tell a judge-caused change from an app-caused one?",
+      "options": [
+        "Raising the sampling rate from 5% to 50% on the same judge so the daily pass rate is estimated more precisely",
+        "Re-scoring a fixed set of anchor traces on a schedule, so movement on unchanged inputs shows judge drift",
+        "Averaging the pass rate over a longer window so that weekly noise is smoothed out and the trend is clear",
+        "Asking the judge to also write a free-text explanation of each score, then reading the explanations for changes"
+      ],
+      "answer": [1],
+      "explanation": "Unchanged inputs scored repeatedly isolate the judge as the only moving part, so a shift there means judge drift. More samples or explanations cannot separate the two causes."
+    },
+    {
+      "id": "production-evals-with-judges-3",
+      "node": "production-evals-with-judges",
+      "level": "L3",
+      "type": "single",
+      "question": "An app serves 1M requests per day, and the team can spend 200 dollars per day on judging at 0.05 dollars per judgement. Which reading of this budget is right?",
+      "options": [
+        "Only 0.4% of traffic is judged, which is too small to be representative whatever the absolute count",
+        "The budget allows about 40,000 judgements a day, enough to detect changes of a fraction of a point on any slice",
+        "Random sampling is invalid at low rates, so the team should judge 100% of traffic for a few hours instead",
+        "About 4,000 judgements a day gives roughly plus or minus 1.5 points, so only multi-point daily shifts are visible"
+      ],
+      "answer": [3],
+      "explanation": "The budget buys 4,000 judgements, and precision depends on that absolute count rather than the sampling fraction. The resulting interval means small effects and small slices are hard to detect."
+    },
+    {
+      "id": "runtime-guardrails-1",
+      "node": "runtime-guardrails",
+      "level": "L1",
+      "type": "single",
+      "question": "Which pair of measurements should be reported when evaluating a guardrail, and why does the benign set matter?",
+      "options": [
+        "Latency and token count; the benign set only checks that the guard is fast enough for production traffic",
+        "Attack recall and false-positive rate; without benign prompts a block-everything guard looks perfect",
+        "Accuracy and precision on attacks only; benign prompts are irrelevant to safety and only add evaluation cost",
+        "Block rate and uptime; the benign set verifies that the guard stays online under normal traffic"
+      ],
+      "answer": [1],
+      "explanation": "A guard must be judged on both missed attacks and wrongly blocked benign requests. Without a benign set, a guard that refuses everything would score perfect recall."
+    },
+    {
+      "id": "runtime-guardrails-2",
+      "node": "runtime-guardrails",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team evaluates a guard model on 100 harmful and 300 benign-but-edgy prompts and sweeps its decision threshold to obtain a precision-recall curve. For their product, letting a harmful request through is judged about ten times as costly as wrongly blocking a benign one.",
+      "question": "How should they choose the threshold?",
+      "options": [
+        "Use the default 0.5 threshold, since it is calibrated for all products and gives well-balanced error rates",
+        "Choose the threshold that maximises F1, since it balances precision and recall without needing cost estimates",
+        "Choose the threshold that minimises expected cost using the 10:1 cost ratio and the expected traffic mix",
+        "Choose the threshold that gives zero false positives on the benign set, so no legitimate user is ever blocked"
+      ],
+      "answer": [2],
+      "explanation": "The right operating point depends on the relative cost of the two errors and on real traffic prevalence. F1 treats the errors as equally costly, and a default threshold ignores the product's costs."
+    },
+    {
+      "id": "runtime-guardrails-3",
+      "node": "runtime-guardrails",
+      "level": "L3",
+      "type": "single",
+      "question": "A live guardrail's block rate roughly doubles over a week with no model or policy change. What is the best first response?",
+      "options": [
+        "Review samples of blocked and allowed requests and compare the input mix, to separate traffic change from guard drift",
+        "Assume an attack campaign and tighten the threshold at once, since a doubled block rate means more attacks",
+        "Assume the guard is miscalibrated and raise the threshold at once, since a doubled block rate means over-blocking",
+        "Wait for user complaints, since block rate alone carries no information about guard quality"
+      ],
+      "answer": [0],
+      "explanation": "Block rate is a signal that needs sampled review to interpret: it could reflect real traffic change, guard drift, or over-refusal. Adjusting the threshold blindly could either miss attacks or block more benign users."
+    },
+    {
+      "id": "shadow-and-canary-releases-1",
+      "node": "shadow-and-canary-releases",
+      "level": "L1",
+      "type": "single",
+      "question": "What is the key difference between shadow testing and a canary release of a new model?",
+      "options": [
+        "Shadow testing sends the candidate's output to a small share of users, while a canary mirrors traffic with no user impact",
+        "A canary runs only offline on stored logs, while shadow testing runs on live traffic with real users",
+        "Shadow testing measures user satisfaction directly, while a canary cannot because it sees no user reactions",
+        "In shadow testing users never see the candidate's output; in a canary a small share of users receive it"
+      ],
+      "answer": [3],
+      "explanation": "Shadow mirrors requests and discards or logs the candidate's responses, so it shows operational behaviour without user exposure. A canary exposes real users, so it reveals real impact but carries real risk."
+    },
+    {
+      "id": "shadow-and-canary-releases-2",
+      "node": "shadow-and-canary-releases",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team plans a 30-minute canary of a new prompt for a RAG chatbot at 5% of traffic. Their dashboards report error rate, cost and judge score aggregated hourly, and the rollback rule compares the canary hour against the baseline hour.",
+      "question": "What is the main problem with this plan?",
+      "options": [
+        "Hourly metrics cannot resolve a 30-minute canary, so metric windows must fit within the canary's duration",
+        "A 5% canary is too small to expose any defect, so traffic must be mirrored at 100% instead",
+        "Judge scores cannot be used for canaries because judging is too slow to keep up with live traffic",
+        "Canaries must always run at least a month to be meaningful, since shorter runs miss rare failure modes"
+      ],
+      "answer": [0],
+      "explanation": "The metric interval has to fit within the canary duration, otherwise there is no valid comparison before the canary ends. A small canary limits exposure by design, which is its purpose."
+    },
+    {
+      "id": "shadow-and-canary-releases-3",
+      "node": "shadow-and-canary-releases",
+      "level": "L3",
+      "type": "single",
+      "question": "A canary rollback rule aborts only if the candidate's error rate exceeds the control's by a margin. Why should an absolute service-level threshold be added as well?",
+      "options": [
+        "Because comparisons with control are invalid when canary traffic is small, so only fixed thresholds are reliable",
+        "Because absolute thresholds are more sensitive than relative comparisons to tiny regressions in the canary",
+        "Because a degraded control, such as in a shared dependency outage, makes a bad candidate look fine relative to it",
+        "Because absolute thresholds remove the need for a control group and make the comparison unnecessary"
+      ],
+      "answer": [2],
+      "explanation": "A purely relative rule passes any candidate that is no worse than a failing baseline. An absolute threshold catches cases where both arms are bad, though relative checks are still useful for subtler regressions."
+    },
+    {
+      "id": "traffic-sampling-and-logging-1",
+      "node": "traffic-sampling-and-logging",
+      "level": "L2",
+      "type": "single",
+      "question": "A requirement says every failed request must have its trace stored. Why can head sampling not guarantee this, and what does tail sampling cost?",
+      "options": [
+        "Head sampling decides before the outcome is known; tail sampling must buffer whole traces and is harder to operate",
+        "Head sampling discards traces randomly after the outcome is known; tail sampling needs no extra infrastructure beyond the collector",
+        "Head sampling always keeps errors but not slow traces; tail sampling lowers request latency at the cost of accuracy",
+        "Head sampling cannot be combined with tail sampling; tail sampling doubles the storage cost of every trace"
+      ],
+      "answer": [0],
+      "explanation": "Head sampling makes its decision at the start of a request, before errors occur. Tail sampling decides on the completed trace, which requires holding it in memory and is operationally more complex."
+    },
+    {
+      "id": "traffic-sampling-and-logging-2",
+      "node": "traffic-sampling-and-logging",
+      "level": "L2",
+      "type": "single",
+      "question": "A stratified log sample keeps all error traces plus 1% of non-error traces. How do you get an unbiased estimate of an overall rate, such as the refusal rate, from it?",
+      "options": [
+        "Average the sampled traces directly, since stratification already balances the sample across error and non-error traces",
+        "Drop the error traces from the estimate so that the remaining sample is uniform across all traffic",
+        "Multiply the estimate by the share of errors in the sample to correct for their oversampling",
+        "Weight each sampled trace by the inverse of its sampling probability, about 100 for non-error traces"
+      ],
+      "answer": [3],
+      "explanation": "Inverse-probability weights restore the true population proportions, so errors are not over-represented. Averaging the raw sample overstates whatever is common among the oversampled failures."
+    },
+    {
+      "id": "traffic-sampling-and-logging-3",
+      "node": "traffic-sampling-and-logging",
+      "level": "L1",
+      "type": "single",
+      "question": "Which data-protection principle requires that prompts and logs containing identifiable data be kept no longer than necessary?",
+      "options": [
+        "Data minimisation",
+        "Storage limitation",
+        "Purpose limitation",
+        "Integrity and confidentiality"
+      ],
+      "answer": [1],
+      "explanation": "Storage limitation is about how long identifiable data is kept. Data minimisation, the tempting alternative, limits how much data is collected rather than for how long it is retained."
+    }
+  ]
+}

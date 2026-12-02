@@ -1,0 +1,588 @@
+{
+  "branch": "07-operating-practice",
+  "title": "Operating practice",
+  "questions": [
+    {
+      "id": "build-vs-buy-1",
+      "node": "build-vs-buy",
+      "level": "L1",
+      "type": "single",
+      "question": "Whichever eval tooling an organisation chooses, which assets should it keep under its own control rather than delegate to a vendor?",
+      "options": [
+        "Trace storage, log ingestion and dashboards, since these are the costliest parts of the stack to run and keep reliable",
+        "The gold datasets, rubrics and release thresholds that define what good means for the product",
+        "The annotation interface and its workflow tooling, because the usability of labelling screens drives label quality",
+        "The job scheduler and compute capacity for nightly runs, because guaranteed capacity keeps results timely"
+      ],
+      "answer": [1],
+      "explanation": "Gold datasets, rubrics and thresholds encode what good means for your product, so outsourcing them leaves you relying on generic vendor notions of quality. Tracing, storage and scheduling are commodity plumbing that can reasonably be bought."
+    },
+    {
+      "id": "build-vs-buy-2",
+      "node": "build-vs-buy",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team building an eval pipeline for a regulated high-risk system compares two commercial platforms. Platform A has the best interface but stores traces in a proprietary format with no bulk export, and it retains submitted data for longer than the team's data policy allows. Platform B has a plainer interface but exports dated records in open formats and offers acceptable retention terms.",
+      "question": "How should the team treat the differences between the two platforms?",
+      "options": [
+        "Weight interface quality most heavily, because usability drives adoption and export tooling can be built later",
+        "Treat every criterion as a weighted preference and let the weighted sum decide, since no single criterion can disqualify an option",
+        "Prefer Platform A, since proprietary formats can be converted later and its stronger interface will speed up evaluation work",
+        "Treat retention and export as hard constraints that disqualify Platform A, however good its interface is"
+      ],
+      "answer": [3],
+      "explanation": "Retention terms and the ability to export dated records for regulatory evidence are constraints, not tradeable preferences, so an option that fails them is out regardless of interface quality. Pure weighted scoring is tempting but lets a good interface mask a disqualifying gap."
+    },
+    {
+      "id": "build-vs-buy-3",
+      "node": "build-vs-buy",
+      "level": "L2",
+      "type": "single",
+      "question": "A systematic review of MLOps tooling found that no single tool covers the whole lifecycle and that multi-tool pipelines are the norm. What follows for choosing eval tooling?",
+      "options": [
+        "Interoperability and data portability should be weighed as selection criteria alongside individual features",
+        "Pick the platform with the most features and consolidate the pipeline into it, since fewer products mean fewer integration problems",
+        "Build every component in-house, since integrating third-party tools is always more expensive than writing them",
+        "Avoid open-source components, because they rarely offer stable interfaces for combining with other tools in a pipeline"
+      ],
+      "answer": [0],
+      "explanation": "If tools must work together and may need replacing, integration effort and data portability become selection criteria alongside features. Choosing the most feature-rich single platform ignores that no tool covers everything and increases lock-in."
+    },
+    {
+      "id": "build-vs-buy-4",
+      "node": "build-vs-buy",
+      "level": "L3",
+      "type": "single",
+      "question": "Before adopting a vendor platform's built-in quality metric, such as a generic 'faithfulness' score, as a release criterion, what is the most defensible test?",
+      "options": [
+        "Check that the vendor documents the metric clearly and that many other customers already rely on it in production",
+        "Run it on a public benchmark and confirm that published leaderboard scores are reproduced by the vendor's implementation",
+        "Compare it with expert human labels on a sample of your own outputs and read how it is computed",
+        "Compare it with another vendor's built-in metric on your outputs and adopt it if the two correlate strongly"
+      ],
+      "answer": [2],
+      "explanation": "A generic metric may not reflect problem-specific quality, so it must be checked for agreement with human judgement on your own data, and an opaque judge prompt is a risk. Two vendor metrics correlating can simply mean they share the same blind spots."
+    },
+    {
+      "id": "eval-cost-management-1",
+      "node": "eval-cost-management",
+      "level": "L2",
+      "type": "single",
+      "question": "When does prompt caching meaningfully reduce the cost of running an LLM judge over a large eval set?",
+      "options": [
+        "When every judge call uses a short prompt that is different each time, since cache lookups are cheaper than model calls",
+        "When many calls share a long identical prefix, such as a rubric, and arrive within the cache lifetime",
+        "When the judge samples at high temperature, because cached responses smooth the variance in scores across repeated runs",
+        "When the eval set is small, because caches pay off only below a few hundred items and larger sets overflow them"
+      ],
+      "answer": [1],
+      "explanation": "Caching saves money on a repeated, sufficiently long prefix such as a rubric or few-shot examples reused within the cache lifetime. Short unique prompts have nothing to reuse, and caching does not affect output variance."
+    },
+    {
+      "id": "eval-cost-management-2",
+      "node": "eval-cost-management",
+      "level": "L2",
+      "type": "single",
+      "question": "A team wants to replace its strong, expensive LLM judge with a cheaper one for nightly runs. Which step best shows the cheaper judge is acceptable?",
+      "options": [
+        "Measure its agreement with a human-labelled gold set and compare it with the strong judge's agreement",
+        "Check that the average score across the full suite stays about the same as with the strong judge, release after release",
+        "Confirm that the cheaper model ranks highly on public leaderboards for reasoning and instruction following",
+        "Run it at temperature zero for a week and confirm that its scores are fully repeatable across reruns"
+      ],
+      "answer": [0],
+      "explanation": "Acceptability is about agreement with human judgement on your task, measured against a gold set. Similar average scores are tempting but can hide offsetting disagreements item by item, and repeatability does not imply validity."
+    },
+    {
+      "id": "eval-cost-management-3",
+      "node": "eval-cost-management",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team runs its full 6,000-item eval suite, scored by a strong judge, on every commit. Spend is rising, runs take hours, and developers have begun skipping the check. No nightly or release-level runs are defined.",
+      "question": "Which redesign best controls cost while keeping the evidence useful?",
+      "options": [
+        "Run the full suite only at release, and rely on code review and developer testing for everything before then",
+        "Randomly cut the suite to 100 items for every run, so that each run is cheap enough that nobody skips it",
+        "Keep the full suite on every commit but switch to the cheapest available judge without further checks",
+        "Tier the runs: a small smoke set per commit, a larger nightly set, and the full suite at release"
+      ],
+      "answer": [3],
+      "explanation": "Tiering matches run size to the decision it supports, so each tier is only as large as its decision needs. Releasing without earlier checks loses regression detection, and an arbitrary 100 items ignores how many items are needed to detect a real change."
+    },
+    {
+      "id": "eval-cost-management-4",
+      "node": "eval-cost-management",
+      "level": "L2",
+      "type": "multi",
+      "question": "Which of the following are legitimate ways to reduce the cost of offline eval runs? Select all that apply.",
+      "options": [
+        "Cut the item count to whatever is cheapest, ignoring how many items are needed to detect the effect of interest",
+        "Send non-urgent judge calls through a discounted batch interface",
+        "Reuse a cached long rubric or few-shot prefix across many judge calls",
+        "Use a cascade: a cheap judge first, escalating uncertain items to a stronger judge, validated against human labels",
+        "Adopt a cheaper judge and skip the human-agreement check because its scores look plausible"
+      ],
+      "answer": [1, 2, 3],
+      "explanation": "Batching, caching a repeated prefix and a validated cascade cut cost without giving up validity. Shrinking the sample below what power analysis requires, or skipping the agreement check, saves money by silently weakening the evidence."
+    },
+    {
+      "id": "eval-maturity-model-1",
+      "node": "eval-maturity-model",
+      "level": "L1",
+      "type": "single",
+      "question": "In an eval maturity rubric, what should each level be anchored to?",
+      "options": [
+        "The number of eval tools adopted, since broader tooling coverage shows that more of the lifecycle is automated",
+        "Team members' self-reported confidence, collected in an anonymous survey and averaged across the team",
+        "A verifiable artifact that others can check, such as a human-labelled gold set or a CI gate configuration in use",
+        "The size of the annual evaluation budget, since sustained funding signals organisational commitment to quality"
+      ],
+      "answer": [2],
+      "explanation": "Levels should be separated by observable evidence that someone else can check. Tool count measures purchasing rather than decision quality, and self-reported confidence is not verifiable."
+    },
+    {
+      "id": "eval-maturity-model-2",
+      "node": "eval-maturity-model",
+      "level": "L2",
+      "type": "single",
+      "question": "A team's dashboards show LLM-judge scores for every release, but no human-labelled gold set exists. Which maturity problem does this illustrate?",
+      "options": [
+        "Over-investment in human labelling relative to automation, which makes the pipeline slow and expensive",
+        "Skipping levels: automation has been built on a judge never validated against human labels",
+        "Excessive reliance on documentation, with too much process effort spent on records and not enough on tooling",
+        "Too few tools, since a second platform with richer analytics would supply the missing evidence"
+      ],
+      "answer": [1],
+      "explanation": "Judge-based dashboards without a human-labelled reference mean the automated layer rests on unvalidated measurement, which is level skipping. Adding more tooling does not address the missing foundation."
+    },
+    {
+      "id": "eval-maturity-model-3",
+      "node": "eval-maturity-model",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A company has two LLM projects: an internal prototype that summarises meeting notes for a small team, and a customer-facing assistant that influences lending decisions. A manager proposes that both must reach the highest maturity level on every dimension before launch.",
+      "question": "What is the best response?",
+      "options": [
+        "Agree and require the highest level for both, since a uniform standard is simplest to audit",
+        "Require only the lowest level for both, since a maturity rubric is only a synthesis and not an official standard",
+        "Require the highest level only for the prototype, since its small scope makes full maturity cheap to achieve",
+        "Set required levels by risk tier: modest for the prototype, much stronger for the lending assistant"
+      ],
+      "answer": [3],
+      "explanation": "Required maturity should scale with the risk of the use case rather than being universal. The rubric being a synthesis is true but does not justify dropping the bar for a high-impact system."
+    },
+    {
+      "id": "eval-reporting-and-communication-1",
+      "node": "eval-reporting-and-communication",
+      "level": "L2",
+      "type": "single",
+      "question": "A stakeholder says 'v2 is 2 points better than v1' on the same 200 test items. What do you most need before agreeing?",
+      "options": [
+        "A paired difference with a confidence interval, plus results for key slices of the items",
+        "The same difference reported to more decimal places, so that small gaps between versions are visible",
+        "A ranking of v2 on a public leaderboard, to show how it compares with other systems on the market",
+        "Confirmation from the team that wrote v2, who know the change best, that the improvement is real"
+      ],
+      "answer": [0],
+      "explanation": "Because both versions ran on the same items, a paired difference with an interval shows whether 2 points is distinguishable from noise, and slices show where it applies. More decimals or opinions add no information about uncertainty."
+    },
+    {
+      "id": "eval-reporting-and-communication-2",
+      "node": "eval-reporting-and-communication",
+      "level": "L2",
+      "type": "single",
+      "question": "Why might an eval analysis need clustered standard errors?",
+      "options": [
+        "Because the eval set is large, more than a thousand items, so ordinary intervals become unreliable",
+        "Because the judge model changes between runs, so scores from different runs are not comparable",
+        "Because items share a source, such as several questions about one passage, and are therefore not independent",
+        "Because scores are reported per slice, and small slices make the usual intervals too wide to trust"
+      ],
+      "answer": [2],
+      "explanation": "Items drawn from the same passage are correlated rather than independent, so treating them as independent understates uncertainty. Set size, judge changes and slicing raise other issues but are not the reason for clustering."
+    },
+    {
+      "id": "eval-reporting-and-communication-3",
+      "node": "eval-reporting-and-communication",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "In a comparison of two prompt versions, v2 beats v1 overall by 3 points (95% CI +1 to +5). On a 40-item slice for a minority user group, v2 scores 8 points lower, with a 95% CI of -20 to +4. A product manager asks whether v2 can ship.",
+      "question": "How should the decision memo report this?",
+      "options": [
+        "Report only the overall gain, noting that the slice interval includes zero and so shows no real effect for that group",
+        "Declare a proven regression for that group, since the point estimate is negative, and block v2 outright",
+        "Drop the slice analysis, because slicing after the fact invites false positives and confuses readers",
+        "Report both results with intervals, call the slice inconclusive, and get more slice data before shipping"
+      ],
+      "answer": [3],
+      "explanation": "A wide interval means the data cannot rule out a serious harm, so it should be disclosed as unresolved risk rather than hidden or overstated. Treating an interval that includes zero as proof of no problem confuses absence of evidence with evidence of absence."
+    },
+    {
+      "id": "eval-reporting-and-communication-4",
+      "node": "eval-reporting-and-communication",
+      "level": "L1",
+      "type": "single",
+      "question": "What is the purpose of a 'limits of this evaluation' section in a decision memo?",
+      "options": [
+        "To list the tests that passed, so decision-makers can see how much of the system was covered",
+        "To state what was not tested and where results may not hold, so decision-makers see residual risk",
+        "To record which tool and version produced the numbers, so that the analysis can be re-run later",
+        "To justify the size of the evaluation budget, by showing how much testing the money bought"
+      ],
+      "answer": [1],
+      "explanation": "Pass rates describe only what was tested, so the memo must also say what was left out and where results may not extrapolate. Listing passed tests repeats the headline rather than exposing the gaps."
+    },
+    {
+      "id": "eval-tooling-landscape-1",
+      "node": "eval-tooling-landscape",
+      "level": "L1",
+      "type": "single",
+      "question": "Which category of eval tooling typically combines tracing of production calls, datasets, annotation queues and LLM-as-judge scoring in one product?",
+      "options": [
+        "Declarative red-team command-line tools that run attack suites from configuration files",
+        "Instrumentation standards for telemetry, which define how traces and metrics are emitted",
+        "Observability platforms that include evals, datasets and annotation workflows",
+        "Benchmark leaderboard hubs that host public test sets and rank models by score"
+      ],
+      "answer": [2],
+      "explanation": "Observability platforms bundle trace storage with datasets, annotation and judge scoring. An instrumentation standard only defines how telemetry is formatted and emitted, and does not itself store or score anything."
+    },
+    {
+      "id": "eval-tooling-landscape-2",
+      "node": "eval-tooling-landscape",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team picks a popular eval platform on the first day of a project. Without having written down what 'good' means for its support bot, it switches on the platform's built-in faithfulness and helpfulness scores and uses them as the release gate.",
+      "question": "What is the main risk?",
+      "options": [
+        "Built-in metrics now define quality though nobody validated them against expert judgement",
+        "The platform will certainly prove unable to export data later, which makes switching tools impossible",
+        "The metrics will be too expensive to compute, because built-in scores call a strong judge model on every item",
+        "Built-in metrics cannot be run in CI pipelines, so they cannot act as an automated release gate"
+      ],
+      "answer": [0],
+      "explanation": "Choosing the tool before the eval questions lets unvalidated generic metrics stand in for quality. The other risks are speculative or false, whereas unvalidated built-in metrics are a well-known failure mode."
+    },
+    {
+      "id": "eval-tooling-landscape-3",
+      "node": "eval-tooling-landscape",
+      "level": "L3",
+      "type": "single",
+      "question": "A platform offers annotation queues, dataset versioning and LLM-as-judge scoring. Which assessment is most accurate?",
+      "options": [
+        "Versioning and queues replace review for low-risk items, and a judge always needs a human spot check",
+        "Queues and versioning organise review; a judge replaces it only once validated against human labels",
+        "Only dataset versioning organises review; annotation queues and judge scoring both replace it once they are in place",
+        "All three replace human review, so the human grading step can be removed once the platform is running, saving cost"
+      ],
+      "answer": [1],
+      "explanation": "Queues and versioning help people review and track data, while a judge substitutes for people only to the degree its agreement with human labels has been shown. Assuming a judge replaces review without validation is the tempting error."
+    },
+    {
+      "id": "model-and-system-documentation-1",
+      "node": "model-and-system-documentation",
+      "level": "L1",
+      "type": "single",
+      "question": "Why do model cards call for results disaggregated by group rather than a single aggregate number?",
+      "options": [
+        "Aggregate numbers become unreliable for large test sets, so smaller group-level samples are preferable",
+        "Disaggregation is mainly needed to reduce evaluation cost, since small group samples are cheaper to grade",
+        "Groups matter when assembling training data, but evaluation should treat all users as one population",
+        "A good aggregate can hide a serious failure on a subgroup, because large groups dominate the average score"
+      ],
+      "answer": [3],
+      "explanation": "Averages are dominated by the largest groups, so a subgroup can fail badly while the aggregate looks fine. Disaggregation is about visibility of such failures, not cost or computability."
+    },
+    {
+      "id": "model-and-system-documentation-2",
+      "node": "model-and-system-documentation",
+      "level": "L2",
+      "type": "single",
+      "question": "An evaluation section of a system card says only: 'Accuracy 91% on our internal test set.' Which additions would let a third party reproduce the evaluation?",
+      "options": [
+        "Test-set provenance, the prompt template, sampling settings and the judge model version",
+        "The list of team members, their roles and contacts, and a statement of the project's mission and values",
+        "The model's parameter count, architecture family and an estimate of its training compute cost",
+        "A screenshot of the current monitoring dashboard, showing live accuracy and latency figures"
+      ],
+      "answer": [0],
+      "explanation": "Reproduction requires knowing what data, prompts, decoding settings and judge produced the number. Context about the team, model size or dashboards does not let someone rerun the evaluation."
+    },
+    {
+      "id": "model-and-system-documentation-3",
+      "node": "model-and-system-documentation",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team ships a retrieval-augmented support assistant with tools and a guardrail layer. Their only documentation is a model card for the underlying base model, written at launch. Since then they have changed the retrieval index, the system prompt and the guardrail rules twice.",
+      "question": "What is the strongest critique of this documentation practice?",
+      "options": [
+        "The card is fine, because the base model is unchanged and the risk lies mainly in the model's behaviour",
+        "The card should be longer, covering the base model's training data and architecture in much more detail",
+        "The risk sits in the whole system, so it needs a system card that is updated as its components change over time",
+        "Documentation is unnecessary for systems built on third-party models, as the provider documents the model"
+      ],
+      "answer": [2],
+      "explanation": "Much of the risk lies in retrieval, tools and guardrails, and a card written once goes stale as these change. A base-model card cannot describe the behaviour of the integrated system."
+    },
+    {
+      "id": "regulatory-compliance-1",
+      "node": "regulatory-compliance",
+      "level": "L1",
+      "type": "single",
+      "question": "Why should a study guide or internal plan avoid hard-coding the application dates of AI regulation?",
+      "options": [
+        "Regulators publish dates only in official texts that are not freely available, so plans cannot cite them",
+        "Rules get amended and timelines move, so dates should be checked against current primary sources",
+        "Dates are irrelevant, because obligations apply in full from the moment a regulation is formally adopted",
+        "Only courts, not legislators, can set application dates, so any date in a plan is a guess until ruled on"
+      ],
+      "answer": [1],
+      "explanation": "Regulation is amended after adoption and dates shift, so a fixed date in a document can become wrong. Obligations do not all apply on adoption, which is why the as-of check matters."
+    },
+    {
+      "id": "regulatory-compliance-2",
+      "node": "regulatory-compliance",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A company builds a CV-screening feature on top of a general-purpose model from a large provider. The provider states that it complies with the EU AI Act for its model. The company's compliance lead concludes that the company has no further obligations.",
+      "question": "What is the most accurate response?",
+      "options": [
+        "Correct, because compliance flows down from the model provider to every downstream user",
+        "Correct, as long as the feature uses the provider's API unchanged and without fine-tuning the model",
+        "Incorrect, but only because the company must itself re-certify the base model before using it commercially",
+        "Incorrect: duties depend on the company's own role and the use case's risk class, not on the provider's compliance"
+      ],
+      "answer": [3],
+      "explanation": "Obligations attach to roles such as provider, deployer or downstream modifier and to the risk class of the use case, so the model provider's compliance does not discharge them. A hiring-related use may fall in a high-risk category with its own duties."
+    },
+    {
+      "id": "regulatory-compliance-3",
+      "node": "regulatory-compliance",
+      "level": "L2",
+      "type": "single",
+      "question": "Regulation for high-risk AI systems expects testing against prior-defined metrics and probabilistic thresholds. How should this shape eval acceptance criteria?",
+      "options": [
+        "Set metrics and thresholds before running the tests, so results are judged against a fixed standard",
+        "Choose thresholds after seeing results, so that they reflect achievable performance and avoid unrealistic targets",
+        "Use a single aggregate metric, so that one threshold is easy to define and to defend to auditors",
+        "Define thresholds only for the final release, since earlier test runs are exploratory and need no pass criteria"
+      ],
+      "answer": [0],
+      "explanation": "Pre-defined thresholds make a test result a genuine pass or fail rather than a post-hoc rationalisation. Choosing thresholds after seeing results defeats the purpose, and a single aggregate would hide group-level failures."
+    },
+    {
+      "id": "regulatory-compliance-4",
+      "node": "regulatory-compliance",
+      "level": "L3",
+      "type": "single",
+      "question": "A provider keeps automated CI logs of aggregate accuracy for a high-risk system and plans to submit them as compliance evidence. What is the most important gap to close?",
+      "options": [
+        "Automatic logs are never admissible as evidence, so every test must be rerun and recorded manually",
+        "Aggregate accuracy should be replaced by latency and uptime measures, which regulators can verify more easily",
+        "They lack dated sign-off by accountable people, pre-defined thresholds and group-level metrics",
+        "Logs should be deleted after each release to limit liability and storage costs for the provider"
+      ],
+      "answer": [2],
+      "explanation": "Compliance evidence needs dated, signed reports by accountable people, thresholds defined in advance and metrics for specific groups, including potentially discriminatory impacts. Automation is not the problem, and deleting logs would remove evidence."
+    },
+    {
+      "id": "responsible-ai-ethics-1",
+      "node": "responsible-ai-ethics",
+      "level": "L1",
+      "type": "single",
+      "question": "What is the 'principle-to-metric gap' in responsible AI?",
+      "options": [
+        "The difference between a model's training and test accuracy, which shows how far it has overfitted",
+        "The cost difference between ethical and unethical deployment, which is the price of acting on principles",
+        "The delay between a regulation being passed and taking effect, during which principles go unenforced",
+        "Principles like fairness yield no evidence until translated into testable requirements and metrics"
+      ],
+      "answer": [3],
+      "explanation": "A principle such as fairness or accountability only becomes evaluable once turned into a requirement, a metric and a threshold. Without that translation, ethics remains a list of statements with nothing measured."
+    },
+    {
+      "id": "responsible-ai-ethics-2",
+      "node": "responsible-ai-ethics",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team evaluating a public-facing chat assistant tests mainly accuracy on its most frequent user group, because that data is easiest to get. It has not listed who else the system affects, such as non-users mentioned in conversations or users writing in other languages.",
+      "question": "What would best improve coverage of harms?",
+      "options": [
+        "Increase the test set for the majority group until its interval is narrow, then report coverage as complete",
+        "Map affected stakeholders to a harm taxonomy, record the risks left unevaluated, and cover each with an eval or monitor",
+        "Replace evaluation with a published statement of ethical principles that the team publicly commits to follow and review each year",
+        "Move the unevaluated harms into the terms of service so that users knowingly accept the residual risk, with a disclaimer"
+      ],
+      "answer": [1],
+      "explanation": "A risk taxonomy used as a coverage check exposes unmeasured harms and who bears them, and recording deliberate exclusions makes the gaps explicit. A tighter interval for the majority group does nothing for groups never measured."
+    },
+    {
+      "id": "responsible-ai-ethics-3",
+      "node": "responsible-ai-ethics",
+      "level": "L2",
+      "type": "multi",
+      "question": "Which of the following are appropriate safeguards when people are recruited to probe or grade a model that can produce harmful content? Select all that apply.",
+      "options": [
+        "Informed consent about the kinds of content they may see",
+        "Withholding the nature of the content so their reactions are unbiased",
+        "Fair compensation for their time",
+        "Paying only for findings that confirm a vulnerability",
+        "Letting them stop or opt out of exposure without penalty"
+      ],
+      "answer": [0, 2, 4],
+      "explanation": "Evaluation procedures themselves need ethics safeguards: consent, fair compensation and the ability to stop. Hiding what they will see removes consent, and paying only for confirmed findings creates pressure to keep exposing themselves."
+    },
+    {
+      "id": "risk-and-governance-frameworks-1",
+      "node": "risk-and-governance-frameworks",
+      "level": "L1",
+      "type": "single",
+      "question": "What are the four core functions of the NIST AI Risk Management Framework?",
+      "options": [
+        "Govern, Map, Measure, Manage, with governance applied across the whole AI lifecycle",
+        "Identify, Protect, Detect, Respond, covering the lifecycle from asset inventory to incident handling",
+        "Plan, Build, Test, Deploy, covering the lifecycle of a model from design to production release",
+        "Assess, Mitigate, Audit, Report, covering each risk from first assessment to public disclosure"
+      ],
+      "answer": [0],
+      "explanation": "The AI RMF core is Govern, Map, Measure and Manage, with evaluation evidence feeding mainly Measure and Manage. Identify, Protect, Detect and Respond belongs to a different, cybersecurity framework."
+    },
+    {
+      "id": "risk-and-governance-frameworks-2",
+      "node": "risk-and-governance-frameworks",
+      "level": "L2",
+      "type": "single",
+      "question": "A customer asks a vendor for proof of 'NIST AI RMF certification'. What is the right understanding?",
+      "options": [
+        "NIST certifies vendors after auditing their processes, and the certificate is renewed periodically",
+        "Certification exists but is only issued for systems that the vendor classifies as high-risk",
+        "The framework is voluntary with no certification, so ask for concrete artifacts such as test sets and metrics",
+        "Certification exists but only for suppliers to government agencies, which is why commercial vendors lack it"
+      ],
+      "answer": [2],
+      "explanation": "The framework is voluntary and use-case agnostic, with no conformance mark, so claims should be backed by actual evaluation artifacts. Treating it as a certification invites checklist compliance with no real testing."
+    },
+    {
+      "id": "risk-and-governance-frameworks-3",
+      "node": "risk-and-governance-frameworks",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team's governance file ticks every subcategory of a risk framework. Yet its LLM judge has never been compared with human labels, and its confabulation risk is 'covered' by scores on a generic public benchmark. An executive asks whether the risk framework has been satisfied.",
+      "question": "Which diagnosis is best?",
+      "options": [
+        "Yes: every subcategory is documented, and documentation of each is all that the framework requires",
+        "No: this is document-only compliance, since the judge is unvalidated and benchmark scores miss deployment conditions",
+        "Partly: the team should add several more public benchmarks covering confabulation, after which the framework is met",
+        "Yes, provided the benchmark is widely used, peer reviewed and its scores are reported with intervals"
+      ],
+      "answer": [1],
+      "explanation": "The framework expects the evaluation processes themselves to be shown effective and measured under conditions like deployment. Documentation without validated judges or deployment-relevant tests is paperwork, and more generic benchmarks do not fix that."
+    },
+    {
+      "id": "standards-1",
+      "node": "standards",
+      "level": "L1",
+      "type": "single",
+      "question": "What does a certificate against an AI management-system standard such as ISO/IEC 42001 tell a customer?",
+      "options": [
+        "That the organisation's models meet stated accuracy thresholds verified by the certifying body",
+        "That each model release has passed independent robustness testing by the certification body",
+        "That the organisation's products automatically satisfy the EU presumption of conformity for high-risk systems",
+        "That the organisation runs a defined AI management process, not that a given model is good"
+      ],
+      "answer": [3],
+      "explanation": "A management-system certificate covers an organisation's process of establishing, operating and continually improving AI governance. It says nothing direct about the quality of any particular model."
+    },
+    {
+      "id": "standards-2",
+      "node": "standards",
+      "level": "L2",
+      "type": "multi",
+      "question": "Which statements about standards and presumption of conformity under the EU AI Act are correct? (Presumption can also arise by other routes; this question concerns standards.) Select all that apply.",
+      "options": [
+        "Among standards, presumption of conformity comes from harmonised standards whose references are published in the Official Journal, and only for the requirements they cover",
+        "Applying a harmonised standard is voluntary",
+        "Holding any ISO/IEC AI standard certificate automatically gives presumption of conformity",
+        "A management-system certificate shows that a specific model meets accuracy requirements"
+      ],
+      "answer": [0, 1],
+      "explanation": "Only cited harmonised standards give presumption of conformity, and only for what they cover; using them is optional. A general ISO certificate is not automatically a harmonised standard, and a management-system certificate says nothing about a model's accuracy. Legal details change, so check current primary sources."
+    },
+    {
+      "id": "standards-3",
+      "node": "standards",
+      "level": "L3",
+      "type": "single",
+      "question": "A procurement team accepts a supplier's AI management-system certificate as proof that the supplier's chatbot is accurate and safe. What is the strongest critique and remedy?",
+      "options": [
+        "It certifies process, not this system, so ask for system-specific eval reports with metrics, intervals and slices",
+        "The certificate is worthless as assurance, so standards should be ignored and every claim tested from scratch",
+        "An accredited certificate is enough, since accreditation of the certifier covers each model's behaviour",
+        "The team should ask for a longer certificate renewal period, so that the supplier's assurance lasts longer"
+      ],
+      "answer": [0],
+      "explanation": "The certificate speaks to how the organisation manages AI, so product-specific claims need product-specific evidence. Dismissing standards entirely overcorrects, since the certificate still has value as process assurance."
+    },
+    {
+      "id": "standards-4",
+      "node": "standards",
+      "level": "L2",
+      "type": "single",
+      "question": "Which need is best met by a standard from the software-testing family adapted to AI, rather than a management-system standard?",
+      "options": [
+        "Showing that the organisation continually improves its AI governance and keeps its processes under review",
+        "Setting requirements for bodies that audit and certify AI management systems, including their competence",
+        "Designing a risk-based test process, with test design techniques, for an AI system's behaviour",
+        "Assessing the impact of a system on individuals and society, including affected groups outside the user base"
+      ],
+      "answer": [2],
+      "explanation": "Testing standards address how to plan and run tests on a system, whereas management-system standards address organisational process and certification bodies. Impact assessment has its own guidance standards."
+    },
+    {
+      "id": "team-roles-and-process-1",
+      "node": "team-roles-and-process",
+      "level": "L2",
+      "type": "single",
+      "question": "What does 'criteria drift' imply for how domain experts and engineers build a grading rubric?",
+      "options": [
+        "Rubrics should be fixed in full before any outputs are graded, so that all graders apply identical criteria",
+        "Rubrics should be written by engineers alone, because experts disagree and slow the process down",
+        "Criteria matter only for LLM judges, because human graders rely on tacit expertise and need no written rubric",
+        "People refine criteria as they see outputs, so rubric development should be iterative with experts"
+      ],
+      "answer": [3],
+      "explanation": "Graders need criteria to grade, but grading outputs reveals what criteria they actually care about, so criteria cannot be fully fixed up front. Freezing a rubric before seeing outputs bakes in guesses."
+    },
+    {
+      "id": "team-roles-and-process-2",
+      "node": "team-roles-and-process",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "After a prompt tweak, a regression reached production unnoticed. In the post-mortem, nobody can say who was responsible for the eval set, who could have blocked the release, or when judges were last recalibrated. Evals were maintained by whoever last edited the prompt.",
+      "question": "What is the best structural fix?",
+      "options": [
+        "Hire a vendor to run the evals, so that internal responsibility for eval quality is no longer needed",
+        "Document roles for dataset, rubric, judge calibration and release gating, with a named owner who can block releases",
+        "Run the full suite on every commit and every night, so regressions are caught sooner, without changing who owns it",
+        "Ask the prompt author to review their own changes more carefully and add a checklist to the pull request"
+      ],
+      "answer": [1],
+      "explanation": "The failure is diffuse ownership, so the fix is clear, written roles and authority, such as a RACI with a named owner. Running more often or self-review leaves the ownership gap and the lack of independent review unaddressed."
+    },
+    {
+      "id": "team-roles-and-process-3",
+      "node": "team-roles-and-process",
+      "level": "L3",
+      "type": "single",
+      "question": "Which event is the best trigger for an unscheduled review of judge calibration and release thresholds?",
+      "options": [
+        "The calendar date of the next planned review, since a fixed cadence keeps calibration up to date",
+        "A change to the colour scheme or layout of the eval dashboard, because readers may then misread the results",
+        "The judge model being upgraded or deprecated, or an incident revealing a failure the suite missed",
+        "A new team member joining the project, because they bring fresh views on what the thresholds should be"
+      ],
+      "answer": [2],
+      "explanation": "Changes to the judge or evidence that the suite misses real failures undermine the validity of existing calibration and thresholds. A planned review date is a scheduled trigger, not an unscheduled one."
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "branch": "01-foundations",
+  "title": "Foundations",
+  "questions": [
+    {
+      "id": "calibration-and-uncertainty-1",
+      "node": "calibration-and-uncertainty",
+      "level": "L1",
+      "type": "single",
+      "question": "What does it mean for a probabilistic classifier to be well calibrated?",
+      "options": [
+        "It ranks nearly every positive example above nearly every negative example.",
+        "Its predicted class labels are correct for most examples on a held-out set.",
+        "Its predicted probabilities are spread widely between 0 and 1 rather than clustered.",
+        "Among cases given a probability near p, about a fraction p are positive."
+      ],
+      "answer": [3],
+      "explanation": "Calibration is about whether stated confidence matches observed frequency. Ranking quality (AUC) and accuracy are separate properties: a model can rank perfectly yet output probabilities that are systematically too high or too low."
+    },
+    {
+      "id": "calibration-and-uncertainty-2",
+      "node": "calibration-and-uncertainty",
+      "level": "L2",
+      "type": "single",
+      "question": "Model A has a lower Brier score than model B on the same test set. Why can you not conclude that A is better calibrated?",
+      "options": [
+        "Brier score mixes calibration with discrimination and noise, so a sharper but less calibrated model can score lower.",
+        "Brier score measures only ranking quality and ignores the size of the predicted probabilities, so it cannot reflect calibration.",
+        "Brier score can be computed only on the training data, so any comparison on a held-out test set is invalid.",
+        "Brier score is defined only for logistic regression models, so it cannot be applied to other families such as forests."
+      ],
+      "answer": [0],
+      "explanation": "Brier score (like log loss) mixes calibration, resolution and irreducible uncertainty, so it is not a pure calibration measure. It does use the predicted probabilities, so the claim that it only measures ranking is wrong; reliability diagrams or binned calibration error isolate calibration better."
+    },
+    {
+      "id": "calibration-and-uncertainty-3",
+      "node": "calibration-and-uncertainty",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A neural network for loan default has an excellent AUC, but of the applicants it scores near 0.9, only about 65 percent actually default. The business wants to treat the scores as probabilities to compute expected loss. The team has a training set and a separate held-out set.",
+      "question": "What is the most appropriate next step?",
+      "options": [
+        "Fit the calibrator on the same training set the network saw, since that set has the most examples and gives the smoothest mapping.",
+        "Fit a sigmoid or isotonic calibrator on held-out data, not the training data, then check a reliability diagram on unseen data.",
+        "Retrain the network to push AUC higher, since better ranking implies that the probabilities will follow.",
+        "Use the scores as they are, because a high AUC shows the probabilities can be read at face value."
+      ],
+      "answer": [1],
+      "explanation": "The model ranks well but is overconfident, which a calibration step can fix. The calibrator must be fit on data independent of the model's training, otherwise it learns the model's training-set overconfidence; a higher AUC says nothing about whether probabilities match frequencies."
+    },
+    {
+      "id": "calibration-and-uncertainty-4",
+      "node": "calibration-and-uncertainty",
+      "level": "L1",
+      "type": "single",
+      "question": "A language model is well calibrated on multiple-choice questions in a familiar format. What is the sensible conclusion about its confidence on open-ended generation or very different tasks?",
+      "options": [
+        "It will be equally well calibrated, since calibration is a fixed property of the model.",
+        "It will be even better calibrated, because open-ended generation gives the model more room to express uncertainty.",
+        "Its confidence should be dismissed there without testing, because calibration can only ever be measured on multiple choice.",
+        "It has to be checked separately, because calibration measured in one setting need not transfer to new tasks or formats."
+      ],
+      "answer": [3],
+      "explanation": "Calibration is measured in a specific distribution and format, and evidence suggests it generalizes only partially to new tasks. Assuming it carries over is the failure mode; it can be measured elsewhere, for example by checking confidence against answer correctness, so dismissal without testing is also wrong."
+    },
+    {
+      "id": "classical-ml-validation-1",
+      "node": "classical-ml-validation",
+      "level": "L1",
+      "type": "single",
+      "question": "Why does reporting the best cross-validation score from a hyperparameter grid search tend to overstate performance, and what fixes it?",
+      "options": [
+        "Each fold trains on less data than the final model, so CV always overstates quality, and using many more folds removes that bias entirely.",
+        "Grid search leaks the test labels directly into the model weights, and shuffling the data before each fold is what fixes it.",
+        "Unstratified folds inflate the average score across the grid, and stratifying the folds is what fixes the optimism.",
+        "The winner was picked for scoring best on those same folds, so its score is optimistic; nested CV does selection in an inner loop."
+      ],
+      "answer": [3],
+      "explanation": "Model selection itself overfits: picking the maximum over many configurations on the same folds builds in optimism, which nested cross-validation removes by separating selection from scoring. Training on less data per fold usually biases CV pessimistically, not optimistically."
+    },
+    {
+      "id": "classical-ml-validation-2",
+      "node": "classical-ml-validation",
+      "level": "L2",
+      "type": "single",
+      "question": "Two classifiers were each trained once and scored on the same held-out test set of a few thousand items. Which approach fits testing whether the accuracy gap is real?",
+      "options": [
+        "A two-sample t-test on the two overall accuracy values, treating them as independent samples drawn separately.",
+        "A Friedman test with post-hoc comparisons, which is the standard tool for a single shared test set.",
+        "McNemar's test on the items where exactly one of the two models is correct, the only informative items.",
+        "No test is needed, since both models were scored on identical items and the gap is therefore exact."
+      ],
+      "answer": [2],
+      "explanation": "For two models on one test set, a paired test on the discordant items such as McNemar fits; Friedman and Wilcoxon-style tests are for comparisons across many datasets. Sharing the same items does not make the gap exact, because the items are still a sample."
+    },
+    {
+      "id": "classical-ml-validation-3",
+      "node": "classical-ml-validation",
+      "level": "L2",
+      "type": "single",
+      "question": "A fraud dataset has 0.5 percent positives, and plain unshuffled k-fold produces a fold with no fraud cases at all. Which fix addresses this?",
+      "options": [
+        "Use stratified folds so each fold keeps roughly the overall class proportions.",
+        "Oversample the fraud class on the whole dataset first, then split into folds.",
+        "Use a time-series splitter, which guarantees positives in every fold.",
+        "Use the same integer random_state for every fold so that the folds stay comparable."
+      ],
+      "answer": [0],
+      "explanation": "Stratified splitting preserves the rare-class proportion in each fold. Oversampling before splitting would copy positives into both training and validation folds, which is a leak, and a time-series splitter solves a different problem (temporal order)."
+    },
+    {
+      "id": "classical-ml-validation-4",
+      "node": "classical-ml-validation",
+      "level": "L1",
+      "type": "single",
+      "question": "Why can a deployed model suffer from dataset shift without any error or crash?",
+      "options": [
+        "Shifted inputs always raise validation exceptions, but those exceptions are usually suppressed by default in production.",
+        "Dataset shift changes the stored model weights, which is why predictions drift even when the serving code never changes.",
+        "It keeps producing predictions on shifted inputs, so quality can degrade silently without input or outcome monitoring.",
+        "Dataset shift affects only the training data, so a model that is already trained and deployed cannot be harmed by it."
+      ],
+      "answer": [2],
+      "explanation": "A trained model has no built-in awareness that inputs differ from its training distribution, so it still returns outputs and failure is silent. Weights do not change at inference; the world around the model does, which is why monitoring inputs and outcomes matters."
+    },
+    {
+      "id": "data-splits-and-leakage-1",
+      "node": "data-splits-and-leakage",
+      "level": "L1",
+      "type": "single",
+      "question": "Which description best defines data leakage in model evaluation?",
+      "options": [
+        "Information unavailable at prediction time shaping how the model is built or evaluated, inflating the estimate.",
+        "A model memorising its training set, shown by a large gap between its training accuracy and its test accuracy.",
+        "The test labels being published on the internet after the evaluation is finished, so later models can train on them.",
+        "Using a validation set that is larger than the training set when tuning hyperparameters for the final model."
+      ],
+      "answer": [0],
+      "explanation": "Leakage means the estimate benefits from information that will not exist at deployment. Overfitting is a different problem that a clean test set honestly exposes, whereas leakage hides it by making the test estimate unreliable."
+    },
+    {
+      "id": "data-splits-and-leakage-2",
+      "node": "data-splits-and-leakage",
+      "level": "L2",
+      "type": "single",
+      "question": "A pipeline selects the best features using all 200 samples, then cross-validates on purely random binary labels and reports accuracy around 0.76. What does this show?",
+      "options": [
+        "A leak: random labels carry no signal, so well-above-chance accuracy means selection saw evaluation-fold data.",
+        "The classifier found weak but real signal in the features, and adding more features would strengthen it further.",
+        "Ordinary sampling noise at 200 samples, so no bug is implied and the 0.76 can be reported as a genuine result.",
+        "Evidence that the labels were not truly random, which makes the whole dataset unusable for evaluation."
+      ],
+      "answer": [0],
+      "explanation": "With random labels the expected accuracy is about 0.5, and the noise at 200 samples is far too small to give 0.76. Selecting features before splitting lets test-fold information shape the model; putting selection inside a pipeline fitted per fold brings accuracy back to chance."
+    },
+    {
+      "id": "data-splits-and-leakage-3",
+      "node": "data-splits-and-leakage",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A team has 40,000 chat transcripts from 500 users and wants to estimate how well an intent classifier will do on customers it has never seen. Each user contributed about 80 transcripts with similar phrasing and topics.",
+      "question": "How should the data be split for evaluation?",
+      "options": [
+        "Shuffle all transcripts and split randomly, so train and test have matching distributions.",
+        "Stratify by intent label but allow each user on both sides, since labels are what matter.",
+        "Group by user, so every user's transcripts fall entirely in either train or test.",
+        "Put the earliest transcripts of every user in train and the latest of every user in test."
+      ],
+      "answer": [2],
+      "explanation": "The goal is performance on new users, so no user may appear on both sides; otherwise the model is rewarded for recognising individual styles. Random and per-user chronological splits both leak user identity, though the latter also addresses time."
+    },
+    {
+      "id": "data-splits-and-leakage-4",
+      "node": "data-splits-and-leakage",
+      "level": "L2",
+      "type": "multi",
+      "question": "Which of the following introduce leakage into an evaluation? Select all that apply.",
+      "options": [
+        "Fitting a feature scaler on the full dataset before splitting into train and test sets.",
+        "Fitting an imputer only on the training portion of each fold, inside a pipeline.",
+        "Randomly shuffling time-ordered records before splitting, when the model will predict future events.",
+        "Tuning hyperparameters by cross-validation within the training set and scoring the test set once at the end.",
+        "Keeping all rows belonging to one patient on the same side of the split."
+      ],
+      "answer": [0, 2],
+      "explanation": "Fitting preprocessing on all data lets test statistics influence training, and shuffling temporal data lets the model learn from the future. The other three are recommended practices: per-fold fitting, a single final test, and grouped splitting."
+    },
+    {
+      "id": "error-analysis-1",
+      "node": "error-analysis",
+      "level": "L2",
+      "type": "single",
+      "question": "A team wants to understand why its LLM assistant fails. Which way of building failure categories is most useful?",
+      "options": [
+        "Fix a taxonomy from the product specification first, then assign each failure to one of its predefined categories.",
+        "Ask another LLM to invent a taxonomy from the task description, without showing it any real failure examples.",
+        "Read real failures, write a free-text note for each, then cluster the notes into categories that emerge.",
+        "Group failures by the benchmark's built-in subject labels and use those labels as the failure categories."
+      ],
+      "answer": [2],
+      "explanation": "Bottom-up categories reflect what actually goes wrong, including failure modes nobody predicted. A predefined taxonomy or one invented without looking at real outputs tends to miss them, and subject labels describe the data rather than the failure."
+    },
+    {
+      "id": "error-analysis-2",
+      "node": "error-analysis",
+      "level": "L2",
+      "type": "single",
+      "question": "How much failure data should you read during error analysis, and when can you stop?",
+      "options": [
+        "Read a fixed small number such as 10 failures, since more cannot change the picture.",
+        "Keep reading until additional failures stop revealing new kinds of problems.",
+        "Stop as soon as one category covers most failures, whatever else remains unread.",
+        "Read every failure no matter how large the set, because skipping any can hide a category."
+      ],
+      "answer": [1],
+      "explanation": "The stopping rule is saturation: when new examples no longer teach you anything new, further reading has diminishing returns. A fixed tiny count or stopping at the first big category risks missing rarer but important failures, while reading everything is rarely practical."
+    },
+    {
+      "id": "error-analysis-3",
+      "node": "error-analysis",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team repeatedly reads all failures on its 500-example dev set, edits the prompt to fix each one it sees, and watches the dev accuracy rise from 78 to 91 percent. It plans to report 91 percent as the expected production quality.",
+      "question": "What is the main risk, and what is the best remedy?",
+      "options": [
+        "There is no real risk, since every failure that was fixed was a genuine failure of the system on real inputs.",
+        "The risk is that 500 examples is too few to compute accuracy at all, so add more dev examples and keep reading them all.",
+        "The risk is that prompts cannot be edited after reading outputs, so freeze the prompt and redo the analysis blind.",
+        "The prompt is overfit to the examples it has seen; confirm the gains on fresh, unseen held-out examples and keep some data unread."
+      ],
+      "answer": [3],
+      "explanation": "Eyeballing and then patching specific examples overfits the eval set, so the dev score overstates real performance. Confirming the gains on a fresh holdout, and keeping some examples unseen, gives an honest estimate; reading outputs itself is necessary and fine."
+    },
+    {
+      "id": "error-analysis-4",
+      "node": "error-analysis",
+      "level": "L3",
+      "type": "single",
+      "question": "A team writes detailed rubric criteria for an LLM-judged eval before looking at any outputs and never revises them. What is the main weakness?",
+      "options": [
+        "Detailed rubrics always make an LLM judge less accurate than a single overall quality score, on any task.",
+        "Rubrics written before any outputs are seen cannot be applied by an LLM judge at all, because it needs examples.",
+        "Criteria are partly discovered by reading outputs, so criteria fixed up front miss failure modes seen only later.",
+        "The only weakness is cost, because the time spent writing and maintaining a rubric grows with its number of criteria."
+      ],
+      "answer": [2],
+      "explanation": "People often only know what they want after seeing real outputs, so criteria should be revised iteratively, and judges should still be validated against human labels. Rubrics are not inherently harmful or unusable; the problem is freezing them before learning from the data."
+    },
+    {
+      "id": "evaluation-mindset-1",
+      "node": "evaluation-mindset",
+      "level": "L1",
+      "type": "single",
+      "question": "Why should an LLM benchmark score be treated as an estimate rather than a fact?",
+      "options": [
+        "Benchmark scores are always rounded to whole numbers, which hides the true value by a few tenths of a point.",
+        "Benchmarks add random noise to scores on purpose, so that models cannot overfit to the exact questions.",
+        "The questions are a finite sample of the possible questions, so the score carries sampling error.",
+        "Models change their weights slightly each time a question is asked, so repeated runs are never comparable."
+      ],
+      "answer": [2],
+      "explanation": "Evals behave like experiments: a different sample of questions would give a somewhat different score, so a single number comes with uncertainty. Weights are fixed at inference time, and rounding is a minor issue compared with sampling error."
+    },
+    {
+      "id": "evaluation-mindset-2",
+      "node": "evaluation-mindset",
+      "level": "L1",
+      "type": "multi",
+      "question": "Which of the following can move a reported benchmark score without changing the model being evaluated? Select all that apply.",
+      "options": [
+        "The decoding temperature used when sampling.",
+        "The wording and format of the prompt template.",
+        "Replacing the model with a differently trained model.",
+        "The random seed used when sampling.",
+        "The calendar date on which the benchmark paper was published."
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Decoding settings, prompt format and seeds (and also the hardware and software stack) can shift scores for the same model, which is why they must be reported. Swapping the model changes the thing under test, and a publication date has no effect on measured scores."
+    },
+    {
+      "id": "evaluation-mindset-3",
+      "node": "evaluation-mindset",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "A benchmark named GeneralReasoning-Bench consists of 800 short grade-school arithmetic word problems with numeric answers. Model X scores 94 percent, and a press release says it 'reasons at a human level'.",
+      "question": "What is the best critique of the claim?",
+      "options": [
+        "The claim is sound, because a score above 90 percent on any named benchmark demonstrates the capability in its name.",
+        "The score supports a claim about arithmetic word problems, not the broader construct of general reasoning in the name.",
+        "The only problem is sample size: 800 questions is too few to estimate accuracy, so no claim about the model is supportable.",
+        "Word problems cannot measure anything about reasoning, so the score carries no information at all about the model."
+      ],
+      "answer": [1],
+      "explanation": "Benchmarks are proxies: a high score shows progress on what the items actually test, not necessarily on the broad construct in the title (construct validity). It is informative about arithmetic word problems, so calling it entirely meaningless is also wrong."
+    },
+    {
+      "id": "llm-basics-for-evaluators-1",
+      "node": "llm-basics-for-evaluators",
+      "level": "L1",
+      "type": "single",
+      "question": "In an agentic request with tools and extended thinking, what counts toward the context window?",
+      "options": [
+        "Only the latest user message, because earlier turns are summarised and kept outside the window.",
+        "All content the model can reference, including its own output and thinking tokens.",
+        "User messages and model replies, but not the system prompt or the tool definitions it was given.",
+        "Only the input tokens, since the model's own generated output is counted against a separate limit."
+      ],
+      "answer": [1],
+      "explanation": "The window holds all content the model may attend to, including its own earlier output and tool traffic. Counting only the user message is a common mistake that leads to overflow or silent truncation, and accuracy can degrade as token count grows."
+    },
+    {
+      "id": "llm-basics-for-evaluators-2",
+      "node": "llm-basics-for-evaluators",
+      "level": "L1",
+      "type": "single",
+      "question": "How does top-p (nucleus) sampling differ from greedy decoding?",
+      "options": [
+        "Top-p always picks the most probable token, while greedy samples from a wider set of likely tokens.",
+        "Top-p samples from the smallest set of tokens covering probability p; greedy takes the single top token.",
+        "Top-p changes the model's weights during generation to favour likely tokens, while greedy leaves them fixed.",
+        "Top-p keeps the p most probable tokens by count, so p is a number of tokens rather than a probability."
+      ],
+      "answer": [1],
+      "explanation": "Greedy decoding is deterministic given the logits, whereas top-p restricts but then randomly samples from a probability mass, trading determinism for diversity. Decoding never alters weights, and p is a cumulative probability threshold rather than a token count."
+    },
+    {
+      "id": "llm-basics-for-evaluators-3",
+      "node": "llm-basics-for-evaluators",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "An eval harness calls a hosted model at temperature 0 on 300 test prompts. Re-running the identical job a day later shifts the pass rate by a couple of points, and nobody changed the code or prompts.",
+      "question": "What is the soundest interpretation and response?",
+      "options": [
+        "The harness has a bug, because temperature 0 makes decoding fully deterministic, so the fault must be in the code.",
+        "The provider is ignoring temperature, so setting top-p to 1.0 will restore exact reproducibility of outputs.",
+        "Temperature 0 is no reproducibility guarantee on a hosted stack; log the full configuration and repeat runs to measure variance.",
+        "The difference must come from a model version change, so pinning the model name is sufficient for reproducibility."
+      ],
+      "answer": [2],
+      "explanation": "Hosted serving can vary through batching, numerical kernels and backend changes, so even greedy settings are not guaranteed identical. The remedy is to log the full configuration and treat results statistically; pinning only a name does not capture the rest of the stack."
+    },
+    {
+      "id": "ml-metrics-1",
+      "node": "ml-metrics",
+      "level": "L1",
+      "type": "single",
+      "question": "A binary dataset has 2 percent positives. What accuracy and balanced accuracy does a classifier that always predicts negative get?",
+      "options": [
+        "98 percent accuracy and 50 percent balanced accuracy.",
+        "98 percent accuracy and 98 percent balanced accuracy.",
+        "2 percent accuracy and 50 percent balanced accuracy.",
+        "50 percent accuracy and 50 percent balanced accuracy."
+      ],
+      "answer": [0],
+      "explanation": "The constant-negative model is right on 98 percent of cases, so accuracy looks excellent, yet it recalls none of the positives. Balanced accuracy averages per-class recall and falls to chance, 1 over the number of classes, exposing the failure."
+    },
+    {
+      "id": "ml-metrics-2",
+      "node": "ml-metrics",
+      "level": "L2",
+      "type": "single",
+      "question": "A rare-event detector reaches a ROC-AUC of 0.97, yet at the chosen threshold most of its alerts are false alarms. Which explanation and report fit best?",
+      "options": [
+        "ROC-AUC measures precision directly, so the threshold must have been mis-set; the team should report plain accuracy instead.",
+        "A tiny false positive rate over many negatives can still mean many false alarms; report precision and a PR curve.",
+        "A ROC-AUC above 0.95 guarantees high precision, so the high false-alarm rate must come from mislabelled alerts.",
+        "ROC-AUC is deflated by rare positives, so the real performance is better than 0.97 and no extra report is needed."
+      ],
+      "answer": [1],
+      "explanation": "When negatives vastly outnumber positives, a small false positive rate yields a large absolute count of false alarms, so precision can be low even with a strong ROC curve. Precision-recall views reflect this; ROC-AUC says nothing directly about precision."
+    },
+    {
+      "id": "ml-metrics-3",
+      "node": "ml-metrics",
+      "level": "L2",
+      "type": "single",
+      "question": "For a screening task where missing a true case is much worse than raising a false alarm, how should F-beta be set?",
+      "options": [
+        "Use beta below 1, such as 0.5, which weights recall more heavily than precision.",
+        "Use beta equal to 1, since F1 already encodes unequal error costs.",
+        "Use beta above 1, such as 2, which weights recall more than precision.",
+        "Beta never affects which model ranks first, so the choice is cosmetic."
+      ],
+      "answer": [2],
+      "explanation": "F-beta treats recall as beta times as important as precision, so recall-critical tasks use beta above 1. A beta below 1 does the opposite, and different betas can change which model or threshold looks best."
+    },
+    {
+      "id": "ml-metrics-4",
+      "node": "ml-metrics",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A logistics team predicts delivery times and will quote customers a promised date. A late delivery is far costlier than an early one, and the goal is for about 90 percent of deliveries to arrive by the promised time.",
+      "question": "Which scoring rule best matches this decision?",
+      "options": [
+        "Squared error, which rewards accurate estimates of the mean delivery time and penalises large misses heavily.",
+        "Absolute error, which targets the median delivery time and treats early and late misses symmetrically.",
+        "R-squared of the mean prediction, which summarises how much delivery-time variance the model explains overall.",
+        "Pinball (quantile) loss at the 0.9 quantile, which targets the 90th percentile of delivery time."
+      ],
+      "answer": [3],
+      "explanation": "The metric should encode the cost model: squared error targets the mean, absolute error the median, and pinball loss at a chosen quantile targets that quantile. A promise that holds 90 percent of the time is exactly the 0.9 quantile of delivery time."
+    },
+    {
+      "id": "nondeterminism-and-variance-1",
+      "node": "nondeterminism-and-variance",
+      "level": "L3",
+      "type": "single",
+      "question": "Eval variance can be split into variance from which questions were sampled and variance from random generation for a fixed question. What does resampling each question K times reduce?",
+      "options": [
+        "Both components equally, since every question is then measured more precisely.",
+        "Only generation variance within questions (about 1/K, diminishing returns); question-sampling variance remains.",
+        "Only the question-sampling variance, since more outputs per question better approximate the population of questions.",
+        "Neither, because variance reduction requires more distinct questions rather than more samples per question."
+      ],
+      "answer": [1],
+      "explanation": "Repeated generation on the same questions averages away generation noise but does not change which questions were drawn, so the question-sampling component stays and only more distinct questions reduce it. That is why K has diminishing returns."
+    },
+    {
+      "id": "nondeterminism-and-variance-2",
+      "node": "nondeterminism-and-variance",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "An unattended agent resolves refund requests and succeeds on any given trial with probability 0.75, independently across trials. A vendor deck reports a pass@5 above 99 percent.",
+      "question": "Which metric better reflects whether the agent can run unattended, and how does it behave as k grows?",
+      "options": [
+        "pass@k, since it rises with k and shows that the agent can eventually succeed on any given task.",
+        "pass^k, which also rises with k because additional trials give the agent more chances to succeed.",
+        "pass^k, the chance all k trials succeed, which falls as k grows (0.75 cubed is about 42 percent).",
+        "Either metric, because they converge to the same value once per-trial success reaches 75 percent."
+      ],
+      "answer": [2],
+      "explanation": "Unattended use needs every run to work, which is pass^k and decays as p to the k. pass@k asks whether at least one of k attempts succeeds, which suits cases like a developer picking the best suggestion, and it can look excellent while the agent is unreliable."
+    },
+    {
+      "id": "nondeterminism-and-variance-3",
+      "node": "nondeterminism-and-variance",
+      "level": "L3",
+      "type": "single",
+      "question": "When estimating pass@k from n >= k samples with c correct, why is 1 - C(n-c, k)/C(n, k) preferred to computing 1 - (1 - c/n)^k?",
+      "options": [
+        "The plug-in form cannot be computed unless n equals k, since estimating c/n needs exactly k samples per question.",
+        "The combinatorial form actually measures pass^k, which requires all k drawn samples to be correct, not just one.",
+        "The two forms give identical values, and the combinatorial one is simply faster to compute for large n.",
+        "Plugging a noisy estimate of p into a nonlinear function gives a biased value; the combinatorial form is unbiased."
+      ],
+      "answer": [3],
+      "explanation": "Substituting an estimated p into 1 - (1 - p)^k is biased because the function is nonlinear in p, while the combinatorial estimator is unbiased for the probability that at least one of k drawn samples is correct. It still measures pass@k, not pass^k."
+    },
+    {
+      "id": "nondeterminism-and-variance-4",
+      "node": "nondeterminism-and-variance",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "Two hosted models differ by about 1 point on a 400-question benchmark. Each was run once at temperature 0, and the team picked the higher scorer, noting that temperature 0 is deterministic.",
+      "question": "What is the soundest critique and fix?",
+      "options": [
+        "Temperature 0 can still vary run to run on hosted systems; repeat both models, compare paired, and size repeats to the gap.",
+        "The single runs are fine because temperature 0 makes outputs identical, so only the number of questions needs to be enlarged.",
+        "Rerun only the questions the lower-scoring model got wrong until they pass, to confirm its true ability against the winner.",
+        "Lower the temperature further to a tiny positive value, which removes any remaining variance from the hosted system."
+      ],
+      "answer": [0],
+      "explanation": "A 1-point gap is easily within run-to-run and question-sampling noise, and hosted temperature-0 output can still vary. Repeating, pairing and sizing the number of repeats to the difference you need to detect is the sound design; rerunning only failures is flaky-test behaviour that biases results."
+    },
+    {
+      "id": "software-testing-fundamentals-1",
+      "node": "software-testing-fundamentals",
+      "level": "L1",
+      "type": "single",
+      "question": "In the test pyramid model, how should automated tests be distributed?",
+      "options": [
+        "Mostly end-to-end tests, with a thin layer of unit tests, because they exercise the real system.",
+        "An equal number of tests at every layer, so each layer is covered evenly.",
+        "Mostly manual exploratory tests, with automation limited to a single smoke test.",
+        "Many small fast unit tests, fewer coarser integration tests, and very few end-to-end tests."
+      ],
+      "answer": [3],
+      "explanation": "The pyramid puts the bulk of tests where they are fast, cheap and stable, with few slow, brittle end-to-end tests. The inverted ice-cream-cone shape (mostly end-to-end tests) is the classic anti-pattern that gives slow, flaky suites."
+    },
+    {
+      "id": "software-testing-fundamentals-2",
+      "node": "software-testing-fundamentals",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "An LLM-powered ticket-routing service has only end-to-end tests that call a live model with real tickets and assert exact route names. The suite is slow, costs money, and fails intermittently even on commits that touch only the parsing code.",
+      "question": "What restructuring is most appropriate?",
+      "options": [
+        "Unit-test parsing and prompt building deterministically, add mocked-model contract tests, and keep a few live tests judged by pass rate.",
+        "Add automatic retries to every end-to-end test until it passes, so that intermittent failures stop blocking commits on the main branch.",
+        "Set temperature to 0 and keep the suite exactly as it is, since that makes every end-to-end test fully deterministic.",
+        "Delete the live-model tests entirely and rely on mocks, since nondeterministic behaviour cannot be tested in any useful way."
+      ],
+      "answer": [0],
+      "explanation": "Layers that do not involve the model can be tested deterministically and cheaply, mocks check the contract with the model, and only a thin live layer needs statistical thresholds. Retrying until pass hides real flakiness, and temperature 0 does not guarantee determinism."
+    },
+    {
+      "id": "software-testing-fundamentals-3",
+      "node": "software-testing-fundamentals",
+      "level": "L3",
+      "type": "single",
+      "question": "Which design is most sound for a regression test guarding a prompt change in an LLM feature?",
+      "options": [
+        "Run both prompts once on the case set and require byte-identical outputs on every case, flagging any difference.",
+        "Run both prompts repeatedly on one fixed case set, compare per-case pass rates, and flag drops beyond a tolerance.",
+        "Run the new prompt once on a handful of recent cases and approve it if the outputs look right to the author.",
+        "Compare one aggregate accuracy figure from a single run of each prompt against a fixed target accuracy number."
+      ],
+      "answer": [1],
+      "explanation": "Outputs vary between runs, so exact-output comparison fails spuriously and a single run cannot separate a real regression from noise. A fixed paired case set with repeats and tolerances catches regressions on individual cases that a single average could hide."
+    },
+    {
+      "id": "statistical-inference-1",
+      "node": "statistical-inference",
+      "level": "L1",
+      "type": "single",
+      "question": "Which data does McNemar's test use to compare two classifiers scored on the same test items?",
+      "options": [
+        "Only the items that both models get wrong.",
+        "Only the items that both models get right, since agreement shows reliability.",
+        "All items equally, via the difference of the overall accuracies and a pooled standard error.",
+        "Only the items where one model is correct and the other is wrong."
+      ],
+      "answer": [3],
+      "explanation": "McNemar's test is paired and depends only on the discordant pairs, because items where both models agree carry no information about which model is better. Using all items with a pooled standard error treats the models as independent."
+    },
+    {
+      "id": "statistical-inference-2",
+      "node": "statistical-inference",
+      "level": "L2",
+      "type": "scenario",
+      "scenario": "An eval has 200 items. Model A scores 3 points higher than model B, both were run once on the same items, and the two models disagree on about 15% of items.",
+      "question": "What is the best conclusion?",
+      "options": [
+        "Inconclusive: the paired 95% CI is about plus or minus 5 points and includes zero; a 3-point gap needs roughly 1,000+ items.",
+        "A is better, because any gap of more than two points is practically significant regardless of the sample size or the noise.",
+        "A is better, because using the same items means paired scoring removes all of the statistical uncertainty in the comparison.",
+        "The result is inconclusive, and no number of additional items could ever make such a comparison conclusive, whatever its size."
+      ],
+      "answer": [0],
+      "explanation": "Pairing narrows the interval by cancelling question difficulty, but with about 15% disagreement the paired 95% interval on 200 items is roughly 5 points either side, so a 3-point gap is within plausible noise. Detecting such a gap with good power takes several times more items, and more data can resolve it, so claiming it could never be resolved is also wrong."
+    },
+    {
+      "id": "statistical-inference-3",
+      "node": "statistical-inference",
+      "level": "L2",
+      "type": "single",
+      "question": "An eval has 1,000 questions drawn from 100 passages, ten per passage. What goes wrong if standard errors are computed as if questions were independent?",
+      "options": [
+        "Questions from one passage are correlated, so the naive standard error is too small and the intervals too narrow.",
+        "The standard error is too large, since correlated questions add redundant variance and make the intervals too wide.",
+        "Nothing changes, because the standard error depends only on the total number of questions in the eval.",
+        "Only the point estimate of accuracy is biased, while the confidence interval around it stays valid."
+      ],
+      "answer": [0],
+      "explanation": "Correlated questions carry less independent information than 1,000 separate ones, so ignoring clustering understates uncertainty. Clustered standard errors correct for this; the point estimate itself is not what is affected."
+    },
+    {
+      "id": "statistical-inference-4",
+      "node": "statistical-inference",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team compares a new prompt with the baseline across 36 dataset-metric combinations and runs a significance test at alpha 0.05 for each. Three tests come out significant, and the team reports a win for the new prompt.",
+      "question": "What is the right critique?",
+      "options": [
+        "No issue: each test used the conventional 0.05 level, so the whole family of results is controlled at that level as well.",
+        "At 36 tests and 0.05, about two false positives are expected by chance, so hits need multiplicity correction or fresh-data confirmation.",
+        "Report only the three significant comparisons, since the non-significant ones are uninformative about the prompts.",
+        "The problem depends only on dataset size, so smaller datasets need a stricter alpha and larger ones need no correction."
+      ],
+      "answer": [1],
+      "explanation": "Each test controls its own false positive rate, but across many tests the chance of at least one spurious hit grows, and 3 of 36 is close to what chance alone could give. Selective reporting of the hits would make this worse, and multiplicity depends on the number of tests, not dataset size."
+    },
+    {
+      "id": "test-oracle-problem-1",
+      "node": "test-oracle-problem",
+      "level": "L2",
+      "type": "single",
+      "question": "For a free-form summarisation task, when is a partial (property-based) oracle preferable to comparing with a single reference answer?",
+      "options": [
+        "When the task has exactly one correct answer, since a property check is then more precise than comparing with a reference.",
+        "When many outputs are acceptable, so properties such as format, required entities and length can be checked cheaply.",
+        "When you need a complete verdict on overall quality, since properties cover every aspect of correctness in a summary.",
+        "Never; a partial oracle gives weaker guarantees and should not be used in place of a reference, however many outputs are valid."
+      ],
+      "answer": [1],
+      "explanation": "With non-unique correct outputs an exact-match reference produces false failures, so property checks give a cheap, deterministic partial verdict. They do not certify full quality, which is why they are partial, but that does not make them useless."
+    },
+    {
+      "id": "test-oracle-problem-2",
+      "node": "test-oracle-problem",
+      "level": "L2",
+      "type": "single",
+      "question": "For a question-answering system, which proposed metamorphic relation is NOT a valid invariance?",
+      "options": [
+        "Paraphrase the question while keeping its meaning; the answer should stay the same.",
+        "Reorder the options of a multiple-choice question; the content of the chosen answer should stay the same.",
+        "Add irrelevant leading whitespace to the question; the answer should stay the same.",
+        "Replace 'before' with 'after' in the question; the answer should stay the same."
+      ],
+      "answer": [3],
+      "explanation": "Swapping 'before' and 'after' changes the meaning, so the correct answer may change and the relation would raise false alarms. The other three transformations preserve meaning, which is what makes a relation a legitimate invariance."
+    },
+    {
+      "id": "test-oracle-problem-3",
+      "node": "test-oracle-problem",
+      "level": "L3",
+      "type": "scenario",
+      "scenario": "A team wants to gate its CI on an LLM judge that grades summaries pass or fail. The judge is a strong, widely used model that gave sensible verdicts on ten examples the team skimmed, and it comes from the same model family that writes the summaries.",
+      "question": "What evidence is needed before the judge can block merges?",
+      "options": [
+        "Agreement with hand labels, including false-pass and false-fail rates, plus checks for verbosity bias and self-family favouritism.",
+        "Nothing more, since a strong judge giving sensible verdicts on ten cases is enough evidence to use it for gating.",
+        "Run the judge twice on every case and confirm it repeats its own verdicts, which shows that it is accurate enough to gate.",
+        "Switch to a 1 to 10 scale and gate on a cutoff, since finer-grained scores are more reliable than a pass or fail verdict."
+      ],
+      "answer": [0],
+      "explanation": "An LLM judge is a pseudo-oracle whose errors and biases (position, verbosity, self-preference) must be measured against human labels before it gates anything. Consistency across repeats shows the judge is stable, not that it is correct."
+    }
+  ]
+}
