@@ -21,6 +21,8 @@ Evaluation (statistical quality measurement) and testing (pass/fail engineering 
 | `tools/build_deck.py` | Builds the deck into `deck/build/` (gitignored) as `deck.html` and `deck.pptx` |
 | `quiz/` | Self-test quiz: static page plus one JSON question file per branch (see [Quiz](#quiz)) |
 | `tools/validate_quiz.py` | Validates the question bank against the map |
+| `tools/publish_pages.py` | Publishes `site/` and `quiz/` to a `gh-pages` branch for GitHub Pages (see [GitHub Pages](#github-pages)) |
+| `tools/pages/` | Landing-page template used by `publish_pages.py` |
 | `research/` | Sourced notes the nodes were written from |
 | `docs/practitioner-sources.md` | Curated list of practitioner sources cited by nodes |
 | `docs/audits/` | Content audits of the map |
@@ -99,6 +101,12 @@ python -m http.server 8000      # then open http://localhost:8000/quiz/
 python tools/validate_quiz.py   # check the question bank
 ```
 
+## GitHub Pages
+
+`tools/publish_pages.py` builds a `gh-pages` branch whose root holds `site/`, `quiz/`, a landing page and `.nojekyll`, side by side so the links between the site and the quiz resolve. It snapshots the committed state of `main` (rebuild the site with `tools/build_site.py` and commit first if the map or quiz changed), adds one commit to the branch or does nothing when nothing changed, and never touches your working tree. Push with `git push origin gh-pages` or `--push`, then in the repository's Settings, Pages, choose "Deploy from a branch", `gh-pages`, `/ (root)`. The site is then at `<pages-url>/`, the quiz at `<pages-url>/quiz/`.
+
+`pages.yml` also deploys `site/` alone on every push to `main`; with a branch source selected it is redundant and its deploy step may fail, so disable it.
+
 ## Rules
 
 - Durable concepts go in nodes. Volatile items go in `landscape/` with `as-of: YYYY-MM-DD`.
@@ -115,6 +123,8 @@ python tools/build_views.py --stale-days 60
 python tools/build_views.py --hours-per-week 8   # regenerate study-plan.md at a different weekly budget (default 6)
 python tools/build_deck.py               # build deck/build/deck.html and deck.pptx
 python tools/build_deck.py --check       # validate the deck sources only
+python tools/validate_quiz.py            # validate the quiz question bank
+python tools/publish_pages.py            # snapshot main's site/ and quiz/ onto gh-pages (add --push, --dry-run)
 ```
 
 CI (`.github/workflows/validate.yml`) runs all three builds on every push and pull request and attaches the built deck as a workflow artifact; `pages.yml` publishes the site from `main`, with the deck at `<site>/deck/deck.html`.
