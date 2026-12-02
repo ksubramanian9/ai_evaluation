@@ -19,6 +19,8 @@ Evaluation (statistical quality measurement) and testing (pass/fail engineering 
 | `tools/build_views.py` | Validates nodes, regenerates overview and progress, flags stale landscape entries |
 | `deck/` | Teaching deck sources: one Markdown file per slide, SVG diagrams, theme (see [Deck](#deck)) |
 | `tools/build_deck.py` | Builds the deck into `deck/build/` (gitignored) as `deck.html` and `deck.pptx` |
+| `quiz/` | Self-test quiz: static page plus one JSON question file per branch (see [Quiz](#quiz)) |
+| `tools/validate_quiz.py` | Validates the question bank against the map |
 | `research/` | Sourced notes the nodes were written from |
 | `docs/practitioner-sources.md` | Curated list of practitioner sources cited by nodes |
 | `docs/audits/` | Content audits of the map |
@@ -84,6 +86,18 @@ A slide file has frontmatter (`layout`, `title`, optional `diagram`, `nodes`, `h
 The build fails on an unknown layout, too many bullets, a missing diagram, an unknown node id, or a hard-coded colour in an SVG. It warns on slides without sources and on text likely to overflow. The `.pptx` embeds each diagram as native SVG with a PNG fallback ([ADR 0001](docs/adr/0001-svg-diagrams-native-in-pptx-with-png-fallback.md)). PowerPoint can't embed fonts, so install `deck/fonts/*.ttf` on any machine that presents the `.pptx`; the HTML deck embeds them.
 
 Present the HTML deck in a browser: `S` opens speaker notes, `F` goes full screen, and adding `?print-pdf` to the URL then printing gives a PDF.
+
+## Quiz
+
+`quiz/index.html` is a self-test with about three questions per node, tagged L1/L2/L3, in three formats (single, scenario, multi). It has a light/dark toggle that shares the site's theme setting, shows an explanation and a "Learn more" link after every answer, and remembers which questions you missed in this browser. Question files and the schema are documented in [quiz/README.md](quiz/README.md).
+
+The page loads its questions with `fetch()`, so serve the repository root over http (the "Learn more" links point at `../site/`, so build the site first):
+
+```
+python tools/build_site.py
+python -m http.server 8000      # then open http://localhost:8000/quiz/
+python tools/validate_quiz.py   # check the question bank
+```
 
 ## Rules
 

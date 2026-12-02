@@ -45,3 +45,9 @@ Glossary for this repo. Terms only; no implementation detail.
 **Diagram**: A vector figure drawn for the deck, coloured from the deck's theme.
 
 **Stage colour**: The colour of one deck section, used consistently on that section's slides and in diagrams. Each has a pastel tint for fills and a deep shade of the same hue for text, outlines and accents, since pastel alone is too faint to read.
+
+**Quiz**: A self-test web page, separate from the site and the deck, that asks questions from the question bank. Feedback and an explanation follow every answer. Progress is kept only in the learner's browser.
+
+**Question bank**: All quiz questions, held as one JSON file per branch. Every node has at least three questions. It tests durable concepts only, never landscape entries.
+
+**Question**: One quiz item, tied to exactly one node, with a level (L1, L2 or L3, the same scale as depth) and a format: single (one correct option), scenario (a short situation, then one correct option) or multi (select all that apply).

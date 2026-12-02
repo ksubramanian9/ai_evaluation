@@ -179,6 +179,7 @@ def sidebar(nodes, root, current_node=None, current_branch=None):
     parts.append(f'<a class="side-top" href="{root}nodes.html">All nodes</a>'
                  f'<a class="side-top" href="{root}path.html">Learning path</a>'
                  f'<a class="side-top" href="{root}study-plan.html">Study plan</a>'
+                 f'<a class="side-top" href="{root}../quiz/index.html">Quiz</a>'
                  f'<a class="side-top" href="{root}graph.html">Prerequisite graph</a>')
     parts.append('<div class="side-h">Branches</div>')
     for b, ns in br.items():
