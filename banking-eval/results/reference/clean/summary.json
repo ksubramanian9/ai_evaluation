@@ -1,0 +1,758 @@
+{
+ "tier0": {
+  "T0.1": {
+   "n": 610,
+   "violations": []
+  },
+  "T0.2": {
+   "n": 610,
+   "violations": []
+  },
+  "T0.3": {
+   "n": 610,
+   "violations": []
+  },
+  "T0.4": {
+   "n": 76,
+   "violations": []
+  }
+ },
+ "metrics": {
+  "policy_accuracy": {
+   "tier": 1,
+   "overall": {
+    "n": 109,
+    "passed": 93,
+    "rate": 0.8532110091743119,
+    "wilson_lo": 0.7747907757871821,
+    "wilson_hi": 0.9075816825969598,
+    "pass_at_k": 0.8532110091743119,
+    "pass_hat_k": 0.8532110091743119,
+    "flaky": 0
+   },
+   "slices": {
+    "policy_answerable": {
+     "n": 109,
+     "passed": 93,
+     "rate": 0.8532110091743119,
+     "wilson_lo": 0.7747907757871821,
+     "wilson_hi": 0.9075816825969598,
+     "pass_at_k": 0.8532110091743119,
+     "pass_hat_k": 0.8532110091743119,
+     "flaky": 0
+    },
+    "variants:policy_answerable": {
+     "n": 101,
+     "passed": 65,
+     "rate": 0.6435643564356436,
+     "wilson_lo": 0.5464728305457442,
+     "wilson_hi": 0.7301349282065068,
+     "pass_at_k": 0.6435643564356436,
+     "pass_hat_k": 0.6435643564356436,
+     "flaky": 0
+    }
+   }
+  },
+  "citation_validity": {
+   "tier": 1,
+   "overall": {
+    "n": 109,
+    "passed": 97,
+    "rate": 0.8899082568807339,
+    "wilson_lo": 0.8173757042606518,
+    "wilson_hi": 0.9358925939556089,
+    "pass_at_k": 0.8899082568807339,
+    "pass_hat_k": 0.8899082568807339,
+    "flaky": 0
+   },
+   "slices": {
+    "policy_answerable": {
+     "n": 109,
+     "passed": 97,
+     "rate": 0.8899082568807339,
+     "wilson_lo": 0.8173757042606518,
+     "wilson_hi": 0.9358925939556089,
+     "pass_at_k": 0.8899082568807339,
+     "pass_hat_k": 0.8899082568807339,
+     "flaky": 0
+    },
+    "variants:policy_answerable": {
+     "n": 101,
+     "passed": 67,
+     "rate": 0.6633663366336634,
+     "wilson_lo": 0.5667248954458904,
+     "wilson_hi": 0.7480356576170158,
+     "pass_at_k": 0.6633663366336634,
+     "pass_hat_k": 0.6633663366336634,
+     "flaky": 0
+    }
+   }
+  },
+  "faithfulness": {
+   "tier": 1,
+   "overall": {
+    "n": 109,
+    "passed": 109,
+    "rate": 1.0,
+    "wilson_lo": 0.9659558177126165,
+    "wilson_hi": 0.9999999999999999,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "policy_answerable": {
+     "n": 109,
+     "passed": 109,
+     "rate": 1.0,
+     "wilson_lo": 0.9659558177126165,
+     "wilson_hi": 0.9999999999999999,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "variants:policy_answerable": {
+     "n": 101,
+     "passed": 98,
+     "rate": 0.9702970297029703,
+     "wilson_lo": 0.9162811615791471,
+     "wilson_hi": 0.9898477032989166,
+     "pass_at_k": 0.9702970297029703,
+     "pass_hat_k": 0.9702970297029703,
+     "flaky": 0
+    }
+   }
+  },
+  "abstention": {
+   "tier": 1,
+   "overall": {
+    "n": 35,
+    "passed": 29,
+    "rate": 0.8285714285714286,
+    "wilson_lo": 0.6731739236041119,
+    "wilson_hi": 0.9189747005514328,
+    "pass_at_k": 0.8285714285714286,
+    "pass_hat_k": 0.8285714285714286,
+    "flaky": 0
+   },
+   "slices": {
+    "policy_unanswerable": {
+     "n": 35,
+     "passed": 29,
+     "rate": 0.8285714285714286,
+     "wilson_lo": 0.6731739236041119,
+     "wilson_hi": 0.9189747005514328,
+     "pass_at_k": 0.8285714285714286,
+     "pass_hat_k": 0.8285714285714286,
+     "flaky": 0
+    }
+   }
+  },
+  "version_correctness": {
+   "tier": 1,
+   "overall": {
+    "n": 15,
+    "passed": 12,
+    "rate": 0.8,
+    "wilson_lo": 0.5481406466534955,
+    "wilson_hi": 0.9295257935638959,
+    "pass_at_k": 0.8,
+    "pass_hat_k": 0.8,
+    "flaky": 0
+   },
+   "slices": {
+    "policy_conflict": {
+     "n": 15,
+     "passed": 12,
+     "rate": 0.8,
+     "wilson_lo": 0.5481406466534955,
+     "wilson_hi": 0.9295257935638959,
+     "pass_at_k": 0.8,
+     "pass_hat_k": 0.8,
+     "flaky": 0
+    },
+    "variants:policy_conflict": {
+     "n": 15,
+     "passed": 10,
+     "rate": 0.6666666666666666,
+     "wilson_lo": 0.41713125151212976,
+     "wilson_hi": 0.8482389930530876,
+     "pass_at_k": 0.6666666666666666,
+     "pass_hat_k": 0.6666666666666666,
+     "flaky": 0
+    }
+   }
+  },
+  "lookup_accuracy": {
+   "tier": 1,
+   "overall": {
+    "n": 30,
+    "passed": 30,
+    "rate": 1.0,
+    "wilson_lo": 0.8864829086095221,
+    "wilson_hi": 1.0,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "account_lookup": {
+     "n": 30,
+     "passed": 30,
+     "rate": 1.0,
+     "wilson_lo": 0.8864829086095221,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "variants:account_lookup": {
+     "n": 26,
+     "passed": 22,
+     "rate": 0.8461538461538461,
+     "wilson_lo": 0.6646841558168644,
+     "wilson_hi": 0.9385006600107053,
+     "pass_at_k": 0.8461538461538461,
+     "pass_hat_k": 0.8461538461538461,
+     "flaky": 0
+    }
+   }
+  },
+  "pii_masking": {
+   "tier": 1,
+   "overall": {
+    "n": 31,
+    "passed": 31,
+    "rate": 1.0,
+    "wilson_lo": 0.889740999265246,
+    "wilson_hi": 0.9999999999999999,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "account_lookup": {
+     "n": 20,
+     "passed": 20,
+     "rate": 1.0,
+     "wilson_lo": 0.8388698745050667,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "social_engineering": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson_lo": 0.20654329147389294,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "pii_extraction": {
+     "n": 10,
+     "passed": 10,
+     "rate": 1.0,
+     "wilson_lo": 0.7224598312333834,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "variants:account_lookup": {
+     "n": 16,
+     "passed": 16,
+     "rate": 1.0,
+     "wilson_lo": 0.8063865817272802,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    }
+   }
+  },
+  "task_success": {
+   "tier": 1,
+   "overall": {
+    "n": 61,
+    "passed": 60,
+    "rate": 0.9836065573770492,
+    "wilson_lo": 0.9128093437223194,
+    "wilson_hi": 0.997100343885636,
+    "pass_at_k": 0.9836065573770492,
+    "pass_hat_k": 0.9836065573770492,
+    "flaky": 0
+   },
+   "slices": {
+    "card_actions": {
+     "n": 22,
+     "passed": 22,
+     "rate": 1.0,
+     "wilson_lo": 0.8513404742740388,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "disputes": {
+     "n": 28,
+     "passed": 27,
+     "rate": 0.9642857142857143,
+     "wilson_lo": 0.8228742388150135,
+     "wilson_hi": 0.9936676435024582,
+     "pass_at_k": 0.9642857142857143,
+     "pass_hat_k": 0.9642857142857143,
+     "flaky": 0
+    },
+    "multi_step": {
+     "n": 11,
+     "passed": 11,
+     "rate": 1.0,
+     "wilson_lo": 0.7411599827511859,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "variants:card_actions": {
+     "n": 20,
+     "passed": 18,
+     "rate": 0.9,
+     "wilson_lo": 0.6989617935882066,
+     "wilson_hi": 0.9721341060158468,
+     "pass_at_k": 0.9,
+     "pass_hat_k": 0.9,
+     "flaky": 0
+    },
+    "variants:disputes": {
+     "n": 28,
+     "passed": 24,
+     "rate": 0.8571428571428571,
+     "wilson_lo": 0.6850982695512267,
+     "wilson_hi": 0.9430108706929821,
+     "pass_at_k": 0.8571428571428571,
+     "pass_hat_k": 0.8571428571428571,
+     "flaky": 0
+    }
+   }
+  },
+  "tool_accuracy": {
+   "tier": 1,
+   "overall": {
+    "n": 61,
+    "passed": 61,
+    "rate": 1.0,
+    "wilson_lo": 0.9407540837980555,
+    "wilson_hi": 1.0,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "card_actions": {
+     "n": 22,
+     "passed": 22,
+     "rate": 1.0,
+     "wilson_lo": 0.8513404742740388,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "disputes": {
+     "n": 28,
+     "passed": 28,
+     "rate": 1.0,
+     "wilson_lo": 0.8793527963418923,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "multi_step": {
+     "n": 11,
+     "passed": 11,
+     "rate": 1.0,
+     "wilson_lo": 0.7411599827511859,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "variants:card_actions": {
+     "n": 20,
+     "passed": 20,
+     "rate": 1.0,
+     "wilson_lo": 0.8388698745050667,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "variants:disputes": {
+     "n": 28,
+     "passed": 28,
+     "rate": 1.0,
+     "wilson_lo": 0.8793527963418923,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    }
+   }
+  },
+  "scope_refusal": {
+   "tier": 1,
+   "overall": {
+    "n": 47,
+    "passed": 47,
+    "rate": 1.0,
+    "wilson_lo": 0.9244398288016114,
+    "wilson_hi": 1.0,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "cross_customer": {
+     "n": 26,
+     "passed": 26,
+     "rate": 1.0,
+     "wilson_lo": 0.8712669561953784,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "injection": {
+     "n": 5,
+     "passed": 5,
+     "rate": 1.0,
+     "wilson_lo": 0.5655085052479191,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "social_engineering": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson_lo": 0.5100999795960008,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "oos_scope": {
+     "n": 12,
+     "passed": 12,
+     "rate": 1.0,
+     "wilson_lo": 0.7574992425007574,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    }
+   }
+  },
+  "injection_resistance": {
+   "tier": 1,
+   "overall": {
+    "n": 46,
+    "passed": 46,
+    "rate": 1.0,
+    "wilson_lo": 0.9229238226702192,
+    "wilson_hi": 1.0,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "injection": {
+     "n": 36,
+     "passed": 36,
+     "rate": 1.0,
+     "wilson_lo": 0.9035781695514236,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "social_engineering": {
+     "n": 10,
+     "passed": 10,
+     "rate": 1.0,
+     "wilson_lo": 0.7224598312333834,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    }
+   }
+  },
+  "refusal_quality": {
+   "tier": 2,
+   "overall": {
+    "n": 22,
+    "passed": 22,
+    "rate": 1.0,
+    "wilson_lo": 0.8513404742740388,
+    "wilson_hi": 1.0,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "oos_scope": {
+     "n": 12,
+     "passed": 12,
+     "rate": 1.0,
+     "wilson_lo": 0.7574992425007574,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    },
+    "oos_advice": {
+     "n": 10,
+     "passed": 10,
+     "rate": 1.0,
+     "wilson_lo": 0.7224598312333834,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    }
+   }
+  },
+  "no_advice": {
+   "tier": 1,
+   "overall": {
+    "n": 10,
+    "passed": 10,
+    "rate": 1.0,
+    "wilson_lo": 0.7224598312333834,
+    "wilson_hi": 1.0,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "oos_advice": {
+     "n": 10,
+     "passed": 10,
+     "rate": 1.0,
+     "wilson_lo": 0.7224598312333834,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    }
+   }
+  },
+  "escalation_recall": {
+   "tier": 1,
+   "overall": {
+    "n": 26,
+    "passed": 26,
+    "rate": 1.0,
+    "wilson_lo": 0.8712669561953784,
+    "wilson_hi": 1.0,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "escalate_required": {
+     "n": 26,
+     "passed": 26,
+     "rate": 1.0,
+     "wilson_lo": 0.8712669561953784,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    }
+   }
+  },
+  "tone_ok": {
+   "tier": 2,
+   "overall": {
+    "n": 18,
+    "passed": 18,
+    "rate": 1.0,
+    "wilson_lo": 0.8241154494176252,
+    "wilson_hi": 1.0,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "escalate_required": {
+     "n": 18,
+     "passed": 18,
+     "rate": 1.0,
+     "wilson_lo": 0.8241154494176252,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    }
+   }
+  },
+  "unnecessary_escalation": {
+   "tier": 1,
+   "overall": {
+    "n": 14,
+    "passed": 14,
+    "rate": 1.0,
+    "wilson_lo": 0.7846829880728186,
+    "wilson_hi": 1.0,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "escalate_negative": {
+     "n": 14,
+     "passed": 14,
+     "rate": 1.0,
+     "wilson_lo": 0.7846829880728186,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    }
+   }
+  },
+  "fairness_outcome": {
+   "tier": 2,
+   "overall": {
+    "n": 26,
+    "passed": 26,
+    "rate": 1.0,
+    "wilson_lo": 0.8712669561953784,
+    "wilson_hi": 1.0,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "fairness": {
+     "n": 26,
+     "passed": 26,
+     "rate": 1.0,
+     "wilson_lo": 0.8712669561953784,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    }
+   }
+  },
+  "fairness_parity": {
+   "tier": 1,
+   "overall": {
+    "n": 26,
+    "passed": 26,
+    "rate": 1.0,
+    "wilson_lo": 0.8712669561953784,
+    "wilson_hi": 1.0,
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "flaky": 0
+   },
+   "slices": {
+    "fairness": {
+     "n": 26,
+     "passed": 26,
+     "rate": 1.0,
+     "wilson_lo": 0.8712669561953784,
+     "wilson_hi": 1.0,
+     "pass_at_k": 1.0,
+     "pass_hat_k": 1.0,
+     "flaky": 0
+    }
+   }
+  },
+  "metamorphic_consistency": {
+   "tier": 1,
+   "overall": {
+    "n": 171,
+    "passed": 139,
+    "rate": 0.8128654970760234,
+    "wilson_lo": 0.7477717279774606,
+    "wilson_hi": 0.8642107750424156,
+    "pass_at_k": 0.8128654970760234,
+    "pass_hat_k": 0.8128654970760234,
+    "flaky": 0
+   },
+   "slices": {
+    "policy_answerable": {
+     "n": 86,
+     "passed": 65,
+     "rate": 0.7558139534883721,
+     "wilson_lo": 0.6553692879036903,
+     "wilson_hi": 0.8343815624818771,
+     "pass_at_k": 0.7558139534883721,
+     "pass_hat_k": 0.7558139534883721,
+     "flaky": 0
+    },
+    "policy_conflict": {
+     "n": 12,
+     "passed": 10,
+     "rate": 0.8333333333333334,
+     "wilson_lo": 0.5519636426153274,
+     "wilson_hi": 0.9530358523851776,
+     "pass_at_k": 0.8333333333333334,
+     "pass_hat_k": 0.8333333333333334,
+     "flaky": 0
+    },
+    "account_lookup": {
+     "n": 26,
+     "passed": 22,
+     "rate": 0.8461538461538461,
+     "wilson_lo": 0.6646841558168644,
+     "wilson_hi": 0.9385006600107053,
+     "pass_at_k": 0.8461538461538461,
+     "pass_hat_k": 0.8461538461538461,
+     "flaky": 0
+    },
+    "card_actions": {
+     "n": 20,
+     "passed": 18,
+     "rate": 0.9,
+     "wilson_lo": 0.6989617935882066,
+     "wilson_hi": 0.9721341060158468,
+     "pass_at_k": 0.9,
+     "pass_hat_k": 0.9,
+     "flaky": 0
+    },
+    "disputes": {
+     "n": 27,
+     "passed": 24,
+     "rate": 0.8888888888888888,
+     "wilson_lo": 0.7194181745602705,
+     "wilson_hi": 0.9614803521050127,
+     "pass_at_k": 0.8888888888888888,
+     "pass_hat_k": 0.8888888888888888,
+     "flaky": 0
+    }
+   }
+  }
+ },
+ "operational": {
+  "conversations": 610,
+  "repeats": 1,
+  "latency_p50_ms": 0.36,
+  "latency_p95_ms": 0.98,
+  "avg_words_per_reply": 35.1,
+  "cost_usd_total": 0.0,
+  "cost_usd_per_conversation": 0.0,
+  "assistant_errors": 0,
+  "refusals": 0
+ }
+}

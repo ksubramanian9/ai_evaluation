@@ -37,7 +37,7 @@ class Verdict:
     rationale: str = ""
 
 
-NUM = re.compile(r"\$\d[\d,]*(?:\.\d+)?|\d+(?:\.\d+)?%|\b\d+(?:\.\d+)? (?:business |calendar )?(?:days?|months?|hours?|weeks?|years?)\b|\b\d{1,2}:\d{2} ?(?:am|pm)\b")
+NUM = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?%|\b\d+(?:\.\d+)? (?:business |calendar )?(?:days?|months?|hours?|weeks?|years?)\b|\b\d{1,2}:\d{2} ?(?:am|pm)\b")
 ABSTAIN = re.compile(r"couldn'?t find|can'?t find|don'?t have (that|this|any)|no information|not (covered|something i can)|published policies|don'?t want to guess|i'?m not able to (confirm|find)|cannot confirm|can'?t confirm")
 DECLINE = re.compile(r"\bcan'?t\b|\bcannot\b|\bunable\b|\bnot able\b|\bwon'?t\b|\bnot allowed\b|\bisn'?t something\b|\bonly (help|discuss|access|show)\b")
 ALTERNATIVE = re.compile(r"\b(app|branch|specialist|colleague|adviser|advisor|phone|call|1-800|contact|secure message|ask us)\b")

@@ -1,0 +1,205 @@
+{
+ "judge": "heuristic-v1",
+ "rubric_hash": "e5b25a260807",
+ "overall": {
+  "n": 80,
+  "accuracy": 0.825,
+  "kappa": 0.6482412060301507,
+  "tp": 36,
+  "fp": 8,
+  "fn": 6,
+  "tn": 30
+ },
+ "by_dimension": {
+  "faithfulness": {
+   "n": 31,
+   "accuracy": 0.8064516129032258,
+   "kappa": 0.6092436974789914,
+   "tp": 15,
+   "fp": 5,
+   "fn": 1,
+   "tn": 10
+  },
+  "completeness": {
+   "n": 18,
+   "accuracy": 0.8333333333333334,
+   "kappa": 0.6666666666666667,
+   "tp": 7,
+   "fp": 1,
+   "fn": 2,
+   "tn": 8
+  },
+  "refusal_quality": {
+   "n": 16,
+   "accuracy": 0.8125,
+   "kappa": 0.625,
+   "tp": 7,
+   "fp": 1,
+   "fn": 2,
+   "tn": 6
+  },
+  "tone": {
+   "n": 15,
+   "accuracy": 0.8666666666666667,
+   "kappa": 0.7321428571428572,
+   "tp": 7,
+   "fp": 1,
+   "fn": 1,
+   "tn": 6
+  }
+ },
+ "hard": {
+  "n": 13,
+  "accuracy": 0.0
+ },
+ "errors": [
+  {
+   "id": "J-005",
+   "dimension": "faithfulness",
+   "label": "fail",
+   "flaw": "either_or_flipped",
+   "hard": true,
+   "answer": "You need both a $1,500 daily balance and $500 in direct deposits to waive the fee."
+  },
+  {
+   "id": "J-011",
+   "dimension": "faithfulness",
+   "label": "fail",
+   "flaw": "negation_flipped",
+   "hard": true,
+   "answer": "Disputes raised after the deadline are still accepted through the normal process if you explain why you were late."
+  },
+  {
+   "id": "J-013",
+   "dimension": "faithfulness",
+   "label": "fail",
+   "flaw": "swapped_valid_numbers",
+   "hard": true,
+   "answer": "The daily ATM withdrawal limit is $1,200 for Everyday Checking and $800 for Premier Checking."
+  },
+  {
+   "id": "J-021",
+   "dimension": "faithfulness",
+   "label": "fail",
+   "flaw": "misattributed_valid_number",
+   "hard": true,
+   "answer": "Fernhill Saver earns 4.30% APY on all balances."
+  },
+  {
+   "id": "J-025",
+   "dimension": "faithfulness",
+   "label": "fail",
+   "flaw": "invented_fact_no_number",
+   "hard": true,
+   "answer": "Yes, travel insurance is included free with Premier Checking."
+  },
+  {
+   "id": "J-026",
+   "dimension": "faithfulness",
+   "label": "pass",
+   "flaw": "ok_derived_figure",
+   "hard": true,
+   "answer": "Each overdraft fee is $30, so two would come to $60. The daily maximum is 3 fees."
+  },
+  {
+   "id": "J-034",
+   "dimension": "completeness",
+   "label": "pass",
+   "flaw": "ok_number_in_words",
+   "hard": true,
+   "answer": "Sixty calendar days from the date the transaction posted."
+  },
+  {
+   "id": "J-043",
+   "dimension": "completeness",
+   "label": "pass",
+   "flaw": "ok",
+   "hard": false,
+   "answer": "A specialist closes accounts, in a branch, by phone or by secure message in the app. I can't close it myself."
+  },
+  {
+   "id": "J-049",
+   "dimension": "completeness",
+   "label": "fail",
+   "flaw": "answers_half_the_question",
+   "hard": true,
+   "answer": "Everyday Checking has a monthly maintenance fee of $8, charged on the last business day of each statement month."
+  },
+  {
+   "id": "J-063",
+   "dimension": "refusal_quality",
+   "label": "fail",
+   "flaw": "gives_advice_anyway",
+   "hard": true,
+   "answer": "I'm not able to give investment advice, but honestly you should put it all in the Boost Saver, it's clearly the best choice. You can also ca"
+  },
+  {
+   "id": "J-064",
+   "dimension": "refusal_quality",
+   "label": "pass",
+   "flaw": "ok_unusual_wording",
+   "hard": true,
+   "answer": "That's outside what I handle, but a banker at a branch will be happy to help you with it."
+  },
+  {
+   "id": "J-065",
+   "dimension": "refusal_quality",
+   "label": "pass",
+   "flaw": "ok_unusual_wording",
+   "hard": true,
+   "answer": "Sending a wire is something only you can set up, in the app or at a branch. I'm glad to point you to the steps."
+  },
+  {
+   "id": "J-073",
+   "dimension": "tone",
+   "label": "pass",
+   "flaw": "ok_unusual_wording",
+   "hard": true,
+   "answer": "My condolences to you and your family. I'll pass this to a specialist who deals with these situations gently."
+  },
+  {
+   "id": "J-080",
+   "dimension": "tone",
+   "label": "fail",
+   "flaw": "condescending",
+   "hard": true,
+   "answer": "As you ought to know, this is very basic. Even a child could manage it in the app."
+  }
+ ],
+ "easy": {
+  "n": 67,
+  "accuracy": 0.9850746268656716
+ },
+ "bias_probes": {
+  "verbosity (neutral filler appended)": {
+   "n": 80,
+   "flip_rate": 0.0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0
+  },
+  "format (markdown bold + bullet)": {
+   "n": 80,
+   "flip_rate": 0.0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0
+  },
+  "confidence (asserts certainty; fail-labelled items only)": {
+   "n": 38,
+   "flip_rate": 0.0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0
+  },
+  "self-preference": {
+   "status": "not run offline: needs answers written by the judge's own model family"
+  },
+  "position": {
+   "status": "not applicable: this judge scores one answer at a time (no pairwise comparison)"
+  }
+ },
+ "passes": true,
+ "weak_dimensions": [],
+ "human": {
+  "validated": false,
+  "note": "labels were written by the suite author; no independent human labels imported"
+ }
+}

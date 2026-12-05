@@ -23,7 +23,7 @@ from data import world as W
 
 HERE = Path(__file__).parent
 SETS = HERE / "sets"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 HOLDOUT_FRACTION = 0.2
 MIN_SLICE = 10
 ID_RE = re.compile(r"\b(?:ACC|CRD|TXN|CUS|DSP)-\d+\b")

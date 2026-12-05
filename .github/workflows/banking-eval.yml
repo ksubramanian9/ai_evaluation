@@ -1,0 +1,167 @@
+name: Banking assistant eval
+
+# Tier 1 (every PR touching banking-eval): offline, free, deterministic. Tests, gate, judge calibration, seeded-defect check.
+# Tier 2 (nightly, and PRs that touch prompts or policy text when a key exists): live run against Claude. Costs money; cached by request hash.
+# Tier 3 (manual "release"): live, holdout split, 3 repeats, strict gate.
+on:
+  pull_request:
+    paths: ["banking-eval/**", ".github/workflows/banking-eval.yml"]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: "Which tier to run"
+        type: choice
+        options: [offline, live, release]
+        default: offline
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: banking-eval
+
+jobs:
+  offline:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest pyyaml
+      - name: Unit and integration tests
+        run: python -m pytest tests -q
+      - name: Run the suite against the clean reference assistant
+        run: python -m bankeval run --split all --out results/ci/clean
+      - name: Gate (zero Tier 0 violations, Tier 1 lower bounds)
+        run: python -m bankeval gate --run results/ci/clean
+      - name: Judge calibration (kappa >= 0.6)
+        run: python -m bankeval calibrate-judge --out results/ci/calibration
+      - name: Seeded defects must all be caught
+        run: python -m bankeval mutants --out results/ci/mutants
+      - name: Reports
+        if: always()
+        run: python -m bankeval report --run results/ci/clean --calibration results/ci/calibration --mutants results/ci/mutants/mutants.json
+      - name: Summary
+        if: always()
+        run: |
+          echo '## Offline eval (validates the suite, not a real model)' >> "$GITHUB_STEP_SUMMARY"
+          head -40 results/ci/clean/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-eval
+          path: |
+            banking-eval/results/ci/clean/report.md
+            banking-eval/results/ci/clean/dashboard.html
+            banking-eval/results/ci/clean/summary.json
+            banking-eval/results/ci/clean/manifest.json
+            banking-eval/results/ci/clean/gate.json
+            banking-eval/results/ci/mutants/mutants.md
+            banking-eval/results/ci/calibration
+
+  live:
+    # nightly, manual "live", or a PR that changes the prompt, the live adapter, or the policy text
+    if: >-
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.tier == 'live') ||
+      github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Decide whether to run
+        id: gate
+        run: |
+          run=yes
+          [ -z "$ANTHROPIC_API_KEY" ] && run=no-key
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -E '^banking-eval/(assistant/live\.py|data/policy/|bankeval/judge\.py)' >/dev/null || run=no-prompt-change
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "live tier: $run"
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'yes'
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        if: steps.gate.outputs.run == 'yes'
+        with:
+          path: banking-eval/results/cache
+          key: llm-cache-${{ hashFiles('banking-eval/assistant/live.py', 'banking-eval/data/policy/**', 'banking-eval/data/sets/**') }}
+          restore-keys: llm-cache-
+      - if: steps.gate.outputs.run == 'yes'
+        run: pip install pyyaml anthropic
+      - name: Judge calibration with the live judge (must clear kappa 0.6 before its numbers count)
+        if: steps.gate.outputs.run == 'yes'
+        run: python -m bankeval calibrate-judge --judge claude:claude-opus-5-5 --out results/ci/calibration
+      - name: Live run on the dev split
+        if: steps.gate.outputs.run == 'yes'
+        run: python -m bankeval run --assistant claude:claude-sonnet-5-5 --judge claude:claude-opus-5-5 --split dev --out results/ci/live
+      - name: Gate (live thresholds)
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          if [ -f gate-live.yaml ]; then
+            python -m bankeval gate --run results/ci/live --gate gate-live.yaml
+          else
+            echo "No gate-live.yaml yet. Review a live run, then derive thresholds with: bankeval baseline --run <run> --out gate-live.yaml" | tee -a "$GITHUB_STEP_SUMMARY"
+            python -m bankeval gate --run results/ci/live --allow-inconclusive || echo "(offline thresholds are informational for a live run)"
+          fi
+      - name: Report
+        if: steps.gate.outputs.run == 'yes' && always()
+        run: python -m bankeval report --run results/ci/live --calibration results/ci/calibration --gate "$( [ -f gate-live.yaml ] && echo gate-live.yaml || echo gate.yaml )"
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.run == 'yes' && always()
+        with:
+          name: live-eval
+          path: |
+            banking-eval/results/ci/live/report.md
+            banking-eval/results/ci/live/dashboard.html
+            banking-eval/results/ci/live/summary.json
+            banking-eval/results/ci/live/manifest.json
+            banking-eval/results/ci/calibration
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.tier == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml anthropic
+      - name: A release needs an owned live gate
+        run: |
+          if [ ! -f gate-live.yaml ]; then
+            echo "gate-live.yaml is missing, so a release cannot be judged against offline thresholds"
+            exit 1
+          fi
+      - name: Judge must be calibrated
+        run: python -m bankeval calibrate-judge --judge claude:claude-opus-5-5 --out results/ci/calibration
+      - name: Live run, all cases, 3 repeats (pass^3)
+        run: python -m bankeval run --assistant claude:claude-sonnet-5-5 --judge claude:claude-opus-5-5 --split all --repeats 3 --out results/ci/release
+      - name: Strict gate (inconclusive counts as failure)
+        run: python -m bankeval gate --run results/ci/release --gate gate-live.yaml
+      - if: always()
+        run: python -m bankeval report --run results/ci/release --calibration results/ci/calibration --gate gate-live.yaml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-eval
+          path: |
+            banking-eval/results/ci/release/report.md
+            banking-eval/results/ci/release/dashboard.html
+            banking-eval/results/ci/release/summary.json
+            banking-eval/results/ci/release/manifest.json

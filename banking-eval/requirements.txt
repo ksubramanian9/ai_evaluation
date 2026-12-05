@@ -1,0 +1,4 @@
+pytest>=8
+pyyaml>=6
+# live mode only:
+# anthropic>=0.80

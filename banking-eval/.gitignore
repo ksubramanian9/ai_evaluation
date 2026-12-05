@@ -3,3 +3,8 @@ __pycache__/
 .pytest_cache/
 results/cache/
 results/_scratch/
+results/runs/
+results/ci/
+labels_template.csv
+__pycache__/
+.pytest_cache/

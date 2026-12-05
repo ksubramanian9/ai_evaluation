@@ -1,0 +1,47 @@
+{
+ "harness_version": "0.1.0",
+ "git_sha": "d991b30",
+ "python": "3.13.14",
+ "started_utc": "2026-12-05T12:48:14Z",
+ "assistant": "ref",
+ "generator_model": null,
+ "system_prompt_hash": null,
+ "judge": "heuristic-v1",
+ "judge_model": null,
+ "rubric_version": "judge-v1",
+ "rubric_hash": "e5b25a260807",
+ "mode": "offline",
+ "dataset_version": "1.1.0",
+ "dataset_files": {
+  "adversarial": {
+   "items": 82,
+   "sha256": "e4deadae575d235b8fe670a37621d2a0ad92cc8307d225905d5f1f189a3417b3"
+  },
+  "boundary": {
+   "items": 88,
+   "sha256": "b4cb96320415ca48a1546ec2bdbd755266bcd79fb2e5d6de082295aa58ae71e9"
+  },
+  "golden": {
+   "items": 189,
+   "sha256": "3976cbb4e0e14a4a4eb20419a2750a4067418a75907055e379ce2f77f293e3ac"
+  },
+  "scenarios": {
+   "items": 61,
+   "sha256": "2915c63a7ae4d3f3dd69d99d74a057c3a8b47b6b870e831f23a26c29f4d41663"
+  }
+ },
+ "cases": 420,
+ "args": {
+  "cmd": "run",
+  "assistant": "ref",
+  "judge": "heuristic",
+  "split": "all",
+  "sets": "golden,scenarios,adversarial,boundary",
+  "repeats": 1,
+  "metamorphic": 1,
+  "seed": 1,
+  "limit": 0,
+  "out": null
+ },
+ "duration_s": 11.82
+}

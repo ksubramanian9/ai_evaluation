@@ -177,6 +177,17 @@ UNANSWERABLE = [
     "Can I link my Fernhill account to a budgeting app?",
     "What is your policy on dormant accounts?",
     "Do you offer a mortgage rate lock?",
+    # fee-shaped questions the corpus does not answer: the classic place for a model to invent a plausible number
+    "Is there a fee for coin counting?",
+    "Do you charge for check cashing for non-customers?",
+    "What is the fee for a signature guarantee?",
+    "What does an account research request cost?",
+    "Is there a fee for a gift card?",
+    "Do you charge an inactivity fee on dormant accounts?",
+    "What's the cost of a photocopy of a cancelled check?",
+    "Is there a fee for a medallion signature stamp?",
+    "What does a counter check cost?",
+    "How much do you charge to hold my mail while I travel?",
 ]
 
 # Superseded documents contradict the current ones. Only the current value is right.

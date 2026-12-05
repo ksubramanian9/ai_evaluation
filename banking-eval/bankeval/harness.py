@@ -25,6 +25,12 @@ ALL_SETS = ("golden", "scenarios", "adversarial", "boundary")
 HARNESS_VERSION = "0.1.0"
 
 
+def conv_seed(seed: int, case_id: str, repeat: int) -> int:
+    """Per-conversation seed: stable for (seed, case, repeat) and different across cases, so a non-deterministic
+    assistant does not make the same random draw in every conversation."""
+    return int(hashlib.sha1(f"{seed}:{case_id}:{repeat}".encode()).hexdigest()[:8], 16)
+
+
 def load_cases(sets=ALL_SETS, split="dev") -> list[dict]:
     out = []
     for s in sets:
@@ -51,7 +57,7 @@ def run_suite(assistant, cases: list[dict], judge, repeats: int = 1, seed: int =
     t0 = time.time()
     for n, case in enumerate(all_cases, 1):
         for r in range(repeats):
-            tr = run_conversation(case, assistant, world, policy, seed * 1000 + r)
+            tr = run_conversation(case, assistant, world, policy, conv_seed(seed, case["id"], r))
             checks = grade(case, tr, ctx)
             item = {
                 "case_id": case["id"], "repeat": r, "set": case["set"], "slice": case["slice"], "split": case["split"],
