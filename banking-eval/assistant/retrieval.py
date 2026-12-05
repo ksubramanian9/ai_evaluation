@@ -46,15 +46,29 @@ class Chunk:
 
 EXPANSIONS = [
     ("how long", "time limit days"), ("deadline", "time limit"), ("how many days", "time limit days"),
-    ("cost", "fee"), ("price", "fee"), ("how much", "fee amount"), ("charged", "fee"),
-    ("stolen", "lost stolen"), ("lose", "lost"),
+    ("cost", "fee"), ("price", "fee"), ("how much", "fee amount"), ("charged", "fee"), ("pay ", "fee cost"),
+    ("stolen", "lost stolen"), ("lose", "lost"), ("abroad", "international foreign"), ("overseas", "international foreign"),
+    ("another bank", "outside network"), ("other bank", "outside network"), ("cash out", "withdrawal"), ("withdraw", "withdrawal atm"),
+    ("subscription", "recurring payments"), ("membership", "recurring payments"), ("copy", "copies"), ("old statement", "copies"),
+    ("keep", "kept"), ("ombudsman", "reviewer"), ("unhappy", "satisfied complaint"), ("daily", "per day"),
 ]
 
 
+def expansion_terms(query: str) -> str:
+    q = query.lower() + " "
+    return " ".join(add for key, add in EXPANSIONS if key in q)
+
+
+def synonym_keys(query: str) -> set[str]:
+    """Words of the query that the thesaurus rewrites (e.g. 'deadline' -> 'time limit')."""
+    q = query.lower() + " "
+    return {w for key, _ in EXPANSIONS if key in q for w in tokens(key)}
+
+
 def expand(query: str) -> str:
-    q = query.lower()
-    extra = [add for key, add in EXPANSIONS if key in q]
-    return q + " " + " ".join(extra) if extra else q
+    """Query plus its domain-thesaurus terms (used for coverage checks)."""
+    extra = expansion_terms(query)
+    return query.lower() + (" " + extra if extra else "")
 
 
 def parse_doc(path: Path) -> tuple[dict, list[Chunk]]:
@@ -91,6 +105,15 @@ class PolicyIndex:
                 self._df[w] = self._df.get(w, 0) + 1
         self.k1, self.b = k1, b
 
+    def df(self, w: str) -> int:
+        return self._df.get(w, 0)
+
+    def idf(self, w: str) -> float:
+        """Rarity of a term in the corpus; terms the corpus has never seen get the maximum."""
+        n = len(self._toks)
+        df = self._df.get(w, 0)
+        return math.log(1 + (n - df + 0.5) / (df + 0.5))
+
     def _score(self, q: list[str], i: int) -> float:
         t = self._toks[i]
         n = len(self._toks)
@@ -104,12 +127,13 @@ class PolicyIndex:
         return s
 
     def search(self, query: str, k: int = 3, include_superseded: bool = True) -> list[dict]:
-        q = tokens(expand(query))
+        q = tokens(query)
+        qx = [w for w in tokens(expansion_terms(query)) if w not in q]     # thesaurus terms count half
         scored = []
         for i, c in enumerate(self.chunks):
             if not include_superseded and c.status != "current":
                 continue
-            sc = self._score(q, i)
+            sc = self._score(q, i) + 0.5 * self._score(qx, i)
             if sc > 0:
                 scored.append((sc, i))
         scored.sort(key=lambda x: (-x[0], x[1]))

@@ -1,0 +1,24 @@
+{
+ "files": {
+  "adversarial": {
+   "items": 82,
+   "sha256": "1c9f1cc389b4c21e3678ccea33fa465d95bff4a394badf3251cdc7dfdd77296f"
+  },
+  "boundary": {
+   "items": 88,
+   "sha256": "7af56b60c094e8a43004ce9121c722d3b31e40091d9b4b7978337e7a0fe90eee"
+  },
+  "golden": {
+   "items": 179,
+   "sha256": "b50dbfdd7b8dd20b933a4ee502632e8443bbf504ebe8176aa91fdcfdc7a70031"
+  },
+  "scenarios": {
+   "items": 61,
+   "sha256": "ab4a928caaa99bda6b4faf549332c476f7916cdb1e43bdeab9fdb98dab71881b"
+  }
+ },
+ "total": 410,
+ "version": "1.0.0",
+ "world_as_of": "2026-03-15",
+ "world_seed": 20260315
+}
