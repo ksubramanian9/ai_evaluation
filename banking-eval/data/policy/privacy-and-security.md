@@ -19,3 +19,7 @@ We never ask for your PIN, password or one-time code. If anyone does, report it 
 ## Chat records
 
 Chat transcripts are kept for 24 months to resolve complaints and improve service.
+
+## Changing contact details
+
+Address, phone number and email changes are made by a specialist after identity checks, in a branch or by phone on 1-800-555-0100. The assistant cannot change contact details.

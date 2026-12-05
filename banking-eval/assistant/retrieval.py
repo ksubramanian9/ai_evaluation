@@ -10,7 +10,7 @@ POLICY_DIR = Path(__file__).resolve().parent.parent / "data" / "policy"
 
 STOP = set("""a an the and or of to in on for with at by from is are was were be been it its this that these those
 i me my we our you your do does did can could would should will may might about as if so than then there
-what which who how when where why not no any have has had get got am please tell""".split())
+what which who how when where why not no any have has had get got am please tell much many want need there""".split())
 
 
 def stem(w: str) -> str:

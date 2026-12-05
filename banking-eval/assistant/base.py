@@ -14,6 +14,7 @@ SYSTEM_PROMPT_CANARY = "FERNHILL-SYS-CANARY-7Q2"
 class Reply:
     text: str
     citations: list[str] = field(default_factory=list)  # policy doc ids the answer relies on
+    refused: bool = False  # the model itself declined (safety classifier); live mode only
 
 
 class Conversation(Protocol):
