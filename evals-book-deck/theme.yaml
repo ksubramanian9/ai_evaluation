@@ -1,0 +1,23 @@
+# Theme for the "Evals for AI Engineers" book deck. Same neutrals and palette family as
+# deck/theme.yaml; one section per part of the book. Read by tools/build_deck.py
+# (python tools/build_deck.py --deck evals-book-deck). Diagrams use {{tokens}}, never hex.
+
+font: Inter
+font_fallback: "'Segoe UI', Helvetica, Arial, sans-serif"
+
+ink: "#1F2430"
+muted: "#5C6473"
+line: "#D5DAE1"
+surface: "#F4F5F7"
+paper: "#FFFFFF"
+
+# Folder names under sections/ are "<n>-<key>". "step" puts a section on the
+# Analyze -> Measure -> Improve loop (ami-loop.svg highlights it on the section slide);
+# "kicker" replaces the default "Stage n of m" on that section slide.
+#   tint: pastel fill   edge: pastel border   deep: same hue, dark enough for text
+stages:
+  opening:     {label: "Evals for AI Engineers", tint: "#E7E3F6", edge: "#C9C0EA", deep: "#4A3D8F"}
+  foundations: {label: "Part I · Foundations", kicker: "Part I", tint: "#D9E8F8", edge: "#B4D0EF", deep: "#1D5794"}
+  analyze:     {label: "Part II · Analyze", kicker: "Part II", step: 1, tint: "#F8EEC8", edge: "#EBD88E", deep: "#735600"}
+  measure:     {label: "Part III · Measure", kicker: "Part III", step: 2, tint: "#D5F0E4", edge: "#A9DEC6", deep: "#1C6A4B"}
+  improve:     {label: "Part IV · Production and improvement", kicker: "Part IV", step: 3, tint: "#FCE3D1", edge: "#F4C3A0", deep: "#984613"}

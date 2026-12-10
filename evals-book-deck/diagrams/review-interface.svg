@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" width="700" height="460" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Sketch of a custom trace-review screen: everything needed for one judgement on one screen. -->
+  <rect x="10" y="10" width="680" height="410" rx="14" fill="{{paper}}" stroke="{{line}}" stroke-width="2"/>
+  <rect x="10" y="10" width="680" height="46" rx="14" fill="{{surface}}"/>
+  <rect x="10" y="40" width="680" height="16" fill="{{surface}}"/>
+  <text x="30" y="39" font-size="14" font-weight="700" fill="{{ink}}">Trace 37 of 120</text>
+  <rect x="170" y="27" width="300" height="10" rx="5" fill="{{line}}"/>
+  <rect x="170" y="27" width="93" height="10" rx="5" fill="{{here.deep}}"/>
+  <g font-size="12" text-anchor="middle">
+    <rect x="490" y="21" width="86" height="22" rx="11" fill="{{here.tint}}" stroke="{{here.edge}}" stroke-width="1.5"/>
+    <text x="533" y="36" fill="{{here.deep}}">unlabelled</text>
+    <rect x="584" y="21" width="92" height="22" rx="11" fill="{{paper}}" stroke="{{line}}" stroke-width="1.5"/>
+    <text x="630" y="36" fill="{{muted}}">tool: search</text>
+  </g>
+
+  <text x="30" y="86" font-size="12" font-weight="700" fill="{{muted}}">CONVERSATION (rendered, not raw JSON)</text>
+  <g font-size="13" fill="{{ink}}">
+    <rect x="30" y="98" width="300" height="40" rx="10" fill="{{surface}}"/>
+    <text x="44" y="123">Can I move my 3pm viewing to Friday?</text>
+    <rect x="80" y="148" width="300" height="56" rx="10" fill="{{here.tint}}"/>
+    <text x="94" y="171">Done! Your viewing at 12 Elm St</text>
+    <text x="94" y="191">is now Friday at 3pm.</text>
+  </g>
+  <text x="30" y="234" font-size="12" font-weight="700" fill="{{muted}}">TOOL CALLS (collapsed)</text>
+  <g font-size="12" fill="{{ink}}">
+    <rect x="30" y="244" width="350" height="28" rx="6" fill="{{paper}}" stroke="{{line}}" stroke-width="1.5"/>
+    <text x="42" y="263">› calendar.find(...) → 1 result</text>
+    <rect x="30" y="278" width="350" height="28" rx="6" fill="{{paper}}" stroke="{{here.deep}}" stroke-width="1.5"/>
+    <text x="42" y="297">› calendar.update(...) → error 409</text>
+  </g>
+
+  <line x1="410" y1="70" x2="410" y2="400" stroke="{{line}}" stroke-width="2"/>
+  <text x="430" y="86" font-size="12" font-weight="700" fill="{{muted}}">YOUR JUDGEMENT</text>
+  <g text-anchor="middle" font-size="15" font-weight="700">
+    <rect x="430" y="98" width="115" height="48" rx="10" fill="{{measure.tint}}" stroke="{{measure.deep}}" stroke-width="2"/>
+    <text x="487" y="128" fill="{{measure.deep}}">Pass  [P]</text>
+    <rect x="555" y="98" width="115" height="48" rx="10" fill="{{paper}}" stroke="{{here.deep}}" stroke-width="3"/>
+    <text x="612" y="128" fill="{{here.deep}}">Fail  [F]</text>
+  </g>
+  <rect x="430" y="160" width="240" height="84" rx="8" fill="{{paper}}" stroke="{{line}}" stroke-width="1.5"/>
+  <text x="442" y="182" font-size="12" fill="{{ink}}">Claims success after the update</text>
+  <text x="442" y="200" font-size="12" fill="{{ink}}">call failed.</text>
+  <text x="442" y="232" font-size="11" fill="{{muted}}">open-coding note [N]</text>
+  <text x="430" y="272" font-size="12" font-weight="700" fill="{{muted}}">SUGGESTED FAILURE MODES</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="430" y="282" width="150" height="24" rx="12" fill="{{here.tint}}" stroke="{{here.edge}}" stroke-width="1.5"/>
+    <text x="505" y="298" fill="{{here.deep}}">ignores tool error</text>
+    <rect x="430" y="314" width="110" height="24" rx="12" fill="{{paper}}" stroke="{{line}}" stroke-width="1.5"/>
+    <text x="485" y="330" fill="{{muted}}">wrong date</text>
+    <rect x="548" y="314" width="96" height="24" rx="12" fill="{{paper}}" stroke="{{line}}" stroke-width="1.5"/>
+    <text x="596" y="330" fill="{{muted}}">+ new</text>
+  </g>
+  <text x="430" y="384" font-size="12" fill="{{muted}}">← / → previous, next trace</text>
+  <text x="350" y="448" text-anchor="middle" font-size="13" fill="{{muted}}">Illustrative. The point is speed: one screen, one decision, keyboard only.</text>
+</svg>

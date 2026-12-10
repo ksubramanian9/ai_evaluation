@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Transition failure matrix: rows = last successful state, columns = first failed state. Counts are illustrative;
+       GenSQL->ExecSQL 12 and DecideTool->PlanCal 2 follow the example in Husain and Shankar's evals FAQ. -->
+  <text x="392" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="{{ink}}">First failure</text>
+  <text x="52" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="{{ink}}" transform="rotate(-90 52 292)">Last success</text>
+  <text x="261.0" y="120" font-size="13" fill="{{muted}}" transform="rotate(-40 261.0 120)">Parse</text>
+  <text x="220" y="162.0" text-anchor="end" font-size="13" fill="{{muted}}">Parse</text>
+  <text x="315.0" y="120" font-size="13" fill="{{muted}}" transform="rotate(-40 315.0 120)">DecideTool</text>
+  <text x="220" y="216.0" text-anchor="end" font-size="13" fill="{{muted}}">DecideTool</text>
+  <text x="369.0" y="120" font-size="13" fill="{{muted}}" transform="rotate(-40 369.0 120)">GenSQL</text>
+  <text x="220" y="270.0" text-anchor="end" font-size="13" fill="{{muted}}">GenSQL</text>
+  <text x="423.0" y="120" font-size="13" fill="{{muted}}" transform="rotate(-40 423.0 120)">ExecSQL</text>
+  <text x="220" y="324.0" text-anchor="end" font-size="13" fill="{{muted}}">ExecSQL</text>
+  <text x="477.0" y="120" font-size="13" fill="{{muted}}" transform="rotate(-40 477.0 120)">PlanCal</text>
+  <text x="220" y="378.0" text-anchor="end" font-size="13" fill="{{muted}}">PlanCal</text>
+  <text x="531.0" y="120" font-size="13" fill="{{muted}}" transform="rotate(-40 531.0 120)">Respond</text>
+  <text x="220" y="432.0" text-anchor="end" font-size="13" fill="{{muted}}">Respond</text>
+  <rect x="230" y="130" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="284" y="130" width="54" height="54" fill="{{here.edge}}" stroke="{{paper}}" stroke-width="2"/>
+  <text x="311.0" y="163.0" text-anchor="middle" font-size="17" font-weight="700" fill="{{ink}}">3</text>
+  <rect x="338" y="130" width="54" height="54" fill="{{here.tint}}" stroke="{{paper}}" stroke-width="2"/>
+  <text x="365.0" y="163.0" text-anchor="middle" font-size="17" font-weight="700" fill="{{ink}}">1</text>
+  <rect x="392" y="130" width="54" height="54" fill="{{surface}}" stroke="{{paper}}" stroke-width="2"/>
+  <rect x="446" y="130" width="54" height="54" fill="{{surface}}" stroke="{{paper}}" stroke-width="2"/>
+  <rect x="500" y="130" width="54" height="54" fill="{{surface}}" stroke="{{paper}}" stroke-width="2"/>
+  <rect x="230" y="184" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="284" y="184" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="338" y="184" width="54" height="54" fill="{{here.edge}}" stroke="{{paper}}" stroke-width="2"/>
+  <text x="365.0" y="217.0" text-anchor="middle" font-size="17" font-weight="700" fill="{{ink}}">4</text>
+  <rect x="392" y="184" width="54" height="54" fill="{{surface}}" stroke="{{paper}}" stroke-width="2"/>
+  <rect x="446" y="184" width="54" height="54" fill="{{here.tint}}" stroke="{{paper}}" stroke-width="2"/>
+  <text x="473.0" y="217.0" text-anchor="middle" font-size="17" font-weight="700" fill="{{ink}}">2</text>
+  <rect x="500" y="184" width="54" height="54" fill="{{surface}}" stroke="{{paper}}" stroke-width="2"/>
+  <rect x="230" y="238" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="284" y="238" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="338" y="238" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="392" y="238" width="54" height="54" fill="{{here.deep}}" stroke="{{paper}}" stroke-width="2"/>
+  <text x="419.0" y="271.0" text-anchor="middle" font-size="17" font-weight="700" fill="{{paper}}">12</text>
+  <rect x="446" y="238" width="54" height="54" fill="{{surface}}" stroke="{{paper}}" stroke-width="2"/>
+  <rect x="500" y="238" width="54" height="54" fill="{{here.tint}}" stroke="{{paper}}" stroke-width="2"/>
+  <text x="527.0" y="271.0" text-anchor="middle" font-size="17" font-weight="700" fill="{{ink}}">1</text>
+  <rect x="230" y="292" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="284" y="292" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="338" y="292" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="392" y="292" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="446" y="292" width="54" height="54" fill="{{surface}}" stroke="{{paper}}" stroke-width="2"/>
+  <rect x="500" y="292" width="54" height="54" fill="{{here.edge}}" stroke="{{paper}}" stroke-width="2"/>
+  <text x="527.0" y="325.0" text-anchor="middle" font-size="17" font-weight="700" fill="{{ink}}">5</text>
+  <rect x="230" y="346" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="284" y="346" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="338" y="346" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="392" y="346" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="446" y="346" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="500" y="346" width="54" height="54" fill="{{here.tint}}" stroke="{{paper}}" stroke-width="2"/>
+  <text x="527.0" y="379.0" text-anchor="middle" font-size="17" font-weight="700" fill="{{ink}}">2</text>
+  <rect x="230" y="400" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="284" y="400" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="338" y="400" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="392" y="400" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="446" y="400" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="500" y="400" width="54" height="54" fill="{{paper}}" stroke="{{line}}" stroke-width="1"/>
+  <rect x="392" y="238" width="54" height="54" fill="none" stroke="{{ink}}" stroke-width="3"/>
+  <text x="568" y="257.0" font-size="13" font-weight="700" fill="{{here.deep}}">Start with the 12</text>
+  <text x="568" y="275.0" font-size="12" fill="{{ink}}">GenSQL succeeds,</text>
+  <text x="568" y="291.0" font-size="12" fill="{{ink}}">ExecSQL fails</text>
+  <text x="568" y="307" font-size="12" fill="{{ink}}">(outlined cell)</text>
+  <text x="350" y="488" text-anchor="middle" font-size="13" fill="{{muted}}">Illustrative counts from error analysis of a text-to-SQL agent. Darker = more failures.</text>
+</svg>

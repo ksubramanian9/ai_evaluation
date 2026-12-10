@@ -1,4 +1,5 @@
 /deck/build/
+/evals-book-deck/build/
 __pycache__/
 *.pptx
 *.png

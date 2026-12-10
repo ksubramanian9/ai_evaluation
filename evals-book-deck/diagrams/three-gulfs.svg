@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 480" width="700" height="480" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- The three gulfs between developer, data and LLM pipeline (after Shankar et al. 2025). -->
+  <g stroke="{{line}}" stroke-width="3">
+    <line x1="350" y1="72" x2="130" y2="402"/>
+    <line x1="350" y1="72" x2="570" y2="402"/>
+    <line x1="130" y1="402" x2="570" y2="402"/>
+  </g>
+
+  <g font-size="19" font-weight="700" text-anchor="middle">
+    <rect x="260" y="40" width="180" height="64" rx="14" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="350" y="79" fill="{{here.deep}}">Developer</text>
+    <rect x="40" y="370" width="180" height="64" rx="14" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="130" y="409" fill="{{here.deep}}">Data</text>
+    <rect x="480" y="370" width="180" height="64" rx="14" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="570" y="409" fill="{{here.deep}}">LLM pipeline</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="130" y="205" width="220" height="64" rx="32" fill="{{paper}}" stroke="{{analyze.deep}}" stroke-width="2"/>
+    <text x="240" y="232" font-size="16" font-weight="700" fill="{{analyze.deep}}">Comprehension</text>
+    <text x="240" y="253" font-size="13" fill="{{ink}}">too much data to read it all</text>
+
+    <rect x="350" y="205" width="220" height="64" rx="32" fill="{{paper}}" stroke="{{foundations.deep}}" stroke-width="2"/>
+    <text x="460" y="232" font-size="16" font-weight="700" fill="{{foundations.deep}}">Specification</text>
+    <text x="460" y="253" font-size="13" fill="{{ink}}">intent not fully in the prompt</text>
+
+    <rect x="240" y="370" width="220" height="64" rx="32" fill="{{paper}}" stroke="{{measure.deep}}" stroke-width="2"/>
+    <text x="350" y="397" font-size="16" font-weight="700" fill="{{measure.deep}}">Generalization</text>
+    <text x="350" y="418" font-size="13" fill="{{ink}}">fails on inputs it hasn't seen</text>
+  </g>
+  <text x="350" y="470" text-anchor="middle" font-size="13" fill="{{muted}}">Each gulf calls for a different fix; name the gulf before choosing one.</text>
+</svg>

@@ -1,20 +1,25 @@
-"""Build the teaching deck from deck/ into a self-contained HTML file and a PowerPoint file.
+"""Build a teaching deck (deck/ by default) into a self-contained HTML file and a PowerPoint file.
 
-Sources (all under deck/):
-  deck.yaml                 title, subtitle, presenter, date, site_base
-  theme.yaml                font, neutral colours, one colour set per deck section
+Sources (all under the deck folder, deck/ unless --deck names another):
+  deck.yaml                 title, subtitle, presenter, date, site_base; optional
+                            section_diagram (default lifecycle.svg) and chapters ({n: title})
+  theme.yaml                font, neutral colours, one colour set per deck section; a section
+                            may set kicker: (shown on its section slide instead of "Stage n of m")
   sections/<n>-<stage>/     one Markdown file per slide, ordered by filename
   diagrams/*.svg            diagrams; colours are {{tokens}} resolved from theme.yaml
-  fonts/, vendor/reveal/    Inter and reveal.js, inlined into the HTML
+  fonts/, vendor/reveal/    Inter and reveal.js, inlined into the HTML; a deck without
+                            its own copies uses deck/'s
 
 Slide file:
   ---
   layout: diagram-bullets   # title | section | bullets | diagram | diagram-bullets | two-column | quote | closing
   title: "..."
-  diagram: grader-ladder.svg  # diagram layouts; section/title default to lifecycle.svg
+  diagram: grader-ladder.svg  # diagram layouts; section/title default to section_diagram
   highlight: measure        # optional lifecycle stage to highlight in the diagram
   nodes: [llm-as-judge]     # map node ids this slide draws on (validated)
   claims: false             # optional: slide makes no factual claims, so no sources needed
+  chapter: 3                # optional: book chapter (must be in deck.yaml chapters); shown in the kicker
+  status: draft             # optional: draft | final; drafts are marked in the kicker and counted
   ---
   One lead line (optional).
   - bullet                  # "### Heading" starts a column (two-column)
@@ -32,6 +37,7 @@ Usage:
   python tools/build_deck.py                 # build deck/build/deck.html and deck.pptx
   python tools/build_deck.py --check         # validate only
   python tools/build_deck.py --out site/deck # build into another directory
+  python tools/build_deck.py --deck evals-book-deck   # build another deck into <deck>/build
 """
 from __future__ import annotations
 
@@ -48,7 +54,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-DECK = ROOT / "deck"
+DECK = ROOT / "deck"  # the deck being built; main() repoints it for --deck
+SHARED = ROOT / "deck"  # fonts and reveal.js fall back to the original deck's copies
+SECTION_DIAGRAM = "lifecycle.svg"  # default diagram on title and section slides (deck.yaml section_diagram)
+STATUSES = {"draft", "final"}
 W, H = 13.333, 7.5  # slide size in inches (16:9)
 PX = 96  # HTML pixels per inch; 13.333 in = 1280 px
 
@@ -187,7 +196,7 @@ def load_slides(theme: dict) -> list[Slide]:
             continue
         m = re.match(r"^(\d+)-([a-z]+)$", d.name)
         if not m or m.group(2) not in theme["stages"]:
-            errors.append(f"deck/sections/{d.name}: folder must be '<n>-<stage>' with stage in {stages}")
+            errors.append(f"{d.relative_to(ROOT).as_posix()}: folder must be '<n>-<stage>' with stage in {stages}")
             continue
         for p in sorted(d.glob("*.md")):
             s = parse_slide(p, m.group(2), int(m.group(1)))
@@ -200,8 +209,15 @@ def load_slides(theme: dict) -> list[Slide]:
 
 # ---------------------------------------------------------------- validation
 
-def validate(slides: list[Slide], nodes: dict[str, str], theme: dict) -> None:
+def validate(slides: list[Slide], nodes: dict[str, str], theme: dict, deck: dict) -> None:
+    chapters = deck.get("chapters") or {}
     for s in slides:
+        ch = s.meta.get("chapter")
+        if ch is not None and ch not in chapters:
+            errors.append(f"{s.rel}: chapter {ch!r} is not in deck.yaml chapters")
+        st = s.meta.get("status")
+        if st is not None and st not in STATUSES:
+            errors.append(f"{s.rel}: status '{st}' (allowed: {', '.join(sorted(STATUSES))})")
         if s.layout not in LAYOUTS:
             errors.append(f"{s.rel}: unknown layout '{s.layout}' (allowed: {', '.join(sorted(LAYOUTS))})")
             continue
@@ -242,7 +258,7 @@ def validate(slides: list[Slide], nodes: dict[str, str], theme: dict) -> None:
         if s.layout in NEEDS_DIAGRAM and not s.meta.get("diagram"):
             errors.append(f"{s.rel}: layout '{s.layout}' needs 'diagram:'")
         if diagram and not (DECK / "diagrams" / diagram).exists():
-            errors.append(f"{s.rel}: diagram not found: deck/diagrams/{diagram}")
+            errors.append(f"{s.rel}: diagram not found: {(DECK / 'diagrams').relative_to(ROOT).as_posix()}/{diagram}")
         hl = s.meta.get("highlight")
         if hl and hl not in theme["stages"]:
             errors.append(f"{s.rel}: highlight '{hl}' is not a stage")
@@ -304,7 +320,7 @@ def diagram_name(s: Slide) -> str | None:
     if s.meta.get("diagram"):
         return str(s.meta["diagram"])
     if s.layout in ("section", "title"):
-        return "lifecycle.svg"
+        return SECTION_DIAGRAM
     return None
 
 
@@ -321,7 +337,7 @@ class Diagrams:
 
     def __init__(self, theme: dict, out: Path | None):
         self.theme, self.out, self.cache = theme, out, {}
-        self.fonts = [str(p) for p in sorted((DECK / "fonts").glob("*.ttf"))]
+        self.fonts = [str(p) for p in sorted(asset_dir("fonts").glob("*.ttf"))]
 
     def get(self, name: str, stage: str, highlight: str | None) -> tuple[str, bytes, tuple[float, float]]:
         key = (name, stage, highlight)
@@ -340,6 +356,12 @@ class Diagrams:
                 (d / f"{stem}.png").write_bytes(png)
             self.cache[key] = (svg, png, vb)
         return self.cache[key]
+
+
+def asset_dir(name: str) -> Path:
+    """fonts/ or vendor/reveal/ of the deck being built, else the shared copy under deck/."""
+    own = DECK / name
+    return own if own.exists() else SHARED / name
 
 
 def viewbox(svg: str) -> tuple[float, float]:
@@ -399,7 +421,13 @@ def layout_slide(s: Slide, theme: dict, deck: dict, dg: Diagrams, nodes: dict[st
 
     def chrome(kicker: str | None = None):
         els.append(El("rect", (0, 0, W, 0.09), fill=deep))
-        els.append(El("text", (0.6, 0.38, 9.5, 0.3), [kicker or st["label"]], size=11.5, weight=600, color=deep,
+        kick = kicker or st["label"]
+        ch = s.meta.get("chapter")
+        if ch is not None:
+            kick += f" · Ch {ch} {(deck.get('chapters') or {}).get(ch, '')}".rstrip()
+        if s.meta.get("status") == "draft":
+            kick += " · Draft"
+        els.append(El("text", (0.6, 0.38, 11.5, 0.3), [kick], size=11.5, weight=600, color=deep,
                       upper=True, tracking=0.08))
         foot = footer_text(s)
         if foot:
@@ -415,7 +443,8 @@ def layout_slide(s: Slide, theme: dict, deck: dict, dg: Diagrams, nodes: dict[st
     def title(box=(0.6, 0.7, 12.1, 0.95), size=30):
         els.append(El("text", box, [s.title], size=size, weight=600, color=ink, valign="middle", line=1.1))
 
-    stripes = lambda: [els.append(El("rect", (i * W / 7, H - 0.32, W / 7 + 0.01, 0.32), fill=c["tint"]))
+    n_st = len(theme["stages"])
+    stripes = lambda: [els.append(El("rect", (i * W / n_st, H - 0.32, W / n_st + 0.01, 0.32), fill=c["tint"]))
                        for i, c in enumerate(theme["stages"].values())]
 
     L = s.layout
@@ -434,7 +463,7 @@ def layout_slide(s: Slide, theme: dict, deck: dict, dg: Diagrams, nodes: dict[st
         els.append(El("rect", (0, 0, W, H), fill=tint))
         step = st.get("step")
         steps = sum(1 for c in theme["stages"].values() if "step" in c)
-        kicker = f"Stage {step} of {steps}" if step else st["label"]
+        kicker = st.get("kicker") or (f"Stage {step} of {steps}" if step else st["label"])
         els.append(El("text", (0.9, 1.55, 6.0, 0.4), [kicker], size=15, weight=600, color=deep, upper=True, tracking=0.08))
         tlines = text_lines(s.title, 54, 6.2, em=0.6)
         th = tlines * 54 / 72 * 1.05
@@ -506,7 +535,7 @@ def layout_slide(s: Slide, theme: dict, deck: dict, dg: Diagrams, nodes: dict[st
 
 def layout_references(refs: list[Source], theme: dict, start: int) -> list[tuple[str, list[El]]]:
     pages = []
-    st = theme["stages"]["practice"]
+    st = list(theme["stages"].values())[-1]
     chunks = [refs[i:i + REFS_PER_SLIDE] for i in range(0, len(refs), REFS_PER_SLIDE)] or [[]]
     for k, chunk in enumerate(chunks):
         els = [El("rect", (0, 0, W, 0.09), fill=st["deep"]),
@@ -611,7 +640,7 @@ def html_el(e: El, theme: dict) -> str:
 def font_face(theme: dict) -> str:
     out = []
     for name, weight in (("Regular", 400), ("Medium", 500), ("SemiBold", 600), ("Bold", 700)):
-        p = DECK / "fonts" / f"Inter-{name}.ttf"
+        p = asset_dir("fonts") / f"Inter-{name}.ttf"
         if p.exists():
             b64 = base64.b64encode(p.read_bytes()).decode()
             out.append(f"@font-face{{font-family:'{theme['font']}';font-weight:{weight};font-style:normal;"
@@ -620,7 +649,7 @@ def font_face(theme: dict) -> str:
 
 
 def render_html(pages: list[tuple[Slide | None, str, list[El]]], theme: dict, deck: dict) -> str:
-    vendor = DECK / "vendor" / "reveal"
+    vendor = asset_dir("vendor") / "reveal"
     css = (vendor / "reset.min.css").read_text(encoding="utf-8") + (vendor / "reveal.min.css").read_text(encoding="utf-8")
     js = (vendor / "reveal.min.js").read_text(encoding="utf-8") + "\n" + (vendor / "plugin" / "notes.min.js").read_text(encoding="utf-8")
     js = js.replace("</script", "<\\/script")
@@ -644,7 +673,7 @@ html,body{{background:{theme['surface']}}}
 """
     secs = []
     for s, notes, els in pages:
-        stage = s.stage if s else "practice"
+        stage = s.stage if s else list(theme["stages"])[-1]
         body = "".join(html_el(e, theme) for e in els if e.target in ("both", "html"))
         aside = f'<aside class="notes">{html.escape(notes)}</aside>' if notes else ""
         title = html.escape(s.title if s else "References")
@@ -806,15 +835,30 @@ def inter_installed() -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--out", default=str(DECK / "build"), help="output directory (default deck/build)")
+    ap.add_argument("--deck", default="deck", help="deck folder, relative to the repo root (default deck)")
+    ap.add_argument("--out", help="output directory (default <deck>/build)")
     ap.add_argument("--check", action="store_true", help="validate only; write nothing")
     args = ap.parse_args()
 
+    global DECK, SECTION_DIAGRAM
+    DECK = (ROOT / args.deck).resolve()
+    if not (DECK / "deck.yaml").exists():
+        print(f"ERROR: {DECK} has no deck.yaml")
+        return 1
+    args.out = args.out or str(DECK / "build")
     theme, deck = load_yaml(DECK / "theme.yaml"), load_yaml(DECK / "deck.yaml")
     deck.setdefault("site_base", "../")
+    SECTION_DIAGRAM = deck.get("section_diagram", SECTION_DIAGRAM)
     nodes = load_nodes()
     slides = load_slides(theme)
-    validate(slides, nodes, theme)
+    validate(slides, nodes, theme, deck)
+    drafts = [s for s in slides if s.meta.get("status") == "draft"]
+    if drafts:
+        by_ch: dict[str, int] = {}
+        for s in drafts:
+            k = f"ch {s.meta['chapter']}" if s.meta.get("chapter") is not None else "other"
+            by_ch[k] = by_ch.get(k, 0) + 1
+        print(f"DRAFT: {len(drafts)} of {len(slides)} slides ({', '.join(f'{k}: {v}' for k, v in by_ch.items())})")
     for w in warnings:
         print(f"WARN: {w}")
     if errors:

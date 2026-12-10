@@ -1,0 +1,24 @@
+title: "Evals for AI Engineers"
+subtitle: "Analyze, measure, improve"
+presenter: ""
+date: ""
+# Where "Go deeper" links point in the HTML deck (map node pages), relative to the built deck.
+site_base: "../"
+# Default diagram on the title and section slides.
+section_diagram: ami-loop.svg
+# Book: Shreya Shankar and Hamel Husain, "Evals for AI Engineers" (O'Reilly).
+# https://www.oreilly.com/library/view/evals-for-ai/9798341660717/
+# A slide's "chapter:" must be one of these; it is shown in the slide's kicker.
+chapters:
+  1: "Introduction"
+  2: "LLMs and Evaluation Basics"
+  3: "Error Analysis"
+  4: "Collaborative Evaluation"
+  5: "Automated Evaluators"
+  6: "Multi-Turn Conversations"
+  7: "Retrieval-Augmented Generation"
+  8: "Tool Use and Agents"
+  9: "CI/CD for LLM Agents"
+  10: "Interfaces for Human Review"
+  11: "Data Analysis for Traces"
+  12: "Improving LLM Agents"

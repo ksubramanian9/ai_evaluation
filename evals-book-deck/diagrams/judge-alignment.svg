@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" width="700" height="460" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Aligning an LLM judge with human labels: split the labels, iterate on dev, report once on test. -->
+  <text x="20" y="30" font-size="15" font-weight="700" fill="{{ink}}">Human pass/fail labels for one failure mode</text>
+  <g text-anchor="middle">
+    <rect x="20" y="46" width="130" height="70" rx="10" fill="{{surface}}" stroke="{{line}}" stroke-width="2"/>
+    <text x="85" y="76" font-size="15" font-weight="700" fill="{{ink}}">Train</text>
+    <text x="85" y="98" font-size="12" fill="{{muted}}">few-shot examples</text>
+    <rect x="160" y="46" width="260" height="70" rx="10" fill="{{here.tint}}" stroke="{{here.edge}}" stroke-width="2"/>
+    <text x="290" y="76" font-size="15" font-weight="700" fill="{{here.deep}}">Dev</text>
+    <text x="290" y="98" font-size="12" fill="{{ink}}">iterate on the judge prompt here</text>
+    <rect x="430" y="46" width="250" height="70" rx="10" fill="{{paper}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="555" y="76" font-size="15" font-weight="700" fill="{{here.deep}}">Test</text>
+    <text x="555" y="98" font-size="12" fill="{{ink}}">look once, at the end</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="40" y="190" width="170" height="70" rx="14" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="125" y="220" font-size="15" font-weight="700" fill="{{here.deep}}">Judge prompt</text>
+    <text x="125" y="242" font-size="12" fill="{{ink}}">criterion + examples</text>
+
+    <rect x="265" y="190" width="170" height="70" rx="14" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="350" y="220" font-size="15" font-weight="700" fill="{{here.deep}}">Run on dev</text>
+    <text x="350" y="242" font-size="12" fill="{{ink}}">critique, then pass/fail</text>
+
+    <rect x="490" y="190" width="170" height="70" rx="14" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="575" y="220" font-size="15" font-weight="700" fill="{{here.deep}}">Compare</text>
+    <text x="575" y="242" font-size="12" fill="{{ink}}">TPR and TNR vs labels</text>
+
+    <rect x="200" y="326" width="300" height="60" rx="14" fill="{{surface}}" stroke="{{line}}" stroke-width="2"/>
+    <text x="350" y="352" font-size="14" font-weight="700" fill="{{ink}}">Read the disagreements</text>
+    <text x="350" y="372" font-size="12" fill="{{muted}}">fix the definition or the examples</text>
+  </g>
+
+  <g stroke="{{muted}}" stroke-width="2.5" fill="none">
+    <path d="M 85 116 L 85 182"/>
+    <path d="M 290 116 L 330 182"/>
+    <path d="M 210 225 L 257 225"/>
+    <path d="M 435 225 L 482 225"/>
+    <path d="M 575 260 L 575 356 L 508 356"/>
+    <path d="M 200 356 L 125 356 L 125 268"/>
+  </g>
+  <g fill="{{muted}}">
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(85 184) rotate(90)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(331 184) rotate(72)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(259 225)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(484 225)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(506 356) rotate(180)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(125 266) rotate(270)"/>
+  </g>
+  <path d="M 640 116 L 640 178" fill="none" stroke="{{here.deep}}" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M -8 -9 L 9 0 L -8 9 Z" fill="{{here.deep}}" transform="translate(640 182) rotate(90)"/>
+  <text x="630" y="146" text-anchor="end" font-size="12" fill="{{here.deep}}">once, for the</text>
+  <text x="630" y="161" text-anchor="end" font-size="12" fill="{{here.deep}}">final TPR/TNR</text>
+  <text x="350" y="430" text-anchor="middle" font-size="13" fill="{{muted}}">Accuracy hides imbalance: TPR = real passes it passes, TNR = real fails it catches.</text>
+</svg>

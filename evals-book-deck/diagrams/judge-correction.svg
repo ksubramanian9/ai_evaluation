@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" width="700" height="440" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Correcting a judge's raw pass rate with its TPR/TNR (Rogan-Gladen), then bootstrapping an interval. -->
+  <text x="185" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="{{ink}}">Judge vs human, on the test set</text>
+  <g text-anchor="middle" font-size="13">
+    <text x="215" y="62" fill="{{muted}}">Judge: pass</text>
+    <text x="325" y="62" fill="{{muted}}">Judge: fail</text>
+    <text x="80" y="118" fill="{{muted}}">Human: pass</text>
+    <text x="80" y="208" fill="{{muted}}">Human: fail</text>
+
+    <rect x="160" y="76" width="110" height="84" rx="8" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="215" y="114" font-size="15" font-weight="700" fill="{{here.deep}}">caught</text>
+    <text x="215" y="136" fill="{{ink}}">true pass</text>
+    <rect x="270" y="76" width="110" height="84" rx="8" fill="{{surface}}" stroke="{{line}}" stroke-width="2"/>
+    <text x="325" y="114" font-size="15" font-weight="700" fill="{{muted}}">missed</text>
+    <text x="325" y="136" fill="{{muted}}">false fail</text>
+    <rect x="160" y="166" width="110" height="84" rx="8" fill="{{surface}}" stroke="{{line}}" stroke-width="2"/>
+    <text x="215" y="204" font-size="15" font-weight="700" fill="{{muted}}">missed</text>
+    <text x="215" y="226" fill="{{muted}}">false pass</text>
+    <rect x="270" y="166" width="110" height="84" rx="8" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="325" y="204" font-size="15" font-weight="700" fill="{{here.deep}}">caught</text>
+    <text x="325" y="226" fill="{{ink}}">true fail</text>
+  </g>
+  <g font-size="13" fill="{{ink}}">
+    <text x="20" y="290"><tspan font-weight="700" fill="{{here.deep}}">TPR</tspan> = share of real passes the judge passes</text>
+    <text x="20" y="314"><tspan font-weight="700" fill="{{here.deep}}">TNR</tspan> = share of real fails the judge fails</text>
+  </g>
+
+  <rect x="430" y="40" width="250" height="250" rx="14" fill="{{paper}}" stroke="{{here.deep}}" stroke-width="2"/>
+  <text x="555" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="{{here.deep}}">Corrected pass rate</text>
+  <text x="555" y="112" text-anchor="middle" font-size="17" fill="{{ink}}">p_obs + TNR − 1</text>
+  <line x1="470" y1="122" x2="640" y2="122" stroke="{{ink}}" stroke-width="1.5"/>
+  <text x="555" y="146" text-anchor="middle" font-size="17" fill="{{ink}}">TPR + TNR − 1</text>
+  <text x="555" y="190" text-anchor="middle" font-size="12" fill="{{muted}}">example: judge passes 80% of traffic,</text>
+  <text x="555" y="208" text-anchor="middle" font-size="12" fill="{{muted}}">TPR 0.90, TNR 0.85</text>
+  <text x="555" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="{{here.deep}}">(0.80 + 0.85 − 1) / 0.75</text>
+  <text x="555" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="{{here.deep}}">≈ 87% true pass rate</text>
+
+  <rect x="430" y="310" width="250" height="70" rx="14" fill="{{surface}}" stroke="{{line}}" stroke-width="2"/>
+  <text x="555" y="338" text-anchor="middle" font-size="14" font-weight="700" fill="{{ink}}">Bootstrap the test labels</text>
+  <text x="555" y="360" text-anchor="middle" font-size="12" fill="{{muted}}">→ a 95% interval, not one number</text>
+  <text x="350" y="420" text-anchor="middle" font-size="13" fill="{{muted}}">Only valid when the judge beats chance: TPR + TNR &gt; 1.</text>
+</svg>

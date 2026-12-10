@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 370" width="700" height="370" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Two places evaluators run: offline in CI on a fixed set, online on sampled production traces. -->
+  <text x="20" y="30" font-size="15" font-weight="700" fill="{{here.deep}}">Offline: in CI, on every change</text>
+  <g text-anchor="middle">
+    <rect x="20" y="46" width="150" height="70" rx="12" fill="{{surface}}" stroke="{{line}}" stroke-width="2"/>
+    <text x="95" y="76" font-size="14" font-weight="700" fill="{{ink}}">Prompt, model</text>
+    <text x="95" y="96" font-size="14" font-weight="700" fill="{{ink}}">or code change</text>
+    <rect x="195" y="46" width="150" height="70" rx="12" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="270" y="76" font-size="14" font-weight="700" fill="{{here.deep}}">Run the</text>
+    <text x="270" y="96" font-size="14" font-weight="700" fill="{{here.deep}}">reference set</text>
+    <rect x="370" y="46" width="150" height="70" rx="12" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="445" y="76" font-size="14" font-weight="700" fill="{{here.deep}}">Code checks</text>
+    <text x="445" y="96" font-size="14" font-weight="700" fill="{{here.deep}}">+ aligned judges</text>
+    <rect x="545" y="46" width="135" height="70" rx="12" fill="{{paper}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="612" y="76" font-size="14" font-weight="700" fill="{{here.deep}}">Gate:</text>
+    <text x="612" y="96" font-size="13" fill="{{ink}}">merge or block</text>
+  </g>
+
+  <text x="20" y="218" font-size="15" font-weight="700" fill="{{measure.deep}}">Online: on sampled production traces</text>
+  <g text-anchor="middle">
+    <rect x="20" y="234" width="150" height="70" rx="12" fill="{{surface}}" stroke="{{line}}" stroke-width="2"/>
+    <text x="95" y="264" font-size="14" font-weight="700" fill="{{ink}}">Live traffic</text>
+    <text x="95" y="284" font-size="13" fill="{{muted}}">sample, keep traces</text>
+    <rect x="195" y="234" width="150" height="70" rx="12" fill="{{measure.tint}}" stroke="{{measure.deep}}" stroke-width="2"/>
+    <text x="270" y="264" font-size="14" font-weight="700" fill="{{measure.deep}}">Same evaluators,</text>
+    <text x="270" y="284" font-size="14" font-weight="700" fill="{{measure.deep}}">run async</text>
+    <rect x="370" y="234" width="150" height="70" rx="12" fill="{{measure.tint}}" stroke="{{measure.deep}}" stroke-width="2"/>
+    <text x="445" y="264" font-size="14" font-weight="700" fill="{{measure.deep}}">Trends</text>
+    <text x="445" y="284" font-size="13" fill="{{ink}}">with intervals, alerts</text>
+    <rect x="545" y="234" width="135" height="70" rx="12" fill="{{paper}}" stroke="{{measure.deep}}" stroke-width="2"/>
+    <text x="612" y="264" font-size="14" font-weight="700" fill="{{measure.deep}}">Error</text>
+    <text x="612" y="284" font-size="14" font-weight="700" fill="{{measure.deep}}">analysis</text>
+  </g>
+
+  <g fill="{{muted}}">
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(185 81)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(360 81)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(535 81)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(185 269)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(360 269)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(535 269)"/>
+  </g>
+  <path d="M 680 269 L 692 269 L 692 152 L 270 152 L 270 130" fill="none" stroke="{{ink}}" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <path d="M -8 -9 L 9 0 L -8 9 Z" fill="{{ink}}" transform="translate(270 126) rotate(270)"/>
+  <text x="480" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="{{ink}}">new failures become reference cases</text>
+  <text x="350" y="350" text-anchor="middle" font-size="13" fill="{{muted}}">CI catches regressions you know about; production shows you the ones you don't.</text>
+</svg>

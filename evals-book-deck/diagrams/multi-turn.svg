@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" width="700" height="460" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Multi-turn: judge the session, locate the first failing turn, then reproduce it as cheaply as possible. -->
+  <text x="20" y="28" font-size="15" font-weight="700" fill="{{ink}}">One session</text>
+  <g font-size="13">
+    <rect x="20" y="44" width="250" height="44" rx="12" fill="{{surface}}" stroke="{{line}}" stroke-width="1.5"/>
+    <text x="34" y="71" fill="{{ink}}">U1  Book a table for 4, Friday</text>
+    <rect x="70" y="98" width="250" height="44" rx="12" fill="{{here.tint}}" stroke="{{here.edge}}" stroke-width="1.5"/>
+    <text x="84" y="125" fill="{{ink}}">A1  Which time? 7 or 8pm free</text>
+    <rect x="20" y="152" width="250" height="44" rx="12" fill="{{surface}}" stroke="{{line}}" stroke-width="1.5"/>
+    <text x="34" y="179" fill="{{ink}}">U2  8pm. One is vegan</text>
+    <rect x="70" y="206" width="250" height="44" rx="12" fill="{{paper}}" stroke="{{here.deep}}" stroke-width="3"/>
+    <text x="84" y="233" fill="{{ink}}">A2  Booked for 2 at 8pm</text>
+    <rect x="20" y="260" width="250" height="44" rx="12" fill="{{surface}}" stroke="{{line}}" stroke-width="1.5"/>
+    <text x="34" y="287" fill="{{ink}}">U3  It was 4 people!</text>
+    <rect x="70" y="314" width="250" height="44" rx="12" fill="{{here.tint}}" stroke="{{here.edge}}" stroke-width="1.5"/>
+    <text x="84" y="341" fill="{{ink}}">A3  Sorry, updated to 4</text>
+  </g>
+  <text x="330" y="226" font-size="12" font-weight="700" fill="{{here.deep}}">first</text>
+  <text x="330" y="242" font-size="12" font-weight="700" fill="{{here.deep}}">failure</text>
+
+  <g text-anchor="start">
+    <rect x="400" y="44" width="280" height="76" rx="14" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="418" y="74" font-size="15" font-weight="700" fill="{{here.deep}}">1  Judge the whole session</text>
+    <text x="418" y="98" font-size="12" fill="{{ink}}">did the user get what they came for?</text>
+
+    <rect x="400" y="150" width="280" height="76" rx="14" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="418" y="180" font-size="15" font-weight="700" fill="{{here.deep}}">2  Find the first failing turn</text>
+    <text x="418" y="204" font-size="12" fill="{{ink}}">later errors are often knock-on effects</text>
+
+    <rect x="400" y="256" width="280" height="102" rx="14" fill="{{paper}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="418" y="286" font-size="15" font-weight="700" fill="{{here.deep}}">3  Reproduce it cheaply</text>
+    <text x="418" y="310" font-size="12" fill="{{ink}}">needs no history → single-turn test</text>
+    <text x="418" y="330" font-size="12" fill="{{ink}}">needs history → replay the real prefix,</text>
+    <text x="418" y="348" font-size="12" fill="{{ink}}">or a simulated user</text>
+  </g>
+  <g fill="{{muted}}">
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(540 138) rotate(90)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(540 244) rotate(90)"/>
+  </g>
+  <text x="350" y="420" text-anchor="middle" font-size="13" fill="{{muted}}">Here A2 dropped a constraint from U1: a memory failure, so it needs the prefix.</text>
+</svg>

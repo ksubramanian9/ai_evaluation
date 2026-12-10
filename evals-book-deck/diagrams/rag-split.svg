@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" width="700" height="420" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- RAG: evaluate retrieval and generation separately, then end to end. -->
+  <g text-anchor="middle">
+    <rect x="10" y="70" width="110" height="64" rx="12" fill="{{surface}}" stroke="{{line}}" stroke-width="2"/>
+    <text x="65" y="107" font-size="15" font-weight="700" fill="{{ink}}">Query</text>
+
+    <rect x="150" y="70" width="150" height="64" rx="12" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="225" y="99" font-size="15" font-weight="700" fill="{{here.deep}}">Retriever</text>
+    <text x="225" y="119" font-size="12" fill="{{ink}}">top-k chunks</text>
+
+    <rect x="330" y="70" width="150" height="64" rx="12" fill="{{here.tint}}" stroke="{{here.deep}}" stroke-width="2"/>
+    <text x="405" y="99" font-size="15" font-weight="700" fill="{{here.deep}}">Generator</text>
+    <text x="405" y="119" font-size="12" fill="{{ink}}">LLM + chunks</text>
+
+    <rect x="510" y="70" width="110" height="64" rx="12" fill="{{surface}}" stroke="{{line}}" stroke-width="2"/>
+    <text x="565" y="107" font-size="15" font-weight="700" fill="{{ink}}">Answer</text>
+  </g>
+  <g fill="{{muted}}">
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(138 102)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(318 102)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(498 102)"/>
+  </g>
+
+  <path d="M 10 40 L 10 28 L 620 28 L 620 40" fill="none" stroke="{{muted}}" stroke-width="2"/>
+  <text x="315" y="20" text-anchor="middle" font-size="13" fill="{{muted}}">End to end: was the answer right and useful?</text>
+
+  <g stroke="{{here.edge}}" stroke-width="2" stroke-dasharray="5 5">
+    <line x1="225" y1="134" x2="225" y2="176"/>
+    <line x1="405" y1="134" x2="405" y2="176"/>
+  </g>
+  <rect x="40" y="180" width="300" height="170" rx="14" fill="{{paper}}" stroke="{{here.deep}}" stroke-width="2"/>
+  <text x="58" y="210" font-size="15" font-weight="700" fill="{{here.deep}}">Retrieval</text>
+  <g font-size="13" fill="{{ink}}">
+    <text x="58" y="238">Recall@k: did the right chunk arrive?</text>
+    <text x="58" y="262">Precision@k: how much noise came too?</text>
+    <text x="58" y="286">MRR / NDCG: was it near the top?</text>
+    <text x="58" y="318" fill="{{muted}}">needs query → relevant-chunk labels;</text>
+    <text x="58" y="336" fill="{{muted}}">generate them from your own chunks</text>
+  </g>
+  <rect x="360" y="180" width="300" height="170" rx="14" fill="{{paper}}" stroke="{{here.deep}}" stroke-width="2"/>
+  <text x="378" y="210" font-size="15" font-weight="700" fill="{{here.deep}}">Generation</text>
+  <g font-size="13" fill="{{ink}}">
+    <text x="378" y="238">Faithful: every claim is in the chunks</text>
+    <text x="378" y="262">Relevant: answers the question asked</text>
+    <text x="378" y="286">Complete: uses what was retrieved</text>
+    <text x="378" y="318" fill="{{muted}}">binary judges per failure mode,</text>
+    <text x="378" y="336" fill="{{muted}}">aligned like any other judge</text>
+  </g>
+  <text x="350" y="400" text-anchor="middle" font-size="13" fill="{{muted}}">A wrong answer from a missing chunk and from a misread chunk need different fixes.</text>
+</svg>

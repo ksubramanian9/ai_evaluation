@@ -18,7 +18,8 @@ Evaluation (statistical quality measurement) and testing (pass/fail engineering 
 | `tools/build_site.py` | Builds the browsable website into `site/` (gitignored); assets in `tools/site/` |
 | `tools/build_views.py` | Validates nodes, regenerates overview and progress, flags stale landscape entries |
 | `deck/` | Teaching deck sources: one Markdown file per slide, SVG diagrams, theme (see [Deck](#deck)) |
-| `tools/build_deck.py` | Builds the deck into `deck/build/` (gitignored) as `deck.html` and `deck.pptx` |
+| `tools/build_deck.py` | Builds the deck into `deck/build/` (gitignored) as `deck.html` and `deck.pptx`; `--deck` builds another deck folder |
+| `evals-book-deck/` | Second deck, same format: chapter-by-chapter notes on Shankar and Husain's *Evals for AI Engineers* (see [Book deck](#book-deck)) |
 | `quiz/` | Self-test quiz: static page plus one JSON question file per branch (see [Quiz](#quiz)) |
 | `tools/validate_quiz.py` | Validates the question bank against the map |
 | `tools/publish_pages.py` | Publishes `site/` and `quiz/` to a `gh-pages` branch for GitHub Pages (see [GitHub Pages](#github-pages)) |
@@ -88,6 +89,22 @@ A slide file has frontmatter (`layout`, `title`, optional `diagram`, `nodes`, `h
 The build fails on an unknown layout, too many bullets, a missing diagram, an unknown node id, or a hard-coded colour in an SVG. It warns on slides without sources and on text likely to overflow. The `.pptx` embeds each diagram as native SVG with a PNG fallback ([ADR 0001](docs/adr/0001-svg-diagrams-native-in-pptx-with-png-fallback.md)). PowerPoint can't embed fonts, so install `deck/fonts/*.ttf` on any machine that presents the `.pptx`; the HTML deck embeds them.
 
 Present the HTML deck in a browser: `S` opens speaker notes, `F` goes full screen, and adding `?print-pdf` to the URL then printing gives a PDF.
+
+## Book deck
+
+`evals-book-deck/` is a second deck in the same format, following the four parts of Shreya Shankar and Hamel Husain's *Evals for AI Engineers* (O'Reilly). Each part is a section (`1-foundations`, `2-analyze`, `3-measure`, `4-improve`), and `ami-loop.svg` (analyze, measure, improve) replaces the lifecycle diagram on section slides. Fonts and reveal.js come from `deck/`.
+
+Two optional frontmatter fields track reading progress:
+
+- `chapter: 5` puts the chapter in the slide's kicker (titles are listed under `chapters` in `evals-book-deck/deck.yaml`).
+- `status: draft` adds "Draft" to the kicker. Every build prints how many draft slides each chapter still has.
+
+The skeleton slides are drafts written before reading, from the authors' papers and FAQ. Each one ends its notes with a "Reading prompt" saying what to check in that chapter. Once you've read the chapter, confirm or rewrite the slide, cite the chapter page (`https://www.oreilly.com/library/view/evals-for-ai/9798341660717/chNN.html`), and change its status to `final`.
+
+```
+python tools/build_deck.py --deck evals-book-deck          # build evals-book-deck/build/deck.html and deck.pptx
+python tools/build_deck.py --deck evals-book-deck --check  # validate only
+```
 
 ## Quiz
 

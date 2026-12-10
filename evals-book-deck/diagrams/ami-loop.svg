@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560" width="560" height="560" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- Analyze -> Measure -> Improve. Ring centre (280,280), radius 180; stages at -90, 30, 150 degrees.
+       lc.<stage>.* tokens highlight one stage on its section slide, or colour all three. -->
+  <circle cx="280" cy="280" r="180" fill="none" stroke="{{line}}" stroke-width="3"/>
+  <g fill="{{muted}}">
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(435.9 190) rotate(60)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(280 460) rotate(180)"/>
+    <path d="M -8 -9 L 9 0 L -8 9 Z" transform="translate(124.1 190) rotate(300)"/>
+  </g>
+  <text x="280" y="290" text-anchor="middle" font-size="20" font-weight="600" fill="{{ink}}">Evals lifecycle</text>
+  <text x="280" y="316" text-anchor="middle" font-size="15" fill="{{muted}}">repeat every change</text>
+
+  <circle cx="280" cy="100" r="76" fill="{{lc.analyze.fill}}" stroke="{{lc.analyze.edge}}" stroke-width="3"/>
+  <text x="280" y="84" text-anchor="middle" font-size="15" font-weight="600" fill="{{lc.analyze.text}}">1</text>
+  <text x="280" y="108" text-anchor="middle" font-size="21" font-weight="600" fill="{{lc.analyze.text}}">Analyze</text>
+  <text x="280" y="130" text-anchor="middle" font-size="13" fill="{{lc.analyze.text}}">read the traces</text>
+
+  <circle cx="435.9" cy="370" r="76" fill="{{lc.measure.fill}}" stroke="{{lc.measure.edge}}" stroke-width="3"/>
+  <text x="435.9" y="354" text-anchor="middle" font-size="15" font-weight="600" fill="{{lc.measure.text}}">2</text>
+  <text x="435.9" y="378" text-anchor="middle" font-size="21" font-weight="600" fill="{{lc.measure.text}}">Measure</text>
+  <text x="435.9" y="400" text-anchor="middle" font-size="13" fill="{{lc.measure.text}}">build evaluators</text>
+
+  <circle cx="124.1" cy="370" r="76" fill="{{lc.improve.fill}}" stroke="{{lc.improve.edge}}" stroke-width="3"/>
+  <text x="124.1" y="354" text-anchor="middle" font-size="15" font-weight="600" fill="{{lc.improve.text}}">3</text>
+  <text x="124.1" y="378" text-anchor="middle" font-size="21" font-weight="600" fill="{{lc.improve.text}}">Improve</text>
+  <text x="124.1" y="400" text-anchor="middle" font-size="13" fill="{{lc.improve.text}}">fix and ship</text>
+</svg>
