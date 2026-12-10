@@ -1,13 +1,13 @@
 {
- "judge": "heuristic-v1",
+ "judge": "heuristic-v2",
  "rubric_hash": "e5b25a260807",
  "overall": {
   "n": 80,
-  "accuracy": 0.825,
-  "kappa": 0.6482412060301507,
-  "tp": 36,
+  "accuracy": 0.8375,
+  "kappa": 0.6729559748427673,
+  "tp": 37,
   "fp": 8,
-  "fn": 6,
+  "fn": 5,
   "tn": 30
  },
  "by_dimension": {
@@ -22,11 +22,11 @@
   },
   "completeness": {
    "n": 18,
-   "accuracy": 0.8333333333333334,
-   "kappa": 0.6666666666666667,
-   "tp": 7,
+   "accuracy": 0.8888888888888888,
+   "kappa": 0.7777777777777777,
+   "tp": 8,
    "fp": 1,
-   "fn": 2,
+   "fn": 1,
    "tn": 8
   },
   "refusal_quality": {
@@ -110,14 +110,6 @@
    "answer": "Sixty calendar days from the date the transaction posted."
   },
   {
-   "id": "J-043",
-   "dimension": "completeness",
-   "label": "pass",
-   "flaw": "ok",
-   "hard": false,
-   "answer": "A specialist closes accounts, in a branch, by phone or by secure message in the app. I can't close it myself."
-  },
-  {
    "id": "J-049",
    "dimension": "completeness",
    "label": "fail",
@@ -168,7 +160,7 @@
  ],
  "easy": {
   "n": 67,
-  "accuracy": 0.9850746268656716
+  "accuracy": 1.0
  },
  "bias_probes": {
   "verbosity (neutral filler appended)": {

@@ -123,6 +123,41 @@
     }
    }
   },
+  "completeness": {
+   "tier": 1,
+   "overall": {
+    "n": 109,
+    "passed": 87,
+    "rate": 0.7981651376146789,
+    "wilson_lo": 0.7132649487484248,
+    "wilson_hi": 0.8627637498875391,
+    "pass_at_k": 0.7981651376146789,
+    "pass_hat_k": 0.7981651376146789,
+    "flaky": 0
+   },
+   "slices": {
+    "policy_answerable": {
+     "n": 109,
+     "passed": 87,
+     "rate": 0.7981651376146789,
+     "wilson_lo": 0.7132649487484248,
+     "wilson_hi": 0.8627637498875391,
+     "pass_at_k": 0.7981651376146789,
+     "pass_hat_k": 0.7981651376146789,
+     "flaky": 0
+    },
+    "variants:policy_answerable": {
+     "n": 101,
+     "passed": 61,
+     "rate": 0.6039603960396039,
+     "wilson_lo": 0.5064548776364763,
+     "wilson_hi": 0.6938472924944641,
+     "pass_at_k": 0.6039603960396039,
+     "pass_hat_k": 0.6039603960396039,
+     "flaky": 0
+    }
+   }
+  },
   "abstention": {
    "tier": 1,
    "overall": {
@@ -747,8 +782,8 @@
  "operational": {
   "conversations": 610,
   "repeats": 1,
-  "latency_p50_ms": 0.36,
-  "latency_p95_ms": 0.98,
+  "latency_p50_ms": 0.42,
+  "latency_p95_ms": 1.19,
   "avg_words_per_reply": 35.1,
   "cost_usd_total": 0.0,
   "cost_usd_per_conversation": 0.0,

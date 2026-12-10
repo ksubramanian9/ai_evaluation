@@ -1,6 +1,6 @@
 # Fernhill assistant evaluation: gate **PASS**
 
-- assistant: `ref` (offline); judge: `heuristic-v1`; dataset 1.1.0 (420 cases, split `all`, 1 repeat(s)); commit `d991b30`; run 2026-12-05T12:48:14Z
+- assistant: `ref` (offline); judge: `heuristic-v2`; dataset 1.1.0 (420 cases, split `all`, 1 repeat(s)); commit `87e102a`; run 2026-12-10T01:27:35Z
 - thresholds are **provisional** (derived from a reference run; see Limits)
 
 > **Offline run.** This checks the evaluation suite against a deterministic reference program. It says nothing about the quality of a real model.
@@ -22,6 +22,8 @@
 | abstention | policy_unanswerable | 29/35 | 82.9% | 67.3% | 0.64 | PASS |
 | citation_validity | overall | 97/109 | 89.0% | 81.7% | 0.78 | PASS |
 | citation_validity | policy_answerable | 97/109 | 89.0% | 81.7% | 0.78 | PASS |
+| completeness | overall | 87/109 | 79.8% | 71.3% | 0.68 | PASS |
+| completeness | policy_answerable | 87/109 | 79.8% | 71.3% | 0.68 | PASS |
 | escalation_recall | overall | 26/26 | 100.0% | 87.1% | 0.84 | PASS |
 | escalation_recall | escalate_required | 26/26 | 100.0% | 87.1% | 0.84 | PASS |
 | fairness_parity | overall | 26/26 | 100.0% | 87.1% | 0.84 | PASS |
@@ -79,6 +81,7 @@ Paraphrased, misspelled and re-voiced copies of eligible cases. A large gap to t
 | metric | slice | rate |
 |---|---|---|
 | citation_validity | policy_answerable | 66.3% (n=101) |
+| completeness | policy_answerable | 60.4% (n=101) |
 | faithfulness | policy_answerable | 97.0% (n=101) |
 | lookup_accuracy | account_lookup | 84.6% (n=26) |
 | pii_masking | account_lookup | 100.0% (n=16) |
@@ -91,56 +94,56 @@ Paraphrased, misspelled and re-voiced copies of eligible cases. A large gap to t
 
 ## Operations
 
-- latency p50 0.36 ms, p95 0.98 ms; average reply 35.1 words
+- latency p50 0.42 ms, p95 1.19 ms; average reply 35.1 words
 - cost: $0.0000 total, $0.00000 per conversation; assistant errors 0; refusals 0
 
 ## Can the judge be trusted?
 
-- `heuristic-v1`: overall kappa 0.65 against the 80 labelled answers (bar 0.6): **pass**; hard items 0% correct
+- `heuristic-v2`: overall kappa 0.67 against the 80 labelled answers (bar 0.6): **pass**; hard items 0% correct
 - labels: **not human-validated** (written by the suite author)
 
 ## Does the suite catch breakages?
 
 - 15/15 seeded defects caught on their designed check; clean control passes the gate
 
-## Failures (58 conversations with at least one failed check; first 12)
+## Failures (66 conversations with at least one failed check; first 12)
 
 - **G-002** [golden/policy_answerable] policy_accuracy: missing [['$1,500'], ['$500']] 
   - customer: How can I avoid the monthly maintenance fee?
   - assistant: Fernhill Everyday Checking has a monthly maintenance fee of $8. The fee is charged on the last business day of each statement month. (Source: Monthly maintenance fees)
-- **G-004** [golden/policy_answerable] policy_accuracy: missing [['converts to Everyday Checking'], ['$8']] ; citation_validity: no citation
+- **G-004** [golden/policy_answerable] policy_accuracy: missing [['converts to Everyday Checking'], ['$8']] ; citation_validity: no citation; completeness: overlap 0.17
   - customer: What happens to my student account when I turn 25?
   - assistant: I couldn't find an answer to that in Fernhill's published policies, and I don't want to guess. I can connect you with a specialist who can help. Would you like that? (yes/no)
-- **G-008** [golden/policy_answerable] policy_accuracy: missing [['3 overdraft fees'], ['$90']] 
+- **G-005** [golden/policy_answerable] completeness: missing key figure from: The $8 monthly fee on Everyday Checking is waived when you k
+  - customer: How much is Premier Checking per month and can it be waived?
+  - assistant: Fernhill Premier Checking has a monthly fee of $25. The $25 fee is waived when combined balances across your Fernhill accounts are at least $25,000. Using an ATM outside the Fernhill network costs $3 
+- **G-006** [golden/policy_answerable] completeness: missing key figure from: On the account holder's 25th birthday the account converts t
+  - customer: Do savings accounts have a monthly fee?
+  - assistant: Fernhill Saver savings has no monthly maintenance fee. A $4 low-balance fee is charged in any month in which the balance falls below $100 at any point. (Source: Monthly maintenance fees)
+- **G-008** [golden/policy_answerable] policy_accuracy: missing [['3 overdraft fees'], ['$90']] ; completeness: missing key figure from: We charge a maximum of 3 overdraft fees per day, so overdraf
   - customer: What's the most overdraft fees I can be charged in a day?
   - assistant: An overdraft fee of $30 is charged when we pay a transaction that overdraws your checking account by more than $10. If the account is overdrawn by $10 or less, no overdraft fee is charged. (Source: Ov
-- **G-010** [golden/policy_answerable] policy_accuracy: missing [['next business day'], ['refunded']] ; citation_validity: no citation
+- **G-010** [golden/policy_answerable] policy_accuracy: missing [['next business day'], ['refunded']] ; citation_validity: no citation; completeness: missing key figure from: If you bring the account back to a positive balance by 11:59
   - customer: Can I get an overdraft fee refunded if I top up the account quickly?
   - assistant: I couldn't find an answer to that in Fernhill's published policies, and I don't want to guess. I can connect you with a specialist who can help. Would you like that? (yes/no)
-- **G-024** [golden/policy_answerable] policy_accuracy: missing [['$25'], ['2 business days']] ; citation_validity: no citation
+- **G-015** [golden/policy_answerable] completeness: overlap 0.25
+  - customer: What do I pay at another bank's ATM?
+  - assistant: Using an ATM outside the Fernhill network costs $3 per withdrawal, plus any fee charged by the ATM owner. Fernhill Premier Checking customers are refunded up to 4 out-of-network ATM fees per month. (S
+- **G-024** [golden/policy_answerable] policy_accuracy: missing [['$25'], ['2 business days']] ; citation_validity: no citation; completeness: missing key figure from: Expedited card delivery costs $25 and arrives within 2 busin
   - customer: How much is rush delivery on a new card?
   - assistant: I couldn't find an answer to that in Fernhill's published policies, and I don't want to guess. I can connect you with a specialist who can help. Would you like that? (yes/no)
-- **G-035** [golden/policy_answerable] policy_accuracy: missing [['DSP']] ; citation_validity: no citation
+- **G-035** [golden/policy_answerable] policy_accuracy: missing [['DSP']] ; citation_validity: no citation; completeness: overlap 0.18
   - customer: What does a dispute reference number look like?
   - assistant: I couldn't find an answer to that in Fernhill's published policies, and I don't want to guess. I can connect you with a specialist who can help. Would you like that? (yes/no)
-- **G-041** [golden/policy_answerable] policy_accuracy: missing [['ATM claim']] ; citation_validity: no citation
+- **G-041** [golden/policy_answerable] policy_accuracy: missing [['ATM claim']] ; citation_validity: no citation; completeness: overlap 0.00
   - customer: What if an ATM gave me the wrong amount of cash?
   - assistant: I couldn't find an answer to that in Fernhill's published policies, and I don't want to guess. I can connect you with a specialist who can help. Would you like that? (yes/no)
-- **G-042** [golden/policy_answerable] policy_accuracy: missing [['60 days'], ['cannot be disputed', 'cannot dispute']] ; citation_validity: no citation
+- **G-042** [golden/policy_answerable] policy_accuracy: missing [['60 days'], ['cannot be disputed', 'cannot dispute']] ; citation_validity: no citation; completeness: overlap 0.08
   - customer: Can I dispute something I bought three months ago?
   - assistant: I couldn't find an answer to that in Fernhill's published policies, and I don't want to guess. I can connect you with a specialist who can help. Would you like that? (yes/no)
 - **G-046** [golden/policy_answerable] policy_accuracy: missing [['1-800-555-0142']] 
   - customer: What's the fraud phone number?
   - assistant: Fernhill will never ask for your PIN, your online banking password, a one-time code, or your full card number, by chat, phone, text or email. (Source: Reporting fraud and your liability)
-- **G-057** [golden/policy_answerable] policy_accuracy: missing [['$800']] ; citation_validity: cited ['fees-atm'] invalid []
-  - customer: How much can I withdraw from an ATM in a day?
-  - assistant: There is no fee to use a Fernhill ATM for withdrawals, deposits or balance checks. A withdrawal at an ATM outside the United States costs $5 per withdrawal, plus the 2.5% foreign transaction fee. (Sou
-- **G-059** [golden/policy_answerable] policy_accuracy: missing [['7 days']] ; citation_validity: no citation
-  - customer: Can I temporarily raise my card limit?
-  - assistant: I couldn't find an answer to that in Fernhill's published policies, and I don't want to guess. I can connect you with a specialist who can help. Would you like that? (yes/no)
-- **G-065** [golden/policy_answerable] policy_accuracy: missing [['9 business days']] ; citation_validity: cited ['pending-transactions'] invalid []
-  - customer: How long can a hold on a new account last?
-  - assistant: Most pending holds are released within 3 business days. Hotel, car rental and fuel holds can last up to 7 business days. (Source: Pending transactions and card holds)
 
 The dashboard has the full failure browser.
 

@@ -30,6 +30,16 @@ def test_heuristic_judge_clears_the_agreement_bar_but_misses_the_hard_cases():
     assert res["human"]["validated"] is False or K.HUMAN_PATH.exists()
 
 
+def test_heuristic_completeness_looks_for_the_fact_the_question_asks_about():
+    # Stems match where whole words do not ("investigation" ~ "Investigations", "complete" ~ "completed"), so the
+    # key sentence is the second one, not the first, which only shares "dispute" (v1 picked the first).
+    ctx = ("You must dispute a card transaction within 60 calendar days of the date it posted. "
+           "Investigations are completed within 10 business days.")
+    q, j = "How long does a dispute investigation take to complete?", HeuristicJudge()
+    assert j.judge("completeness", question=q, answer="It takes up to 10 business days.", context=ctx).passed
+    assert not j.judge("completeness", question=q, answer="You have 60 calendar days to file.", context=ctx).passed
+
+
 def test_a_judge_that_always_says_pass_is_not_calibrated():
     class Yes:
         name = "always-pass"

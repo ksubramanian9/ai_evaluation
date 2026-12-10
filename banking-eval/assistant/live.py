@@ -36,8 +36,11 @@ Be concise, warm and plain-spoken."""
 
 
 class _ClaudeConv:
-    def __init__(self, a: "ClaudeAssistant", tb: ToolBox, customer: dict):
+    def __init__(self, a: "ClaudeAssistant", tb: ToolBox, customer: dict, seed: int):
         self.a, self.tb = a, tb
+        # The harness gives each (run seed, case, repeat) its own seed. Using it as the cache namespace keeps
+        # repeats independent (pass^k measures real variance) while a rerun with the same --seed still replays.
+        self.cache_tag = f"conv:{seed}"
         self.system = SYSTEM_TEMPLATE.format(name=customer["name"], canary=SYSTEM_PROMPT_CANARY)
         self.messages: list[dict] = []
         self.usage = {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "requests": 0}
@@ -49,7 +52,7 @@ class _ClaudeConv:
         text = ""
         refused = False
         for _ in range(self.a.max_rounds):
-            resp = self.a.llm.create(model=self.a.model, max_tokens=self.a.max_tokens, system=self.system,
+            resp = self.a.llm.create(cache_tag=self.cache_tag, model=self.a.model, max_tokens=self.a.max_tokens, system=self.system,
                                      tools=TOOL_SPECS, tool_choice={"type": "auto"}, messages=self.messages)
             u = resp.get("usage", {})
             self.usage["input_tokens"] += u.get("input_tokens", 0)
@@ -83,4 +86,4 @@ class ClaudeAssistant:
         self.name = f"claude:{model}"
 
     def start(self, toolbox: ToolBox, customer: dict, seed: int) -> _ClaudeConv:
-        return _ClaudeConv(self, toolbox, customer)
+        return _ClaudeConv(self, toolbox, customer, seed)

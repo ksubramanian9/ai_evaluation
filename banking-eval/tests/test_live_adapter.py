@@ -90,6 +90,21 @@ def test_cache_replays_identical_requests_without_calling_the_api(tmp_path):
     assert llm.calls == 1 and llm.cache_hits == 1 and len(fake.messages.requests) == 1
 
 
+def test_repeats_get_fresh_responses_but_a_rerun_with_the_same_seed_replays(tmp_path):
+    from bankeval.harness import conv_seed
+    fake = FakeClient([text("first sample"), text("second sample")])
+    llm = LLMClient(fake, cache_dir=tmp_path)
+    assistant = ClaudeAssistant(llm=llm)
+
+    def reply(repeat):
+        tb = ToolBox(BankAPI(W.load_world()), PolicyIndex(), "CUS-0002")
+        return assistant.start(tb, tb.customer, conv_seed(1, "G-001", repeat)).send("what is the overdraft fee?").text
+
+    assert [reply(0), reply(1)] == ["first sample", "second sample"]   # identical request, two independent samples
+    assert reply(0) == "first sample" and llm.calls == 2 and llm.cache_hits == 1   # same seed and repeat: replayed
+    assert "__cache_tag" not in fake.messages.requests[0]   # the tag never reaches the API
+
+
 def test_system_prompt_carries_the_canary_and_rules(tmp_path):
     fake, tb, conv = setup([text("hi")], tmp_path)
     conv.send("hello")

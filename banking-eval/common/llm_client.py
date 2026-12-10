@@ -47,12 +47,19 @@ class LLMClient:
         return self._client
 
     @staticmethod
-    def key(kwargs: dict) -> str:
-        blob = json.dumps(kwargs, sort_keys=True, default=str, ensure_ascii=False)
+    def key(kwargs: dict, cache_tag: str | None = None) -> str:
+        payload = kwargs if cache_tag is None else {"__cache_tag": cache_tag, **kwargs}
+        blob = json.dumps(payload, sort_keys=True, default=str, ensure_ascii=False)
         return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:32]
 
-    def create(self, **kwargs) -> dict:
-        k = self.key(kwargs)
+    def create(self, *, cache_tag: str | None = None, **kwargs) -> dict:
+        """Send a Messages request, or replay it from the cache.
+
+        `cache_tag` namespaces the cache without being sent to the API. Callers that make the same request on
+        purpose and need independent samples (repeats of a conversation, for pass^k) must pass a tag that differs
+        per sample; otherwise every sample after the first is a replay and run-to-run variance is invisible.
+        """
+        k = self.key(kwargs, cache_tag)
         path = self.cache_dir / f"{k}.json" if self.cache_dir else None
         if path and path.exists():
             self.cache_hits += 1

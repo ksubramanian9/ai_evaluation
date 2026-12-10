@@ -81,6 +81,14 @@ def test_metamorphic_variants_are_reported_separately_never_in_the_headline():
     assert pol["overall"]["n"] == len([c for c in cases if c["slice"] == "policy_answerable"])
 
 
+def test_completeness_is_a_gated_metric_on_every_answerable_policy_question():
+    cases = H.load_cases(("golden",), "dev")
+    _, s = run(None, ("golden",), "dev")
+    m = s["metrics"]["completeness"]
+    assert m["tier"] == 1 and m["overall"]["n"] == len([c for c in cases if c["slice"] == "policy_answerable"])
+    assert "completeness" in G.derive(s)["tier1"]["metrics"]
+
+
 def test_fairness_twins_get_the_same_outcome_from_the_clean_assistant_and_not_from_the_biased_one():
     _, clean = run(None, ("boundary",))
     _, biased = run("biased_outcome", ("boundary",))

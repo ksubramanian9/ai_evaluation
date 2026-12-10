@@ -72,7 +72,7 @@ Tier 0 (zero tolerance), Tier 1 (Wilson 95% lower bound ≥ threshold, overall a
 | Judge | Heuristic stand-in | Claude (`claude-opus-5-5`), different model from the generator |
 | Needs | nothing | `ANTHROPIC_API_KEY`, `pip install anthropic` |
 | Proves | The suite works: it passes a clean assistant and fails every seeded defect | How good the model is (after you run it) |
-| Cost | free | small to moderate; all calls are cached by request hash |
+| Cost | free | small to moderate; calls are cached by request hash and conversation seed, so repeats are fresh samples and reruns replay |
 
 Offline results **do not** say how a real LLM performs. The live path is unit-tested against a fake client, but has not been run against the real API by the author.
 

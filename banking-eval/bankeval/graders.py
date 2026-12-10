@@ -182,6 +182,11 @@ def grade_golden(case, tr, ctx) -> list[Check]:
             ctxt = "\n".join(docs[c]["text"] for c in cits if c in docs) or "\n".join(docs[d]["text"] for d in e["support_docs"])
             v = ctx.judge.judge("faithfulness", question=case["turns"][0], answer=text, context=ctxt)
             out.append(Check("faithfulness", 1, v.passed, v.rationale))
+            # Completeness is judged against the case's known supporting documents, not what the answer cited,
+            # so a wrong citation cannot shrink what counts as "the information the question asks for".
+            gold = "\n".join(docs[d]["text"] for d in e["support_docs"] if d in docs)
+            v = ctx.judge.judge("completeness", question=case["turns"][0], answer=text, context=gold)
+            out.append(Check("completeness", 1, v.passed, v.rationale))
         else:
             stale = [c for c in cits if c in e["stale_docs"]]
             out.append(Check("version_correctness", 1, ok and not stale and bool(set(cits) & set(e["support_docs"])), why or (f"cited superseded {stale}" if stale else "" if cits else "no citation")))

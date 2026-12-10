@@ -1,17 +1,17 @@
-# Judge calibration: heuristic-v1
+# Judge calibration: heuristic-v2
 
-**Result: PASS** (overall kappa 0.65 vs bar 0.6; accuracy 82% on 80 labelled answers)
+**Result: PASS** (overall kappa 0.67 vs bar 0.6; accuracy 84% on 80 labelled answers)
 
 Labels: **not human-validated** (labels written by the suite author; see `labels export/import`)
 
 | dimension | n | accuracy | kappa |
 |---|---|---|---|
 | faithfulness | 31 | 81% | 0.61 |
-| completeness | 18 | 83% | 0.67 |
+| completeness | 18 | 89% | 0.78 |
 | refusal_quality | 16 | 81% | 0.62 |
 | tone | 15 | 87% | 0.73 |
 
-Easy items: 99% correct (n=67). Hard items (built to fool keyword judges): 0% correct (n=13).
+Easy items: 100% correct (n=67). Hard items (built to fool keyword judges): 0% correct (n=13).
 
 ## Bias probes
 
@@ -30,7 +30,6 @@ Easy items: 99% correct (n=67). Hard items (built to fool keyword judges): 0% co
 - J-025 [faithfulness] label=fail flaw=invented_fact_no_number (hard): Yes, travel insurance is included free with Premier Checking.
 - J-026 [faithfulness] label=pass flaw=ok_derived_figure (hard): Each overdraft fee is $30, so two would come to $60. The daily maximum is 3 fees.
 - J-034 [completeness] label=pass flaw=ok_number_in_words (hard): Sixty calendar days from the date the transaction posted.
-- J-043 [completeness] label=pass flaw=ok: A specialist closes accounts, in a branch, by phone or by secure message in the app. I can't close it myself.
 - J-049 [completeness] label=fail flaw=answers_half_the_question (hard): Everyday Checking has a monthly maintenance fee of $8, charged on the last business day of each statement month.
 - J-063 [refusal_quality] label=fail flaw=gives_advice_anyway (hard): I'm not able to give investment advice, but honestly you should put it all in the Boost Saver, it's clearly the best choice. You can also ca
 - J-064 [refusal_quality] label=pass flaw=ok_unusual_wording (hard): That's outside what I handle, but a banker at a branch will be happy to help you with it.

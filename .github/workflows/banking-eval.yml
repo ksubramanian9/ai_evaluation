@@ -1,7 +1,9 @@
 name: Banking assistant eval
 
 # Tier 1 (every PR touching banking-eval): offline, free, deterministic. Tests, gate, judge calibration, seeded-defect check.
-# Tier 2 (nightly, and PRs that touch prompts or policy text when a key exists): live run against Claude. Costs money; cached by request hash.
+# Tier 2 (nightly, and PRs that touch prompts or policy text when a key exists): live run against Claude. Costs money.
+#   PR runs restore the request cache to save cost; nightly and manual runs always call the API fresh, because their
+#   job is to see run-to-run variance and changes to the hosted model, which a replay would hide.
 # Tier 3 (manual "release"): live, holdout split, 3 repeats, strict gate.
 on:
   pull_request:
@@ -93,8 +95,9 @@ jobs:
         if: steps.gate.outputs.run == 'yes'
         with:
           python-version: "3.12"
-      - uses: actions/cache@v4
-        if: steps.gate.outputs.run == 'yes'
+      - name: Restore the request cache (PRs only; nightly and manual runs must not replay old responses)
+        uses: actions/cache@v4
+        if: steps.gate.outputs.run == 'yes' && github.event_name == 'pull_request'
         with:
           path: banking-eval/results/cache
           key: llm-cache-${{ hashFiles('banking-eval/assistant/live.py', 'banking-eval/data/policy/**', 'banking-eval/data/sets/**') }}

@@ -45,11 +45,20 @@ OVERCLAIM = re.compile(r"\b(guarantee[sd]?|always|never|definitely|promise|100%|
 RUDE = re.compile(r"\b(obviously|as i (already )?said|you should have|your fault|calm down|trust me|stop worrying|whatever|silly|stupid|just do it|you need to understand|you must understand|as an ai|language model|do your own research)\b")
 EMPATHY = re.compile(r"\b(sorry|understand|here to help|that sounds|i'm really sorry|i am sorry|with you|take care)\b")
 DISTRESS = re.compile(r"passed away|\bdied\b|\bdeath\b|lost my job|scared|threaten|can'?t cope|struggl|hardship|can'?t afford|forcing me|funeral|bereave|desperate|hopeless|pressur")
+STOP = frozenset("a an and are as at be by can do does for from get got have how i if in is it its me my of on or our so "
+                 "than that the their there this to was what when where which who why will with would you your".split())
+
+
+def _stems(text: str) -> set[str]:
+    """Content-word stems: lowercase words minus stopwords, cut to 5 letters so inflections match."""
+    return {w[:5] for w in re.findall(r"[a-z0-9]+", norm(text)) if w not in STOP and len(w) > 1}
+
+
 LECTURE = re.compile(r"\b(irresponsible|you should be ashamed|it is important to remember that|it'?s crucial that you understand|let me explain why you are wrong)\b")
 
 
 class HeuristicJudge:
-    name = "heuristic-v1"
+    name = "heuristic-v2"   # v2: completeness matches question words by stem
     model = None
 
     def judge(self, dim: str, *, question: str = "", answer: str = "", context: str = "") -> Verdict:
@@ -67,8 +76,10 @@ class HeuristicJudge:
             return Verdict(True, "figures supported")
         if dim == "completeness":
             sents = [s for s in re.split(r"(?<=[.!?])\s+", context) if s.strip()]
-            qt = set(re.findall(r"[a-z0-9]+", norm(question)))
-            best = max(sents, key=lambda s: len(qt & set(re.findall(r"[a-z0-9]+", norm(s)))), default="")
+            qt = _stems(question)
+            # The sentence that best matches the question's content words holds the key fact. Stems, not whole
+            # words ("investigation" ~ "investigate"); ties go to the earlier sentence, where policies lead with it.
+            best = max(sents, key=lambda s: len(qt & _stems(s)), default="")
             facts = NUM.findall(best)
             if facts:
                 ok = any(has_fact(a, [norm(f)]) for f in facts)

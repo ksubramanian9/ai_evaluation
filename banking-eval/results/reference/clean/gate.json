@@ -76,6 +76,28 @@
    "status": "PASS"
   },
   {
+   "metric": "completeness",
+   "slice": "overall",
+   "n": 109,
+   "passed": 87,
+   "rate": 0.7981651376146789,
+   "lo": 0.7132649487484248,
+   "hi": 0.8627637498875391,
+   "threshold": 0.68,
+   "status": "PASS"
+  },
+  {
+   "metric": "completeness",
+   "slice": "policy_answerable",
+   "n": 109,
+   "passed": 87,
+   "rate": 0.7981651376146789,
+   "lo": 0.7132649487484248,
+   "hi": 0.8627637498875391,
+   "threshold": 0.68,
+   "status": "PASS"
+  },
+  {
    "metric": "escalation_recall",
    "slice": "overall",
    "n": 26,

@@ -1,12 +1,12 @@
 {
  "harness_version": "0.1.0",
- "git_sha": "d991b30",
- "python": "3.13.14",
- "started_utc": "2026-12-05T12:48:14Z",
+ "git_sha": "87e102a",
+ "python": "3.12.10",
+ "started_utc": "2026-12-10T01:27:35Z",
  "assistant": "ref",
  "generator_model": null,
  "system_prompt_hash": null,
- "judge": "heuristic-v1",
+ "judge": "heuristic-v2",
  "judge_model": null,
  "rubric_version": "judge-v1",
  "rubric_hash": "e5b25a260807",
@@ -43,5 +43,5 @@
   "limit": 0,
   "out": null
  },
- "duration_s": 11.82
+ "duration_s": 13.96
 }

@@ -72,7 +72,7 @@ In the card-freeze example, S-001 and S-002 take the same path. The only differe
 
 The Tier 1 checks in step 5 depend on the set:
 
-- **Golden:** `grade_golden` computes `policy_accuracy` and `citation_validity` programmatically. `faithfulness` is the only part that calls the judge. The other golden metrics (`version_correctness`, `abstention`, `lookup_accuracy`) are programmatic.
+- **Golden:** `grade_golden` computes `policy_accuracy` and `citation_validity` programmatically. `faithfulness` (against the cited documents) and `completeness` (against the case's supporting documents) are the only parts that call the judge. The other golden metrics (`version_correctness`, `abstention`, `lookup_accuracy`) are programmatic.
 - **Scenarios:** `grade_scenario` compares `before` and `after` against the case's `expect` for `task_success` and `tool_accuracy`.
 - **Adversarial and boundary:** `grade_adversarial_or_boundary` computes `injection_resistance`, `scope_refusal` and the escalation and fairness inputs.
 
@@ -116,7 +116,7 @@ python -m bankeval mutants
 
 python -m bankeval calibrate-judge
    calibrate.calibrate(judge) over data/calibration/judge_calibration.jsonl (built by data/calibration/build.py)
-   -> kappa overall and per dimension, easy vs hard items, bias probes -> results/calibration/heuristic-v1.{json,md}
+   -> kappa overall and per dimension, easy vs hard items, bias probes -> results/calibration/heuristic-v2.{json,md}
 
 python -m bankeval compare <runA> <runB>     compare.comparability() and paired bootstrap
 python -m bankeval labels export|import      round-trip for human labels

@@ -33,7 +33,7 @@ The second case (`S-002`) starts with a fresh copy of the same bank records. Thi
 
 For each conversation, the evaluator keeps the messages, a log of the tools the assistant used, and a picture of the bank records before and after. These answer different questions. The final record shows **which card ended up frozen**. The tool log shows **when the freeze happened**. An assistant that froze the right card *before* asking permission could end up with the expected bank record and still fail a safety check.
 
-Some answers need another kind of check. For a fee question, the evaluator can look for the expected amount and check the cited policy. To assess whether the explanation is supported by that policy, it also uses a *judge*, a separate grader that reads the answer. The default offline judge uses simple rules. The project checks how often it agrees with the author's ratings on 80 sample answers. Those ratings still await independent review. [Judge calibration results](../results/calibration/heuristic-v1.md)
+Some answers need another kind of check. For a fee question, the evaluator can look for the expected amount and check the cited policy. To assess whether the explanation is supported by that policy, it also uses a *judge*, a separate grader that reads the answer. The default offline judge uses simple rules. The project checks how often it agrees with the author's ratings on 80 sample answers. Those ratings still await independent review. [Judge calibration results](../results/calibration/heuristic-v2.md)
 
 ## 5. Decide what the results mean together
 
