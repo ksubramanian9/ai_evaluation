@@ -9,7 +9,7 @@ A complete, runnable evaluation suite for a customer-service assistant at a **fi
 ```bash
 cd banking-eval
 pip install pytest pyyaml
-python -m pytest tests -q                                   # 63 tests
+python -m pytest tests -q                                   # 83 tests
 python -m bankeval run --split all --out results/my-run     # 610 conversations in ~12 s
 python -m bankeval gate --run results/my-run                # exit 0 pass, 1 fail, 2 inconclusive
 python -m bankeval report --run results/my-run              # report.md + dashboard.html (open it in a browser)
@@ -89,7 +89,7 @@ bankeval/    harness, driver, graders, judge, calibration, gate, mutants, compar
 data/        world generator, policy corpus, test-set sources and builder, calibration set, datasheet
 docs/        task and success criteria, system card, regulatory mapping
 results/     reference run, mutant check and judge calibration for the clean assistant (checked in)
-tests/       63 tests
+tests/       83 tests
 ```
 
 ## Known limits
