@@ -1,8 +1,8 @@
 # Devil's-advocate review: "AI application evals, explained from software testing"
 
 **Date:** 2026-12-11
-**Document reviewed:** `docs/ai_application_testing_chatgpt.md`, a ChatGPT answer pasted as Markdown. The original is kept unchanged at [`docs/ai_application_testing_chatgpt.original.md`](../ai_application_testing_chatgpt.original.md), and the line numbers below refer to it.
-**Revised document:** [`docs/ai_application_testing_chatgpt.md`](../ai_application_testing_chatgpt.md)
+**Document reviewed:** `docs/ai_application_testing_chatgpt.md` (since renamed), a ChatGPT answer pasted as Markdown. The original is kept unchanged at [`docs/ai_application_testing_chatgpt.original.md`](../ai_application_testing_chatgpt.original.md), and the line numbers below refer to it.
+**Revised document:** [`docs/ai-evals-from-software-testing.md`](../ai-evals-from-software-testing.md), shown on the site as the "From testing to evals" page.
 
 ## Contents
 
@@ -174,6 +174,8 @@ A devil's-advocate review should also say what survived. These parts of the orig
 ---
 
 ## 6. Impact on the rest of the site
+
+**Status, 2026-12-11:** all P1 items are done. The four P1 node edits plus the pointer from prompt-versioning-and-change-management are in, the doc is renamed to `docs/ai-evals-from-software-testing.md`, and the site renders it as `primer.html`, with a sidebar link, a home-page pointer and a search entry. Relative links to repo files the site does not render (deck slides, banking-eval, audits) now point to GitHub. While doing this, the TPR/TNR sources were checked: the practitioner FAQ treats *failure* as the positive class, while the Rogan–Gladen correction, as `judgy` writes it, needs *pass* as the positive class. [llm-as-judge](../../map/03-measurement-methods/llm-as-judge.md) now warns about this. P2 and P3 items are still open.
 
 The main result: **most of what the revision added already exists in the map, deck and book deck.** The doc was behind the site, not ahead of it. The changes below fall into three groups:
 

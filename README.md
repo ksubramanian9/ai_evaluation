@@ -25,6 +25,7 @@ Evaluation (statistical quality measurement) and testing (pass/fail engineering 
 | `tools/publish_pages.py` | Publishes `site/` and `quiz/` to a `gh-pages` branch for GitHub Pages (see [GitHub Pages](#github-pages)) |
 | `tools/pages/` | Landing-page template used by `publish_pages.py` |
 | `research/` | Sourced notes the nodes were written from |
+| `docs/ai-evals-from-software-testing.md` | Primer for readers who know software testing: what carries over to AI evals, what changes, where the analogy breaks. Shown on the site as `primer.html` |
 | `docs/practitioner-sources.md` | Curated list of practitioner sources cited by nodes |
 | `docs/audits/` | Content audits of the map |
 | `CONTEXT.md` | Domain glossary and project context |

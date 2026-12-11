@@ -11,6 +11,7 @@ import datetime as dt
 import html
 import json
 import pathlib
+import posixpath
 import re
 import shutil
 import sys
@@ -22,6 +23,9 @@ import build_views as bv  # noqa: E402
 
 ROOT = bv.ROOT
 ASSETS = pathlib.Path(__file__).resolve().parent / "site"
+# Repo files the site does not render (deck slides, banking-eval docs, audits) are linked here.
+REPO_BLOB = "https://github.com/ksubramanian9/ai_evaluation/blob/main/"
+PRIMER = ROOT / "docs" / "ai-evals-from-software-testing.md"
 
 BRANCH_INFO = {
     "01-foundations": ("Foundations", "Statistics, ML metrics, testing basics and the mindset every later branch relies on."),
@@ -141,7 +145,10 @@ class Linker:
     def __init__(self, nodes):
         self.nodes = nodes
 
-    def rewrite(self, h, root):
+    def rewrite(self, h, root, src=None):
+        """Point .md links at site pages. With src (the source file's folder,
+        relative to ROOT), any other relative .md link goes to the file on GitHub,
+        since the published site holds only site/ and quiz/."""
         def sub(m):
             href = m.group(1)
             if re.match(r"(https?:|mailto:|#)", href):
@@ -158,6 +165,12 @@ class Linker:
                 return f'<a href="{root}nodes/{stem}.html{frag}"'
             if "landscape/" in path:
                 return f'<a href="{root}landscape.html"'
+            if src is not None:
+                target = pathlib.PurePosixPath(posixpath.normpath(posixpath.join(src, path)))
+                if target.as_posix() == "docs/ai-evals-from-software-testing.md":
+                    return f'<a href="{root}primer.html{frag}"'
+                if not target.as_posix().startswith(".."):
+                    return f'<a href="{REPO_BLOB}{target.as_posix()}{frag}"'
             return m.group(0)
         h = re.sub(r'<a href="([^"]+)"', sub, h)
         return rewrite_external(h)
@@ -176,7 +189,8 @@ def status_dot(s):
 def sidebar(nodes, root, current_node=None, current_branch=None):
     br = bv.branches(nodes)
     parts = ['<nav class="side" aria-label="Map navigation">']
-    parts.append(f'<a class="side-top" href="{root}nodes.html">All nodes</a>'
+    parts.append(f'<a class="side-top" href="{root}primer.html">From testing to evals</a>'
+                 f'<a class="side-top" href="{root}nodes.html">All nodes</a>'
                  f'<a class="side-top" href="{root}path.html">Learning path</a>'
                  f'<a class="side-top" href="{root}study-plan.html">Study plan</a>'
                  f'<a class="side-top" href="{root}../quiz/index.html">Quiz</a>'
@@ -358,7 +372,7 @@ def build(out, stale_days, hours_per_week=6.0):
             raw = strip_frontmatter(texts[n["id"]])
             raw = re.sub(r"\A\s*# .*\n", "", raw, count=1)
             h, toc = render(raw)
-            h = linker.rewrite(h, "../")
+            h = linker.rewrite(h, "../", src=posixpath.dirname(n["path"]))
             h = re.sub(r"<p><em>(Researched)", r'<p class="provenance"><em>\1', h)
             sec = research_sections.get((b, n["id"]))
             research_html = ""
@@ -495,10 +509,19 @@ def build(out, stale_days, hours_per_week=6.0):
             cell = re.sub(rf"(?<![\w/-]){re.escape(i)}(?![\w\"/-])", f'<a href="nodes/{i}.html">{i}</a>', cell)
         return f"<td>{cell}</td>"
     h = re.sub(r"<td>(.*?)</td>", link_cell, h, flags=re.S)
-    (out / "capstone.html").write_text(page("Capstone", f'<article class="prose">{linker.rewrite(h, "")}</article>', nodes), encoding="utf-8")
+    (out / "capstone.html").write_text(page("Capstone", f'<article class="prose">{linker.rewrite(h, "", src="capstone")}</article>', nodes), encoding="utf-8")
     ab, _ = render((ROOT / "README.md").read_text(encoding="utf-8"))
-    (out / "about.html").write_text(page("About", f'<article class="prose">{linker.rewrite(ab, "")}</article>', nodes), encoding="utf-8")
-    for t, u, x in (("Learning path", "path.html", "stages order"), ("Study plan", "study-plan.html", "weeks hours schedule"), ("Prerequisite graph", "graph.html", "dependencies"),
+    (out / "about.html").write_text(page("About", f'<article class="prose">{linker.rewrite(ab, "", src="")}</article>', nodes), encoding="utf-8")
+
+    # primer: the bridge essay for readers coming from software testing
+    ph, ptoc = render(PRIMER.read_text(encoding="utf-8"))
+    ph = linker.rewrite(ph, "", src="docs")
+    ptokens = ptoc[0]["children"] if ptoc and ptoc[0]["level"] == 1 and len(ptoc) == 1 else ptoc
+    (out / "primer.html").write_text(
+        page("From testing to evals", f'<div class="crumbs"><a href="index.html">Home</a> / Primer</div><article class="prose">{ph}</article>',
+             nodes, toc=toc_html(ptokens), desc="AI application evals explained from software testing."), encoding="utf-8")
+    for t, u, x in (("From testing to evals", "primer.html", "primer software testing oracle pyramid regression start"),
+                    ("Learning path", "path.html", "stages order"), ("Study plan", "study-plan.html", "weeks hours schedule"), ("Prerequisite graph", "graph.html", "dependencies"),
                     ("Capstone", "capstone.html", "RAG agent project"), ("Landscape", "landscape.html", "tools benchmarks models")):
         index_items.append({"t": t, "u": u, "b": "Page", "g": "", "x": x, "k": "Page"})
 
@@ -521,7 +544,7 @@ def build(out, stale_days, hours_per_week=6.0):
 <div><b>{sum(len(v) for v in landscape.values())}</b><span>landscape entries{stale_txt}</span></div>
 </section>
 <h2>Branches</h2><div class="bgrid">{cards}</div>
-<h2>Start here</h2><p class="muted">Nodes with no prerequisites.</p><div class="grid">{"".join(node_card(n, "") for n in start)}</div>
+<h2>Start here</h2><p>Know software testing but new to AI evals? Read <a href="primer.html">AI evals, explained from software testing</a> first.</p><p class="muted">Nodes with no prerequisites.</p><div class="grid">{"".join(node_card(n, "") for n in start)}</div>
 <h2>Beyond the map</h2>
 <div class="bgrid two"><a class="bcard" href="capstone.html"><h3>Capstone project</h3><p>Build and evaluate a RAG app, then extend it to a tool-using agent, with every step linked to nodes.</p></a>
 <a class="bcard" href="landscape.html"><h3>Landscape</h3><p>Dated tools, benchmarks and models that change faster than the concepts.</p></a></div>"""
