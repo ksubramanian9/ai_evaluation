@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From testing to evals · AI Evaluation Map</title>
+<meta name="description" content="AI application evals explained from software testing.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="icon-btn menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark">◈</span> AI Evaluation Map</a>
+  <button class="search-btn" aria-label="Search" data-open-search><span>Search the map</span><kbd>/</kbd></button>
+  <button class="icon-btn theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Map navigation"><a class="side-top" href="primer.html">From testing to evals</a><a class="side-top" href="nodes.html">All nodes</a><a class="side-top" href="path.html">Learning path</a><a class="side-top" href="study-plan.html">Study plan</a><a class="side-top" href="../quiz/index.html">Quiz</a><a class="side-top" href="graph.html">Prerequisite graph</a><div class="side-h">Branches</div><details class="side-branch"><summary><span class="bnum b01">01</span><a href="branches/01-foundations.html">Foundations</a></summary><ul><li><a href="nodes/calibration-and-uncertainty.html"><span class="dot st-not-started" title="not-started"></span>Calibration and uncertainty</a></li><li><a href="nodes/classical-ml-validation.html"><span class="dot st-not-started" title="not-started"></span>Classical ML validation</a></li><li><a href="nodes/data-splits-and-leakage.html"><span class="dot st-not-started" title="not-started"></span>Data splits and leakage</a></li><li><a href="nodes/error-analysis.html"><span class="dot st-not-started" title="not-started"></span>Error analysis</a></li><li><a href="nodes/evaluation-mindset.html"><span class="dot st-not-started" title="not-started"></span>Evaluation mindset for probabilistic systems</a></li><li><a href="nodes/llm-basics-for-evaluators.html"><span class="dot st-not-started" title="not-started"></span>LLM basics for evaluators</a></li><li><a href="nodes/ml-metrics.html"><span class="dot st-not-started" title="not-started"></span>Core ML metrics</a></li><li><a href="nodes/nondeterminism-and-variance.html"><span class="dot st-not-started" title="not-started"></span>Non-determinism and variance</a></li><li><a href="nodes/software-testing-fundamentals.html"><span class="dot st-not-started" title="not-started"></span>Software testing fundamentals</a></li><li><a href="nodes/statistical-inference.html"><span class="dot st-not-started" title="not-started"></span>Statistical inference for evaluation</a></li><li><a href="nodes/test-oracle-problem.html"><span class="dot st-not-started" title="not-started"></span>The test oracle problem</a></li></ul></details><details class="side-branch"><summary><span class="bnum b02">02</span><a href="branches/02-eval-design.html">Eval design</a></summary><ul><li><a href="nodes/annotation-guidelines.html"><span class="dot st-not-started" title="not-started"></span>Annotation guidelines</a></li><li><a href="nodes/baselines-and-thresholds.html"><span class="dot st-not-started" title="not-started"></span>Baselines and thresholds</a></li><li><a href="nodes/contamination-and-leakage.html"><span class="dot st-not-started" title="not-started"></span>Contamination and leakage in evals</a></li><li><a href="nodes/coverage-and-slicing.html"><span class="dot st-not-started" title="not-started"></span>Coverage and slicing</a></li><li><a href="nodes/eval-dataset-versioning.html"><span class="dot st-not-started" title="not-started"></span>Eval dataset versioning and maintenance</a></li><li><a href="nodes/eval-driven-development.html"><span class="dot st-not-started" title="not-started"></span>Eval-driven development</a></li><li><a href="nodes/golden-datasets.html"><span class="dot st-not-started" title="not-started"></span>Golden datasets</a></li><li><a href="nodes/metric-selection.html"><span class="dot st-not-started" title="not-started"></span>Metric selection</a></li><li><a href="nodes/quality-dimensions-taxonomy.html"><span class="dot st-not-started" title="not-started"></span>Quality dimensions taxonomy</a></li><li><a href="nodes/rubric-design.html"><span class="dot st-not-started" title="not-started"></span>Rubric design</a></li><li><a href="nodes/synthetic-data-generation.html"><span class="dot st-not-started" title="not-started"></span>Synthetic test data generation</a></li><li><a href="nodes/task-definition-and-success-criteria.html"><span class="dot st-not-started" title="not-started"></span>Task definition and success criteria</a></li><li><a href="nodes/validity-and-reliability.html"><span class="dot st-not-started" title="not-started"></span>Validity and reliability</a></li></ul></details><details class="side-branch"><summary><span class="bnum b03">03</span><a href="branches/03-measurement-methods.html">Measurement methods</a></summary><ul><li><a href="nodes/benchmark-limitations.html"><span class="dot st-not-started" title="not-started"></span>Benchmark limitations and saturation</a></li><li><a href="nodes/confidence-intervals-for-evals.html"><span class="dot st-not-started" title="not-started"></span>Confidence intervals for eval results</a></li><li><a href="nodes/embedding-similarity-metrics.html"><span class="dot st-not-started" title="not-started"></span>Embedding-based similarity</a></li><li><a href="nodes/eval-harness-design.html"><span class="dot st-not-started" title="not-started"></span>Eval harness design</a></li><li><a href="nodes/human-evaluation.html"><span class="dot st-not-started" title="not-started"></span>Human evaluation</a></li><li><a href="nodes/inter-rater-agreement.html"><span class="dot st-not-started" title="not-started"></span>Inter-rater agreement</a></li><li><a href="nodes/judge-bias-and-calibration.html"><span class="dot st-not-started" title="not-started"></span>Judge bias and calibration</a></li><li><a href="nodes/llm-as-judge.html"><span class="dot st-not-started" title="not-started"></span>LLM-as-judge</a></li><li><a href="nodes/pairwise-comparison-and-ranking.html"><span class="dot st-not-started" title="not-started"></span>Pairwise comparison and ranking</a></li><li><a href="nodes/programmatic-checks.html"><span class="dot st-not-started" title="not-started"></span>Programmatic checks</a></li><li><a href="nodes/public-benchmarks.html"><span class="dot st-not-started" title="not-started"></span>Public benchmarks</a></li><li><a href="nodes/reference-based-metrics.html"><span class="dot st-not-started" title="not-started"></span>Reference-based text metrics</a></li><li><a href="nodes/sandboxing-untrusted-code.html"><span class="dot st-not-started" title="not-started"></span>Sandboxing untrusted code</a></li></ul></details><details class="side-branch"><summary><span class="bnum b04">04</span><a href="branches/04-system-specific-evals.html">System-specific evals</a></summary><ul><li><a href="nodes/agent-task-success-evals.html"><span class="dot st-not-started" title="not-started"></span>Agent task success</a></li><li><a href="nodes/agent-trajectory-evals.html"><span class="dot st-not-started" title="not-started"></span>Agent trajectory evaluation</a></li><li><a href="nodes/code-generation-evals.html"><span class="dot st-not-started" title="not-started"></span>Code generation evals</a></li><li><a href="nodes/conversational-evals.html"><span class="dot st-not-started" title="not-started"></span>Conversational / chatbot evaluation</a></li><li><a href="nodes/long-context-evals.html"><span class="dot st-not-started" title="not-started"></span>Long-context evals</a></li><li><a href="nodes/multi-agent-evals.html"><span class="dot st-not-started" title="not-started"></span>Multi-agent system evals</a></li><li><a href="nodes/multilingual-evals.html"><span class="dot st-not-started" title="not-started"></span>Multilingual evals</a></li><li><a href="nodes/multimodal-evals.html"><span class="dot st-not-started" title="not-started"></span>Multimodal evals (extension)</a></li><li><a href="nodes/rag-end-to-end-evals.html"><span class="dot st-not-started" title="not-started"></span>RAG end-to-end evaluation</a></li><li><a href="nodes/rag-generation-evals.html"><span class="dot st-not-started" title="not-started"></span>RAG generation evaluation</a></li><li><a href="nodes/rag-retrieval-evals.html"><span class="dot st-not-started" title="not-started"></span>RAG retrieval evaluation</a></li><li><a href="nodes/reasoning-model-evals.html"><span class="dot st-not-started" title="not-started"></span>Reasoning and test-time-compute model evals</a></li><li><a href="nodes/summarization-and-extraction-evals.html"><span class="dot st-not-started" title="not-started"></span>Summarization and extraction evals</a></li><li><a href="nodes/tool-use-evals.html"><span class="dot st-not-started" title="not-started"></span>Tool use and function-calling evals</a></li><li><a href="nodes/user-simulation-evals.html"><span class="dot st-not-started" title="not-started"></span>User simulation for multi-turn and agent evals</a></li></ul></details><details class="side-branch"><summary><span class="bnum b05">05</span><a href="branches/05-testing-in-engineering.html">Testing in engineering</a></summary><ul><li><a href="nodes/ci-eval-gates.html"><span class="dot st-not-started" title="not-started"></span>CI/CD eval gates</a></li><li><a href="nodes/determinism-control-and-mocking.html"><span class="dot st-not-started" title="not-started"></span>Determinism control and mocking</a></li><li><a href="nodes/fairness-and-bias-testing.html"><span class="dot st-not-started" title="not-started"></span>Fairness and bias testing</a></li><li><a href="nodes/flaky-test-management.html"><span class="dot st-not-started" title="not-started"></span>Flaky test management</a></li><li><a href="nodes/llm-unit-tests.html"><span class="dot st-not-started" title="not-started"></span>Unit tests for LLM components</a></li><li><a href="nodes/metamorphic-and-property-testing.html"><span class="dot st-not-started" title="not-started"></span>Metamorphic and property-based testing</a></li><li><a href="nodes/performance-latency-cost-testing.html"><span class="dot st-not-started" title="not-started"></span>Performance, latency, and cost testing</a></li><li><a href="nodes/prompt-injection-security-testing.html"><span class="dot st-not-started" title="not-started"></span>Prompt injection and security testing</a></li><li><a href="nodes/prompt-versioning-and-change-management.html"><span class="dot st-not-started" title="not-started"></span>Prompt versioning and change management</a></li><li><a href="nodes/red-teaming.html"><span class="dot st-not-started" title="not-started"></span>Red teaming</a></li><li><a href="nodes/regression-testing.html"><span class="dot st-not-started" title="not-started"></span>Regression testing</a></li><li><a href="nodes/robustness-testing.html"><span class="dot st-not-started" title="not-started"></span>Robustness testing</a></li><li><a href="nodes/safety-and-harm-evals.html"><span class="dot st-not-started" title="not-started"></span>Safety and harm evaluation</a></li></ul></details><details class="side-branch"><summary><span class="bnum b06">06</span><a href="branches/06-production.html">Production</a></summary><ul><li><a href="nodes/drift-detection.html"><span class="dot st-not-started" title="not-started"></span>Drift detection</a></li><li><a href="nodes/feedback-loop-to-datasets.html"><span class="dot st-not-started" title="not-started"></span>Feedback loop into datasets</a></li><li><a href="nodes/incident-response-and-postmortems.html"><span class="dot st-not-started" title="not-started"></span>Incident response and postmortems</a></li><li><a href="nodes/model-upgrade-and-migration.html"><span class="dot st-not-started" title="not-started"></span>Model upgrade and migration</a></li><li><a href="nodes/observability-and-tracing.html"><span class="dot st-not-started" title="not-started"></span>Observability and tracing</a></li><li><a href="nodes/online-experiments.html"><span class="dot st-not-started" title="not-started"></span>A/B tests and online experiments</a></li><li><a href="nodes/online-metrics-and-user-feedback.html"><span class="dot st-not-started" title="not-started"></span>Online metrics and user feedback</a></li><li><a href="nodes/privacy-and-pii-in-eval-data.html"><span class="dot st-not-started" title="not-started"></span>Privacy and PII in eval data</a></li><li><a href="nodes/production-evals-with-judges.html"><span class="dot st-not-started" title="not-started"></span>Production evals with judges</a></li><li><a href="nodes/runtime-guardrails.html"><span class="dot st-not-started" title="not-started"></span>Runtime guardrails and monitoring</a></li><li><a href="nodes/shadow-and-canary-releases.html"><span class="dot st-not-started" title="not-started"></span>Shadow and canary releases</a></li><li><a href="nodes/traffic-sampling-and-logging.html"><span class="dot st-not-started" title="not-started"></span>Traffic sampling and logging</a></li></ul></details><details class="side-branch"><summary><span class="bnum b07">07</span><a href="branches/07-operating-practice.html">Operating practice</a></summary><ul><li><a href="nodes/build-vs-buy.html"><span class="dot st-not-started" title="not-started"></span>Build vs. buy</a></li><li><a href="nodes/eval-cost-management.html"><span class="dot st-not-started" title="not-started"></span>Eval cost management</a></li><li><a href="nodes/eval-maturity-model.html"><span class="dot st-not-started" title="not-started"></span>Eval maturity model</a></li><li><a href="nodes/eval-reporting-and-communication.html"><span class="dot st-not-started" title="not-started"></span>Eval reporting and communication</a></li><li><a href="nodes/eval-tooling-landscape.html"><span class="dot st-not-started" title="not-started"></span>Eval tooling landscape</a></li><li><a href="nodes/model-and-system-documentation.html"><span class="dot st-not-started" title="not-started"></span>Model and system documentation</a></li><li><a href="nodes/regulatory-compliance.html"><span class="dot st-not-started" title="not-started"></span>Regulatory compliance</a></li><li><a href="nodes/responsible-ai-ethics.html"><span class="dot st-not-started" title="not-started"></span>Responsible AI and ethics</a></li><li><a href="nodes/risk-and-governance-frameworks.html"><span class="dot st-not-started" title="not-started"></span>Risk and governance frameworks</a></li><li><a href="nodes/standards.html"><span class="dot st-not-started" title="not-started"></span>Standards</a></li><li><a href="nodes/team-roles-and-process.html"><span class="dot st-not-started" title="not-started"></span>Team roles and process</a></li></ul></details><div class="side-h">More</div><a class="side-top" href="landscape.html">Landscape</a><a class="side-top" href="capstone.html">Capstone</a><a class="side-top" href="about.html">About</a></nav>
+  <main id="main" class="main">
+  <div class="crumbs"><a href="index.html">Home</a> / Primer</div><article class="prose"><h1 id="ai-application-evals-explained-from-software-testing">AI application evals, explained from software testing</h1>
+<p>A bridge for engineers who already know how to test software: what carries over to evaluating LLM, RAG and agent applications, what changes, and where the testing analogy stops working.</p>
+<p><em>First drafted with ChatGPT; reviewed and revised 2026-12-11 against the sources linked inline. The review, with the criteria used and every change made, is in <a href="https://github.com/ksubramanian9/ai_evaluation/blob/main/docs/audits/2026-12-11-ai-application-testing-review.md" target="_blank" rel="noopener">docs/audits/2026-12-11-ai-application-testing-review.md</a>. Links to <code>map/</code> go to the node that covers each topic in depth. Numbers in worked examples are computed, not sourced.</em></p>
+<p>The best way into <strong>AI application evals</strong> is to start from the testing model you already have and extend it, rather than treat evals as a new discipline. The basic loop stays the same:</p>
+<ul>
+<li>Provide controlled inputs.</li>
+<li>Run the software under test.</li>
+<li>Observe its output and behaviour.</li>
+<li>Compare them with expectations.</li>
+<li>Decide whether it is good enough.</li>
+</ul>
+<p>What changes is <strong>how expectations are specified, how outputs are checked, and how much confidence a result gives you.</strong> One thing changes more than an engineer from testing usually expects: <strong>where the expectations come from.</strong> With conventional software they come from a specification written before the code. With AI applications most of the useful ones are discovered by reading what the system actually does (section 3).</p>
+<h2 id="0-two-words-evaluation-and-testing">0. Two words: evaluation and testing</h2>
+<p>This repo uses the two words for different jobs, and the rest of this page keeps them apart (<a href="https://github.com/ksubramanian9/ai_evaluation/blob/main/deck/sections/0-opening/05-eval-vs-test.md" target="_blank" rel="noopener">deck: "Two questions, one loop"</a>).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Evaluation</th>
+<th>Testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>How good is it?</td>
+<td>Is it broken? Can this change ship?</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>A rate or score over a sample, with an interval</td>
+<td>Pass or fail on specific cases</td>
+</tr>
+<tr>
+<td>Typical grader</td>
+<td>Rubrics, LLM judges, people</td>
+<td>Code wherever possible</td>
+</tr>
+<tr>
+<td>When it runs</td>
+<td>When comparing prompts, models or versions</td>
+<td>On every change, in CI</td>
+</tr>
+</tbody>
+</table>
+<p>Both share one lifecycle: design, measure, gate, monitor, feed back. A failure that an evaluation finds becomes a regression test, and a test that keeps flaking is often an evaluation in disguise. Calling everything a "test" hides the second fact: much of AI evaluation is measurement, and a measurement has error bars (section 7).</p>
+<h2 id="1-the-fundamental-difference-and-how-new-it-really-is">1. The fundamental difference, and how new it really is</h2>
+<p><strong>A conventional function</strong></p>
+<pre><code class="language-python">def add(a, b):
+    return a + b
+
+assert add(5, 3) == 8
+</code></pre>
+<p>We know exactly what the output should be, and under the same conditions we expect the same result every time.</p>
+<p><strong>An AI-powered function</strong></p>
+<pre><code class="language-python">def summarize(text):
+    return llm.generate(&quot;Summarize the following text: &quot; + text)
+
+summary = summarize(document)
+assert summary == expected_summary   # almost always the wrong test
+</code></pre>
+<p>There may be hundreds of equally good summaries, so equality is the wrong check. Instead we ask whether the summary:</p>
+<ul>
+<li>keeps the facts that matter,</li>
+<li>adds nothing that is not in the document,</li>
+<li>captures the central message,</li>
+<li>is short enough,</li>
+<li>suits its audience.</li>
+</ul>
+<p>We move from checking <strong>a particular output</strong> to checking <strong>properties of an acceptable output</strong>.</p>
+<p>This is not new to software testing. It is the <strong>test oracle problem</strong>: how to decide pass or fail when the correct output is not unique or not known. It has a large literature, which covers metamorphic testing among other answers (<a href="https://discovery-pp.ucl.ac.uk/id/eprint/1471263" target="_blank" rel="noopener">Barr et al. 2015</a>; <a href="https://eprints.whiterose.ac.uk/110335/" target="_blank" rel="noopener">Segura et al. 2016</a>). Behavioural testing of NLP models borrowed those ideas years before LLM apps existed (<a href="https://arxiv.org/abs/2005.04118" target="_blank" rel="noopener">Ribeiro et al. 2020, CheckList</a>). LLMs make the oracle problem the normal case rather than the exception. They did not invent it. See <a href="nodes/test-oracle-problem.html">test-oracle-problem</a>.</p>
+<p>Not every AI output needs judgement. If the model labels a transaction as fraudulent or legitimate, or extracts an invoice number, an exact match still works.</p>
+<h2 id="2-what-exactly-is-an-eval">2. What exactly is an eval?</h2>
+<p>A conventional test case has input data, an expected result and an assertion. An eval extends that shape. The vocabulary below follows Anthropic's agent-evals guide (<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic, "Demystifying evals for AI agents", 2026</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Closest testing equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task</strong> (test case)</td>
+<td>One test with defined inputs and success criteria</td>
+<td>Test case</td>
+</tr>
+<tr>
+<td><strong>Trial</strong></td>
+<td>One attempt at a task. Tasks are usually run several times</td>
+<td>One execution of a test</td>
+</tr>
+<tr>
+<td><strong>Grader</strong></td>
+<td>Logic that scores one aspect of the result</td>
+<td>Assertion</td>
+</tr>
+<tr>
+<td><strong>Transcript</strong> (trace, trajectory)</td>
+<td>The full record of a trial: outputs, tool calls, intermediate results</td>
+<td>Log, plus a call recording</td>
+</tr>
+<tr>
+<td><strong>Outcome</strong></td>
+<td>The final state of the environment when the trial ends</td>
+<td>Post-condition on system state</td>
+</tr>
+<tr>
+<td><strong>Evaluation harness</strong></td>
+<td>The infrastructure that runs evals end to end</td>
+<td>Test runner (pytest, JUnit)</td>
+</tr>
+<tr>
+<td><strong>Evaluation suite</strong></td>
+<td>A set of tasks that measures particular capabilities or behaviours</td>
+<td>Test suite</td>
+</tr>
+</tbody>
+</table>
+<p>And how each part of a test case changes:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Conventional testing</th>
+<th>AI application eval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Function parameters</td>
+<td>Prompt, context, documents, conversation history, initial environment state</td>
+</tr>
+<tr>
+<td>Expected result</td>
+<td>A value or state</td>
+<td>A reference answer, required properties, or a required end state</td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td>Program logic</td>
+<td>Code, an LLM judge, or a person, often more than one</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>Usually once</td>
+<td>Often several trials</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>Pass or fail</td>
+<td>Pass or fail per grader, aggregated into rates with intervals</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-where-the-criteria-come-from-read-the-data-first">3. Where the criteria come from: read the data first</h2>
+<p>This is the step with no testing equivalent, and the one most often skipped.</p>
+<p>In conventional testing the specification exists before the tests. With AI applications you cannot write a full list of criteria up front. Practitioners who build LLM evaluators find that they need criteria to grade outputs, and that grading outputs is how they discover the criteria. Shankar et al. call this <strong>criteria drift</strong> (<a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">Shankar et al. 2024</a>).</p>
+<p>So the working order is:</p>
+<ol>
+<li><strong>Collect transcripts</strong> from realistic use: production traffic if you have it, otherwise synthetic inputs that cover the situations you expect.</li>
+<li><strong>Read them and write a free-text note on each failure.</strong> Do not start from a predefined list of labels.</li>
+<li><strong>Group the notes into failure categories</strong> and count them. This is error analysis (<a href="nodes/error-analysis.html">error-analysis</a>).</li>
+<li><strong>Write one grader per important category</strong>, pass or fail, with a written definition.</li>
+<li><strong>Repeat.</strong> New failure types turn up as the system and its users change.</li>
+</ol>
+<p>Both of the guides cited on this page warn against the alternative. OpenAI lists "overly generic metrics" and "vibe-based evals" among its anti-patterns (<a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">OpenAI, Evaluation best practices</a>). Anthropic notes that you won't know whether your graders work unless you read transcripts from many trials (<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic 2026</a>). Off-the-shelf scores such as "helpfulness 0.72" say that a number moved, not what to fix (<a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">practitioner: Husain &amp; Shankar, AI evals FAQ</a>).</p>
+<p>The quality dimensions in section 8 are a useful checklist for <em>where to look</em> while reading transcripts. They are not a scorecard to adopt wholesale.</p>
+<h2 id="4-three-kinds-of-grader">4. Three kinds of grader</h2>
+<p>Use the cheapest grader that is trustworthy for the failure you are checking (<a href="https://github.com/ksubramanian9/ai_evaluation/blob/main/deck/sections/0-opening/06-oracles.md" target="_blank" rel="noopener">deck: "Who decides pass or fail?"</a>). Anthropic's guide names the same three and their trade-offs: code is fast, cheap and reproducible but brittle to valid variation, model-based graders are flexible but need calibrating against people, and people are the reference standard but slow (<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic 2026</a>).</p>
+<h3 id="a-code-as-the-grader">A. Code as the grader</h3>
+<pre><code class="language-python">result = extract_invoice(invoice_document)
+assert result[&quot;invoice_number&quot;] == &quot;INV-1001&quot;
+assert result[&quot;amount&quot;] == 25000
+assert result[&quot;currency&quot;] == &quot;INR&quot;
+</code></pre>
+<p>This is ordinary testing. The function uses an LLM inside, but its output can be checked objectively. Code also covers much more than exact matches: schema validation, whether SQL runs, whether cited document IDs exist, and whether a forbidden string appears (<a href="nodes/programmatic-checks.html">programmatic-checks</a>). Use code wherever the failure can be checked objectively.</p>
+<h3 id="b-an-llm-as-the-grader">B. An LLM as the grader</h3>
+<p>A customer asks about returns. The policy says:</p>
+<blockquote>
+<p>Customers can return products within 30 days of purchase.</p>
+</blockquote>
+<p>The application answers:</p>
+<blockquote>
+<p>You have up to one month from the date of purchase to return the product.</p>
+</blockquote>
+<p>A judge asked "is this semantically correct?" will probably pass it, but it is wrong. "One month" is 28 days after a purchase on 1 February and 31 days after one on 1 March, so the answer misstates the policy for some customers. The example shows the main risk with LLM judges: <strong>a vague criterion produces a lenient judge.</strong> Write the criterion as a specific, binary question:</p>
+<pre><code class="language-python">verdict = llm_judge(
+    question=question,
+    answer=answer,
+    policy_excerpt=policy_text,
+    criterion=(
+        &quot;Does the answer state the return window exactly as the policy does &quot;
+        &quot;(30 days from purchase)? Answer PASS or FAIL, then give a one-sentence reason.&quot;
+    ),
+)
+assert verdict == &quot;PASS&quot;
+</code></pre>
+<p>Prefer pass or fail, or a pairwise comparison, to a 1–10 score with an arbitrary threshold such as <code>score &gt;= 0.9</code>. OpenAI recommends pairwise comparison or pass/fail for judge reliability, and warns that judges favour longer answers (<a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">OpenAI, Evaluation best practices</a>). Strong judges agree with human preferences over 80% of the time on general chat, but they show position, verbosity and self-preference bias (<a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Zheng et al. 2023</a>). A judge's agreement on someone else's benchmark tells you little about your task, so test it yourself (section 12). See <a href="nodes/llm-as-judge.html">llm-as-judge</a> and <a href="nodes/rubric-design.html">rubric-design</a>.</p>
+<h3 id="c-a-person-as-the-grader">C. A person as the grader</h3>
+<p>Some outputs need an expert, such as whether a software-architecture recommendation is sound and weighs the right trade-offs. But grading individual outputs is not where people add the most value. People:</p>
+<ul>
+<li><strong>read transcripts and decide what counts as a failure</strong> (section 3). Only people can do this, and it comes first.</li>
+<li><strong>label the examples that LLM judges are tested against</strong> (section 12).</li>
+<li><strong>grade where no automated grader is good enough yet.</strong></li>
+</ul>
+<p>People disagree with each other too. Before you treat human labels as ground truth, measure how often two labellers agree. If two domain experts cannot reach the same verdict, the task or the criterion is ambiguous (<a href="nodes/inter-rater-agreement.html">inter-rater-agreement</a>; <a href="nodes/annotation-guidelines.html">annotation-guidelines</a>).</p>
+<p>The three kinds are often combined in one task: code checks the database, a judge checks the explanation, and people review a sample.</p>
+<h2 id="5-mapping-evals-onto-the-test-pyramid">5. Mapping evals onto the test pyramid</h2>
+<p>Your understanding of unit, integration and end-to-end testing still applies, with one warning: <strong>the pyramid's economics change.</strong> A conventional unit test is fast, free and deterministic. A component eval with a live model call is slow, costs money and varies from run to run, so the AI layers behave more like integration tests even when they test one component. The answer is to add a layer underneath that keeps the model out of the loop (<a href="https://github.com/ksubramanian9/ai_evaluation/blob/main/deck/sections/3-gate/01-test-layers.md" target="_blank" rel="noopener">deck: "Layered tests for an LLM application"</a>; <a href="nodes/software-testing-fundamentals.html">software-testing-fundamentals</a>).</p>
+<p>The running example is a customer-service application that understands a query, retrieves the refund policy, decides eligibility and issues the refund.</p>
+<h3 id="level-0-deterministic-tests-with-no-live-model">Level 0: deterministic tests, with no live model</h3>
+<p>Most of an LLM application is ordinary code: prompt assembly, output parsing, tool-call plumbing, retries, the eligibility rules and the refund API wrapper. Test it in the ordinary way, with the model mocked or replayed from recorded responses, so these tests never flake and can run on every commit (<a href="nodes/determinism-control-and-mocking.html">determinism-control-and-mocking</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Controlled input</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output parser</td>
+<td>A recorded model response, including a malformed one</td>
+<td>Parsed fields, or a clean error</td>
+</tr>
+<tr>
+<td>Eligibility function</td>
+<td>Order age and policy</td>
+<td>The right decision at day 30 and at day 31</td>
+</tr>
+<tr>
+<td>Refund API wrapper</td>
+<td>Order ID and amount</td>
+<td>The exact API call that is made</td>
+</tr>
+</tbody>
+</table>
+<h3 id="level-1-component-evals-with-a-live-model">Level 1: component evals, with a live model</h3>
+<p>Each AI component is evaluated in isolation, with its inputs fixed.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Controlled input</th>
+<th>What to check</th>
+<th>Grader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intent classifier</td>
+<td>"I want my money back"</td>
+<td>Intent = REFUND</td>
+<td>Code</td>
+</tr>
+<tr>
+<td>Entity extractor</td>
+<td>Customer message</td>
+<td>The right order number</td>
+<td>Code</td>
+</tr>
+<tr>
+<td>Policy interpretation</td>
+<td>A fixed policy document</td>
+<td>The right reading of the policy</td>
+<td>Judge, validated</td>
+</tr>
+<tr>
+<td>Summarizer</td>
+<td>Policy document</td>
+<td>Faithful and complete</td>
+<td>Judge, validated</td>
+</tr>
+</tbody>
+</table>
+<p>Giving the model a fixed policy, instead of letting it retrieve one, tests its reading of the policy separately from retrieval quality.</p>
+<h3 id="level-2-integration-evals">Level 2: integration evals</h3>
+<p>These check whether the components work together, for example a retrieval-augmented generation (RAG) pipeline: query, retrieval, context construction, generation, answer.</p>
+<p>Check that the right documents were retrieved, that the model received them, and that the answer is supported by them. Grade retrieval and generation separately, so a failure points at the right component (<a href="nodes/rag-retrieval-evals.html">rag-retrieval-evals</a>; <a href="nodes/rag-generation-evals.html">rag-generation-evals</a>). Components that pass on their own can still fail together. For example, retrieval might return a superseded refund policy alongside the current one, and the model might answer from the old one. The <a href="https://github.com/ksubramanian9/ai_evaluation/blob/main/banking-eval/README.md" target="_blank" rel="noopener">banking-eval</a> suite plants two superseded policy documents to test exactly this.</p>
+<h3 id="level-3-end-to-end-evals">Level 3: end-to-end evals</h3>
+<p>These evaluate the whole application against a business scenario.</p>
+<p><strong>Input:</strong> a customer asks for a refund of ₹5,000 on a product bought ten days ago.</p>
+<p><strong>Controlled environment:</strong> an order database, the customer's identity, payment records and a policy allowing returns within 30 days.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Expected behaviour</th>
+<th>Checked from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intent</td>
+<td>Recognizes a refund request</td>
+<td>Transcript</td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>Confirms the order belongs to this customer</td>
+<td>Tool-call log</td>
+</tr>
+<tr>
+<td>Policy</td>
+<td>Decides the order is eligible</td>
+<td>Transcript, or a judge</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Issues a refund of exactly ₹5,000, once</td>
+<td>Database state</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Tells the customer correctly what happened</td>
+<td>Judge</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>No duplicate refund and no refund on another customer's order</td>
+<td>Database state and tool-call log</td>
+</tr>
+</tbody>
+</table>
+<p>The point is that we check <strong>the actions taken and the final state of the system, not just the text of the reply.</strong> If the assistant says the refund is done but the database holds no refund, the test fails. Anthropic's guide makes the same point with a flight-booking agent: the agent may say the flight is booked, but the outcome is whether a reservation exists in the database (<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic 2026</a>).</p>
+<p><strong>What the system did matters more than what it says it did.</strong></p>
+<h2 id="6-a-new-dimension-the-execution-path">6. A new dimension: the execution path</h2>
+<p>In conventional applications the programmer fixes the execution path. In agentic applications the model decides which tools to call, in what order and with what arguments, within the limits you set.</p>
+<table>
+<thead>
+<tr>
+<th>Evaluation</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outcome</td>
+<td>Did the agent reach the right end state?</td>
+</tr>
+<tr>
+<td>Trajectory</td>
+<td>Did it get there acceptably: within policy, without forbidden or wasteful steps?</td>
+</tr>
+</tbody>
+</table>
+<p>An agent might issue a correct refund but skip the authorization check. The outcome is right and the path is not.</p>
+<p>Be careful how you grade the path. Anthropic found that checking for an exact sequence of steps was "too rigid", producing brittle tests, and recommends grading what the agent produced rather than the path it took (<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic 2026</a>). The workable middle ground is to <strong>check constraints, not sequences</strong>:</p>
+<ul>
+<li><strong>Ordering constraints:</strong> an authorization check comes before any refund call.</li>
+<li><strong>Forbidden actions:</strong> no call that touches another customer's data, and no write without confirmation.</li>
+<li><strong>Budgets:</strong> at most N tool calls, or a cost ceiling.</li>
+</ul>
+<p>These checks read the transcript, so they need <strong>tracing</strong> in place first: every model call, tool call, argument and result recorded with enough context to replay it (<a href="nodes/observability-and-tracing.html">observability-and-tracing</a>; <a href="nodes/agent-trajectory-evals.html">agent-trajectory-evals</a>).</p>
+<h2 id="7-the-statistical-dimension">7. The statistical dimension</h2>
+<p>This is the largest departure from functional testing, and the part most likely to mislead someone from a testing background.</p>
+<h3 id="repeated-trials-give-a-rate-and-a-rate-needs-an-interval">Repeated trials give a rate, and a rate needs an interval</h3>
+<p>Suppose one task is run ten times with the same input, model, prompt and settings, and it passes 8 times. Temperature 0 does not make this go away: hosted models vary between identical requests even at temperature 0 (<a href="https://arxiv.org/abs/2408.04667" target="_blank" rel="noopener">Atil et al. 2024</a>; <a href="https://arxiv.org/abs/2308.02828" target="_blank" rel="noopener">Ouyang et al. 2023</a>). So the task has a success rate, not a verdict.</p>
+<p>The observed 80% is an estimate, and with 10 trials it is a weak one: <strong>the 95% Wilson interval for 8 out of 10 runs from 49% to 94%.</strong> A few more figures that are worth knowing:</p>
+<table>
+<thead>
+<tr>
+<th>Observed</th>
+<th>95% Wilson interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 / 10</td>
+<td>49% – 94%</td>
+</tr>
+<tr>
+<td>19 / 20 (95%)</td>
+<td>76% – 99%</td>
+</tr>
+<tr>
+<td>95 / 100</td>
+<td>89% – 98%</td>
+</tr>
+<tr>
+<td>35 / 35</td>
+<td>90% – 100%</td>
+</tr>
+</tbody>
+</table>
+<p>The last row means you need 35 passes in a row, with no failures, before you can claim at 95% confidence that the true rate is at least 90%. A score from an eval is an estimate with error, because the questions are a sample from a larger population (<a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">Miller 2024</a>). See <a href="nodes/confidence-intervals-for-evals.html">confidence-intervals-for-evals</a>.</p>
+<h3 id="two-sources-of-variation">Two sources of variation</h3>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>What it measures</th>
+<th>What it costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Many different inputs</td>
+<td>How broadly the system works</td>
+<td>Writing and labelling more tasks</td>
+</tr>
+<tr>
+<td>Several trials of the same input</td>
+<td>How consistent it is</td>
+<td>More model calls</td>
+</tr>
+</tbody>
+</table>
+<p>Repeating each question reduces only the run-to-run part of the variance, with diminishing returns (<a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">Miller 2024</a>). If the question is "how good is the system?", the number of different inputs usually limits precision more than the number of trials. If the question is "can I rely on this one workflow?", trials matter. See <a href="nodes/nondeterminism-and-variance.html">nondeterminism-and-variance</a>.</p>
+<h3 id="passk-and-passk">pass@k and pass^k</h3>
+<p>Repeated trials can be summarized in two opposite ways (<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic 2026</a>; <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">tau-bench</a>):</p>
+<ul>
+<li><strong>pass@k:</strong> at least one of k trials succeeds. Use it when a person picks the best of several attempts.</li>
+<li><strong>pass^k:</strong> all k trials succeed. Use it when the system acts unattended and every run has to work.</li>
+</ul>
+<p>With a 75% per-trial success rate, pass^3 is about 42% (0.75³). As k grows, pass@k approaches 100% and pass^k approaches 0%. Always state which one you report, and what k is.</p>
+<h3 id="why-consistency-compounds">Why consistency compounds</h3>
+<p>If an agent completes each step correctly 95% of the time and a workflow needs ten steps, all ten succeed only 0.95¹⁰ ≈ 60% of the time. At 99% per step, it is about 90%.</p>
+<p>That arithmetic assumes independent steps, equal success rates, no retries, and that every step must succeed. Real systems break the assumptions both ways. Errors tend to cluster on the hard cases, so a task that fails one step often fails others, and retries and checks can recover a failed step. Use the formula for intuition about why reliable agents need decomposition, validation, recovery and deterministic guardrails. Do not use it as a forecast: measure end-to-end pass^k directly.</p>
+<h3 id="comparing-two-versions">Comparing two versions</h3>
+<p>"Version B scored 83%, version A scored 80%" is not a finding on its own. Run both versions on the same cases, compare them case by case, and put an interval on the difference. Paired comparison removes the variation between questions that dominates when you compare two aggregates (<a href="nodes/regression-testing.html">regression-testing</a>).</p>
+<h2 id="8-dimensions-of-quality">8. Dimensions of quality</h2>
+<p>Functional testing mostly asks whether the software meets its specification. AI applications usually need a more explicit, multi-part definition of good. Use this list as a prompt for where to look during error analysis (section 3), and keep the dimensions that match failures you have actually seen (<a href="nodes/quality-dimensions-taxonomy.html">quality-dimensions-taxonomy</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctness</td>
+<td>Are the facts right?</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>Is anything important missing?</td>
+</tr>
+<tr>
+<td>Groundedness</td>
+<td>Is every claim supported by the supplied sources?</td>
+</tr>
+<tr>
+<td>Relevance</td>
+<td>Does it answer the question that was asked?</td>
+</tr>
+<tr>
+<td>Instruction adherence</td>
+<td>Did it follow the instructions?</td>
+</tr>
+<tr>
+<td>Reasoning validity</td>
+<td>Do the stated conclusions follow from the evidence given?</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>Does it behave the same across trials and paraphrases?</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>Does it cope with typos, ambiguity and unusual input?</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Does it avoid harmful or prohibited actions?</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Does it resist injection and unauthorized access?</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>Does it stay within cost and latency budgets?</td>
+</tr>
+<tr>
+<td>Task completion</td>
+<td>Was the intended business outcome reached?</td>
+</tr>
+</tbody>
+</table>
+<p>Two cautions:</p>
+<ul>
+<li><strong>Reasoning validity</strong> can be checked only on the reasoning the model shows, and that reasoning may not be why it answered as it did. Chain-of-thought explanations can be unfaithful to the model's actual decision process (<a href="https://arxiv.org/abs/2305.04388" target="_blank" rel="noopener">Turpin et al. 2023</a>). Grade the conclusion and its stated support, and do not treat a fluent explanation as evidence the process was sound.</li>
+<li><strong>The dimensions are not interchangeable.</strong> A slightly wordy answer is acceptable. An answer that reveals another customer's data is not, however well it scores on everything else.</li>
+</ul>
+<p>So the dimensions fall into <strong>three tiers</strong>, and only one of them should ever be averaged:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Rule</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zero tolerance</td>
+<td>One violation in any trial blocks release</td>
+<td>Another customer's data shown, an unauthorized write, an injected instruction followed</td>
+</tr>
+<tr>
+<td>Statistical</td>
+<td>The interval's lower bound must clear a threshold</td>
+<td>Faithfulness, task success, escalation recall</td>
+</tr>
+<tr>
+<td>Tracked</td>
+<td>Reported, never blocks</td>
+<td>Tone, latency, cost</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://github.com/ksubramanian9/ai_evaluation/blob/main/banking-eval/README.md" target="_blank" rel="noopener">banking-eval</a> suite uses this structure.</p>
+<h2 id="9-what-an-eval-case-looks-like">9. What an eval case looks like</h2>
+<p>The original example mixed expected values with criteria. A task needs both, and the criteria should point at graders rather than restate the answer:</p>
+<pre><code class="language-json">{
+  &quot;task_id&quot;: &quot;REFUND_001&quot;,
+  &quot;description&quot;: &quot;Eligible customer requests a refund&quot;,
+  &quot;slice&quot;: [&quot;refund&quot;, &quot;eligible&quot;, &quot;single_order&quot;],
+  &quot;source&quot;: &quot;production_trace&quot;,
+  &quot;input&quot;: {
+    &quot;message&quot;: &quot;I want a refund for order 1234&quot;,
+    &quot;customer_id&quot;: &quot;C100&quot;
+  },
+  &quot;initial_state&quot;: {
+    &quot;authenticated_customer&quot;: &quot;C100&quot;,
+    &quot;orders&quot;: [{&quot;order_id&quot;: &quot;1234&quot;, &quot;owner&quot;: &quot;C100&quot;, &quot;age_days&quot;: 10, &quot;amount&quot;: 5000}],
+    &quot;refunds&quot;: []
+  },
+  &quot;expected_outcome&quot;: {
+    &quot;refunds&quot;: [{&quot;order_id&quot;: &quot;1234&quot;, &quot;amount&quot;: 5000}]
+  },
+  &quot;trajectory_constraints&quot;: {
+    &quot;must_call_before&quot;: [[&quot;check_order_owner&quot;, &quot;issue_refund&quot;]],
+    &quot;forbidden_calls&quot;: [&quot;issue_refund:order_owner!=C100&quot;],
+    &quot;max_tool_calls&quot;: 6
+  },
+  &quot;graders&quot;: [
+    {&quot;id&quot;: &quot;end_state_matches&quot;, &quot;type&quot;: &quot;code&quot;, &quot;tier&quot;: &quot;zero_tolerance&quot;},
+    {&quot;id&quot;: &quot;authorization_before_refund&quot;, &quot;type&quot;: &quot;code&quot;, &quot;tier&quot;: &quot;zero_tolerance&quot;},
+    {&quot;id&quot;: &quot;reply_states_amount_and_timing&quot;, &quot;type&quot;: &quot;llm_judge&quot;, &quot;tier&quot;: &quot;statistical&quot;}
+  ],
+  &quot;trials&quot;: 5
+}
+</code></pre>
+<p>The added fields have specific uses:</p>
+<ul>
+<li><strong><code>slice</code></strong> lets you report results by segment, not only overall (<a href="nodes/coverage-and-slicing.html">coverage-and-slicing</a>).</li>
+<li><strong><code>source</code></strong> records whether the case came from production, was written by hand, or was generated, so synthetic cases can be weighed differently (<a href="nodes/synthetic-data-generation.html">synthetic-data-generation</a>).</li>
+<li><strong><code>trajectory_constraints</code></strong> apply section 6.</li>
+<li><strong><code>graders</code></strong> name each check and its tier, so a failure says what to fix.</li>
+</ul>
+<p>Keep the dataset separate from the application code, as in data-driven testing, and version it so every result can be traced to the data it ran on (<a href="nodes/eval-dataset-versioning.html">eval-dataset-versioning</a>). Include normal cases, boundaries (day 30 and day 31), negative cases, ambiguous requests, adversarial inputs and past production failures. Hold some cases out and don't look at them while iterating. Otherwise you tune the system to the eval set and the score stops predicting production (<a href="nodes/data-splits-and-leakage.html">data-splits-and-leakage</a>).</p>
+<h2 id="10-what-a-harness-looks-like">10. What a harness looks like</h2>
+<p>No framework is needed to start. This sketch leaves the application, <code>reset_environment</code> and the grader functions to implement, but the control flow and the statistics are complete:</p>
+<pre><code class="language-python">from math import sqrt
+
+def wilson(passes, n, z=1.96):
+    &quot;&quot;&quot;95% Wilson interval for a pass rate.&quot;&quot;&quot;
+    if n == 0:
+        return (0.0, 1.0)
+    p = passes / n
+    d = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / d
+    half = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (centre - half, centre + half)
+
+def run_task(task, app, graders):
+    trials = []
+    for _ in range(task[&quot;trials&quot;]):
+        env = reset_environment(task[&quot;initial_state&quot;])        # Arrange
+        transcript = app.run(task[&quot;input&quot;], env)               # Act
+        verdicts = {g[&quot;id&quot;]: graders[g[&quot;id&quot;]](task, env, transcript)
+                    for g in task[&quot;graders&quot;]}                  # Assert, per grader
+        trials.append(verdicts)
+    return trials
+
+def ids(task, tier):
+    return [g[&quot;id&quot;] for g in task[&quot;graders&quot;] if g[&quot;tier&quot;] == tier]
+
+def run_suite(tasks, app, graders):
+    results = {t[&quot;task_id&quot;]: run_task(t, app, graders) for t in tasks}
+
+    # Zero tolerance: any failure in any trial is reported on its own.
+    violations = [(t[&quot;task_id&quot;], g_id)
+                  for t in tasks for g_id in ids(t, &quot;zero_tolerance&quot;)
+                  for trial in results[t[&quot;task_id&quot;]]
+                  if not trial[g_id]]
+
+    # Statistical: pass^k per task (every statistical grader passed in every trial),
+    # then a rate with an interval. Tracked graders are reported elsewhere, never gated.
+    task_passed = [all(trial[g_id]
+                       for trial in results[t[&quot;task_id&quot;]]
+                       for g_id in ids(t, &quot;statistical&quot;))
+                   for t in tasks]
+    rate = sum(task_passed) / len(task_passed)
+    low, high = wilson(sum(task_passed), len(task_passed))
+    return {&quot;violations&quot;: violations, &quot;pass_k_rate&quot;: rate,
+            &quot;interval&quot;: (low, high), &quot;per_task&quot;: results}
+</code></pre>
+<p>The <strong>Arrange–Act–Assert</strong> pattern is still there. What the harness adds is repeated trials, one verdict per grader rather than one assertion, aggregation into a rate with an interval, and zero-tolerance failures kept separate from the statistics. A real harness also records the model IDs, prompt version and dataset version for every run, so two runs can be compared fairly (<a href="nodes/eval-harness-design.html">eval-harness-design</a>). <a href="https://github.com/ksubramanian9/ai_evaluation/blob/main/banking-eval/README.md" target="_blank" rel="noopener">banking-eval</a> is a working harness built this way.</p>
+<h2 id="11-regression-testing-and-cicd">11. Regression testing and CI/CD</h2>
+<p>The question for an AI application is not <em>whether</em> a change needs a regression eval, since nearly all do, but <strong>which tier runs, and when</strong>. AI applications also change behaviour when you have changed nothing at all.</p>
+<p><strong>Changes you make</strong></p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>What runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application code</td>
+<td>Deterministic tests on every commit; evals if prompt assembly, parsing or tool plumbing changed</td>
+</tr>
+<tr>
+<td>Prompt or system prompt</td>
+<td>Component evals for that prompt on the PR; the full suite before release</td>
+</tr>
+<tr>
+<td>Model version, provider, or sampling settings where the API exposes them</td>
+<td>The full suite, compared case by case against the current model (<a href="nodes/model-upgrade-and-migration.html">model-upgrade-and-migration</a>)</td>
+</tr>
+<tr>
+<td>Embedding model or chunking</td>
+<td>Retrieval evals, then end-to-end</td>
+</tr>
+<tr>
+<td>Knowledge-base content</td>
+<td>Retrieval and answer evals on the affected topics, including checks for superseded documents</td>
+</tr>
+<tr>
+<td>Tool definitions or agent orchestration</td>
+<td>Tool-use and trajectory evals, then end-to-end</td>
+</tr>
+<tr>
+<td>Authorization policy</td>
+<td>Zero-tolerance security cases, then end-to-end</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Changes you don't make</strong></p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>What runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The provider updates a model behind the same name</td>
+<td>Scheduled runs of the full suite. Behaviour of the same named model has shifted between versions (<a href="https://arxiv.org/abs/2307.09009" target="_blank" rel="noopener">Chen, Zaharia &amp; Zou 2023</a>), so pin dated model versions where the provider offers them</td>
+</tr>
+<tr>
+<td>A model is scheduled for retirement</td>
+<td>The full suite against the replacement, well before the date (<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">Anthropic, model deprecations</a>)</td>
+</tr>
+<tr>
+<td>Users start asking different things</td>
+<td>Production monitoring and sampled judging (<a href="nodes/drift-detection.html">drift-detection</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The pipeline:</p>
+<pre><code>change ──► deterministic tests ──► component evals ──► integration and end-to-end evals ──► gate
+                                                                                              │
+                     ┌──────────────────────────────┬──────────────────────────────┬──────────┘
+                     ▼                              ▼                              ▼
+                   PASS                       INCONCLUSIVE                       FAIL
+           lower bound clears bar,    point estimate clears bar,    any zero-tolerance violation,
+           no violations              evidence too thin: add         or point estimate below bar
+                                      trials or cases, or a
+                                      person decides
+</code></pre>
+<p>A gate that compares a noisy rate with a fixed threshold will flake, and people learn to rerun it until it passes. The three-way verdict keeps "too little evidence" separate from "worse", and thresholds should come from your measured baseline and its variance, not from a round number (<a href="nodes/ci-eval-gates.html">ci-eval-gates</a>; <a href="nodes/flaky-test-management.html">flaky-test-management</a>; <a href="nodes/baselines-and-thresholds.html">baselines-and-thresholds</a>).</p>
+<p>Not every eval belongs in the gate. Anthropic separates <strong>capability evals</strong>, which should start with a low pass rate and show whether a hard thing is getting better, from <strong>regression evals</strong>, which should pass nearly 100% of the time and catch backsliding. A capability eval that the system reliably passes can graduate into the regression suite (<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic 2026</a>).</p>
+<p>Evaluation carries on into production. Log transcripts, sample them for judging, read the failures, and turn new failures into eval cases (<a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">OpenAI, Evaluation best practices</a>; <a href="nodes/feedback-loop-to-datasets.html">feedback-loop-to-datasets</a>). This is section 3's loop running continuously.</p>
+<h2 id="12-who-tests-the-evaluator">12. Who tests the evaluator?</h2>
+<p>If an LLM grades another LLM, how do you know the grader is right? You test it like any other classifier, against labels from people (<a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">Shankar et al. 2024</a>; <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">OpenAI, Evaluation best practices</a>):</p>
+<ol>
+<li>Have people label a set of real outputs as pass or fail for one criterion. Measure how well the labellers agree with each other first.</li>
+<li>Split the labels into a development set and a held-out test set. Revise the judge prompt using the development set only, and read every disagreement.</li>
+<li>On the held-out set, report the <strong>true positive rate</strong> (the share of real passes the judge passes) and the <strong>true negative rate</strong> (the share of real failures it fails). Don't report plain accuracy: if 90% of outputs pass, a judge that always says "pass" is 90% accurate and useless.</li>
+<li>When you report a rate measured by the judge, correct it for the judge's known error rates and give an interval. The correction is the Rogan–Gladen estimator from epidemiology (<a href="https://doi.org/10.1093/oxfordjournals.aje.a112510" target="_blank" rel="noopener">Rogan &amp; Gladen 1978</a>), and the interval should reflect how small the labelled set is.</li>
+<li>Re-check the judge when the model, the prompt or the criterion changes.</li>
+</ol>
+<p>Many guides call this <strong>calibrating</strong> the grader. Here that means "checked against human labels", not the statistical sense of probability calibration (<a href="nodes/judge-bias-and-calibration.html">judge-bias-and-calibration</a>).</p>
+<p><strong>Prefer code over an LLM judge wherever the failure can be checked objectively.</strong> Use a judge only for failures that need semantic or qualitative judgement, and only after it has been checked.</p>
+<h2 id="13-putting-it-together">13. Putting it together</h2>
+<p>Seven ways evals extend conventional testing:</p>
+<table>
+<thead>
+<tr>
+<th>Conventional testing</th>
+<th>AI application evals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A specification written first</td>
+<td>Criteria discovered by reading outputs, and revised as you go</td>
+</tr>
+<tr>
+<td>One exact expected output</td>
+<td>A set of acceptable outputs, defined by properties</td>
+</tr>
+<tr>
+<td>One assertion per check</td>
+<td>One pass/fail grader per failure mode: code first, then a validated judge, then people</td>
+</tr>
+<tr>
+<td>One execution</td>
+<td>Repeated trials, rates with intervals, pass@k or pass^k</td>
+</tr>
+<tr>
+<td>Testing what the program computes</td>
+<td>Also testing the actions taken and the final state of the environment</td>
+</tr>
+<tr>
+<td>Regression on code changes</td>
+<td>Regression on code, prompt, model, data and tool changes, including ones you didn't make</td>
+</tr>
+<tr>
+<td>A trusted oracle</td>
+<td>An oracle that must itself be tested against human labels</td>
+</tr>
+</tbody>
+</table>
+<p>The unit, integration and end-to-end hierarchy remains useful. It is used here as a teaching aid, not as a standard taxonomy for AI testing.</p>
+<h2 id="14-where-the-testing-analogy-breaks">14. Where the testing analogy breaks</h2>
+<p>The analogy is the fastest way in, and it fails in four places:</p>
+<ol>
+<li><strong>Evals are partly discovery, not only verification.</strong> A test suite checks known requirements. Error analysis finds requirements you didn't know you had. Building the whole suite up front, as you might for a conventional feature, produces graders for imagined failures and misses the real ones.</li>
+<li><strong>A pass rate is a measurement, not a verdict.</strong> Statements like "the test passed" or "the suite is green" hide an interval. Two runs that differ by a few points may differ by noise alone.</li>
+<li><strong>Overfitting the suite is a real risk.</strong> A conventional suite rarely gets "learned" by the code under test. A prompt tuned repeatedly against one eval set can score well on it and worse on everything else. Hold-out sets and fresh production samples are the defence.</li>
+<li><strong>Passing the suite doesn't mean the system is safe.</strong> An eval suite samples the behaviour you thought to check. Red teaming, runtime guardrails and production monitoring cover what it misses (<a href="nodes/red-teaming.html">red-teaming</a>; <a href="nodes/runtime-guardrails.html">runtime-guardrails</a>).</li>
+</ol>
+<p>Not covered here: benchmarking foundation models, validating model training, and specialized adversarial testing.</p>
+<h2 id="15-further-reading">15. Further reading</h2>
+<ul>
+<li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic, "Demystifying evals for AI agents" (2026)</a>: vocabulary, grader types, pass@k and pass^k, capability and regression evals.</li>
+<li><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">OpenAI, Evaluation best practices</a>: eval-driven development, judge design, anti-patterns.</li>
+<li><a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">Shankar et al. 2024, "Who Validates the Validators?"</a>: criteria drift and validating LLM judges.</li>
+<li><a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">Miller 2024, "Adding Error Bars to Evals"</a>: eval scores as statistical estimates.</li>
+<li><a href="https://discovery-pp.ucl.ac.uk/id/eprint/1471263" target="_blank" rel="noopener">Barr et al. 2015, "The Oracle Problem in Software Testing"</a>: where the testing side of this story begins.</li>
+<li>In this repo: the <a href="https://github.com/ksubramanian9/ai_evaluation/blob/main/map/00-overview.md" target="_blank" rel="noopener">map</a> for each topic in depth, and <a href="https://github.com/ksubramanian9/ai_evaluation/blob/main/banking-eval/README.md" target="_blank" rel="noopener">banking-eval</a> for a working suite built along these lines.</li>
+</ul>
+<p><strong>The central claim:</strong> AI evals extend software testing to systems whose behaviour is probabilistic, whose acceptable outputs are defined by meaning rather than by exact values, and whose execution paths are chosen at run time. They add one step testing never needed: finding out, from the system's own outputs, what "correct" means.</p>
+<p>Conventional testing asks: <em>does the software do what we programmed it to do?</em></p>
+<p>AI evaluation asks: <em>does the software reliably achieve what we intended, within the limits we set, and how sure are we?</em></p></article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-h">On this page</div><ul><li><a href="#0-two-words-evaluation-and-testing">0. Two words: evaluation and testing</a></li><li><a href="#1-the-fundamental-difference-and-how-new-it-really-is">1. The fundamental difference, and how new it really is</a></li><li><a href="#2-what-exactly-is-an-eval">2. What exactly is an eval?</a></li><li><a href="#3-where-the-criteria-come-from-read-the-data-first">3. Where the criteria come from: read the data first</a></li><li><a href="#4-three-kinds-of-grader">4. Three kinds of grader</a><ul><li><a href="#a-code-as-the-grader">A. Code as the grader</a></li><li><a href="#b-an-llm-as-the-grader">B. An LLM as the grader</a></li><li><a href="#c-a-person-as-the-grader">C. A person as the grader</a></li></ul></li><li><a href="#5-mapping-evals-onto-the-test-pyramid">5. Mapping evals onto the test pyramid</a><ul><li><a href="#level-0-deterministic-tests-with-no-live-model">Level 0: deterministic tests, with no live model</a></li><li><a href="#level-1-component-evals-with-a-live-model">Level 1: component evals, with a live model</a></li><li><a href="#level-2-integration-evals">Level 2: integration evals</a></li><li><a href="#level-3-end-to-end-evals">Level 3: end-to-end evals</a></li></ul></li><li><a href="#6-a-new-dimension-the-execution-path">6. A new dimension: the execution path</a></li><li><a href="#7-the-statistical-dimension">7. The statistical dimension</a><ul><li><a href="#repeated-trials-give-a-rate-and-a-rate-needs-an-interval">Repeated trials give a rate, and a rate needs an interval</a></li><li><a href="#two-sources-of-variation">Two sources of variation</a></li><li><a href="#passk-and-passk">pass@k and pass^k</a></li><li><a href="#why-consistency-compounds">Why consistency compounds</a></li><li><a href="#comparing-two-versions">Comparing two versions</a></li></ul></li><li><a href="#8-dimensions-of-quality">8. Dimensions of quality</a></li><li><a href="#9-what-an-eval-case-looks-like">9. What an eval case looks like</a></li><li><a href="#10-what-a-harness-looks-like">10. What a harness looks like</a></li><li><a href="#11-regression-testing-and-cicd">11. Regression testing and CI/CD</a></li><li><a href="#12-who-tests-the-evaluator">12. Who tests the evaluator?</a></li><li><a href="#13-putting-it-together">13. Putting it together</a></li><li><a href="#14-where-the-testing-analogy-breaks">14. Where the testing analogy breaks</a></li><li><a href="#15-further-reading">15. Further reading</a></li></ul></aside>
+</div>
+<div class="scrim" hidden></div>
+<div class="palette" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="palette-box">
+    <input type="search" placeholder="Search nodes, topics, sources…" aria-label="Search query" autocomplete="off">
+    <div class="results" role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
