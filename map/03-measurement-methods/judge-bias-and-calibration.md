@@ -12,9 +12,9 @@ tags: [llm-judge, nondeterminism]
 
 Position, verbosity, and self-preference bias; validating a judge against human labels.
 
-_Researched 2026-11-20; full notes in [research/03-measurement-methods.md](../../research/03-measurement-methods.md). Items marked UNVERIFIED were not confirmed from a fetched primary page. Verified in full text on 2026-11-21: Wang et al., Panickssery et al., Wataoka et al., Dubois et al., Thakur et al. (v6) and Zheng et al. (arXiv HTML), and the OpenAI evaluation best-practices page. Supplemented 2026-11-21: [research/supplements/2026-11-21-judge-bias-and-calibration.md](../../research/supplements/2026-11-21-judge-bias-and-calibration.md). Exercises and mastery checks are proposed designs, not sourced claims._
+_Researched 2026-11-20; full notes in [research/03-measurement-methods.md](../../research/03-measurement-methods.md). Items marked UNVERIFIED were not confirmed from a fetched primary page. Verified in full text on 2026-11-21: Wang et al., Panickssery et al., Wataoka et al., Dubois et al., Thakur et al. (v6) and Zheng et al. (arXiv HTML), and the OpenAI evaluation best-practices page. Supplemented 2026-11-21: [research/supplements/2026-11-21-judge-bias-and-calibration.md](../../research/supplements/2026-11-21-judge-bias-and-calibration.md). Exercises and mastery checks are proposed designs, not sourced claims. Updated 2026-12-11 after the [primer review](../../docs/audits/2026-12-11-ai-application-testing-review.md)._
 
-**Shared concept:** judge design and validation is owned by [llm-as-judge](llm-as-judge.md); this node covers judge bias and calibration (position, length and self-preference bias, and validating a judge against human labels).
+**Shared concept:** judge design and validation is owned by [llm-as-judge](llm-as-judge.md), including the TPR/TNR validation procedure and the corrected pass rate; this node covers judge bias (position, length and self-preference) and the design of the calibration set. Here "calibration" means checking a judge against human labels, not probability calibration ([calibration-and-uncertainty](../01-foundations/calibration-and-uncertainty.md)).
 
 ## Learning objectives
 You can:

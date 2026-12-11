@@ -12,7 +12,9 @@ tags: [nondeterminism]
 
 Treating prompts and configs as versioned artifacts with review and rollback.
 
-_Researched 2026-11-20; full notes in [research/05-testing-in-engineering.md](../../research/05-testing-in-engineering.md). Items marked UNVERIFIED were not confirmed from a fetched primary page. Most paper claims were read at abstract level; check numbers against the papers before relying on them. Exercises and mastery checks are proposed designs, not sourced claims._
+_Researched 2026-11-20; full notes in [research/05-testing-in-engineering.md](../../research/05-testing-in-engineering.md). Items marked UNVERIFIED were not confirmed from a fetched primary page. Most paper claims were read at abstract level; check numbers against the papers before relying on them. Exercises and mastery checks are proposed designs, not sourced claims. Updated 2026-12-11 after the [primer review](../../docs/audits/2026-12-11-ai-application-testing-review.md)._
+
+**Shared concept:** which evals each kind of change should trigger is owned by [regression-testing](regression-testing.md); this node covers versioning, promotion and rollback.
 
 ## Learning objectives
 You can:
